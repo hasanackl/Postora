@@ -125,4 +125,12 @@ export const tr: typeof en = {
     title: 'Sayfa bulunamadı',
     text: 'Aradığın sayfa taşınmış, kaldırılmış ya da hiç var olmamış olabilir.',
   },
+  validation: {
+    required: 'Bu alan zorunlu.',
+    fullName: 'Ad soyad en az 3 karakter olmalı.',
+    email: 'Geçerli bir e-posta adresi gir.',
+    phone: 'Telefon 05XX XXX XX XX biçiminde olmalı.',
+    city: 'Bir şehir seç.',
+    password: 'Şifre en az 8 karakter olmalı, harf ve rakam içermeli.',
+  },
 }

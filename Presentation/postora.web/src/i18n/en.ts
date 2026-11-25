@@ -123,4 +123,12 @@ export const en = {
     title: 'Page not found',
     text: 'The page you are looking for may have been moved, removed, or never existed.',
   },
+  validation: {
+    required: 'This field is required.',
+    fullName: 'Full name must be at least 3 characters.',
+    email: 'Enter a valid email address.',
+    phone: 'Phone must be in 05XX XXX XX XX format.',
+    city: 'Select a city.',
+    password: 'Password must be at least 8 characters and include letters and numbers.',
+  },
 }
