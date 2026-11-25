@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCar, faHouse, faHeart } from '@fortawesome/free-solid-svg-icons'
+import HeroSearch from './HeroSearch'
 
 function HeroSection() {
   const { t } = useTranslation()
@@ -19,6 +20,7 @@ function HeroSection() {
           <p className="max-w-[520px] text-base lg:text-lg leading-relaxed text-sage">
             {t('home.hero.text')}
           </p>
+          <HeroSearch />
         </div>
 
         <div aria-hidden="true" className="hidden lg:block relative w-[400px] shrink-0 h-60">

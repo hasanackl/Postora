@@ -40,14 +40,27 @@ export const en = {
       text: 'A car, a home, a phone or a sofa. Post your listing in minutes, save what you like to favorites and order with confidence.',
       sampleFlat: '2+1 flat for rent',
       favorited: 'Added to favorites',
+      searchLabel: 'Search listings',
+      searchPlaceholder: 'What are you looking for? e.g. bicycle, sofa, iPhone',
+      searchButton: 'Search',
     },
-    categories: {
-      title: 'Categories',
+      categories: {
+        title: 'Categories',
     },
-    listings: {
-      title: 'Latest listings',
-      subtitle: 'Newest listings first',
+      listings: {
+          title: 'Latest listings',
+          subtitle: 'Newest listings first',
+          seeAll: 'See all',
     },
+      featured: {
+          title: 'Featured listings',
+          subtitle: 'The most favorited listings right now',
+    },
+      cta: {
+          title: 'Have something to sell?',
+          text: 'Post your listing for free in a few minutes and reach buyers across Turkey.',
+          button: 'Post a listing',
+      },
     },
   listing: {
     new: 'New',

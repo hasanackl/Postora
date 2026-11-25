@@ -42,6 +42,16 @@ export function selectApprovedListings(data: AppData): ListingView[] {
     .map((listing) => toListingView(data, listing))
 }
 
+export function selectFeaturedListings(data: AppData, count: number): ListingView[] {
+  function favoriteCount(listingId: number) {
+    return data.favorites.filter((favorite) => favorite.listingId === listingId).length
+  }
+
+  return selectApprovedListings(data)
+    .sort((a, b) => favoriteCount(b.id) - favoriteCount(a.id))
+    .slice(0, count)
+}
+
 export function selectListingsByIds(data: AppData, ids: number[]): ListingView[] {
   return data.listings
     .filter((listing) => ids.includes(listing.id) && isApproved(listing))

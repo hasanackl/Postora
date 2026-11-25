@@ -42,6 +42,9 @@ export const tr: typeof en = {
       text: 'Araba, ev, telefon ya da koltuk. İlanını dakikalar içinde ver, beğendiklerini favorine ekle, güvenle sipariş ver.',
       sampleFlat: 'Kiralık 2+1 daire',
       favorited: 'Favorilere eklendi',
+      searchLabel: 'İlanlarda ara',
+      searchPlaceholder: 'Ne arıyorsun? Örn. bisiklet, koltuk, iPhone',
+      searchButton: 'Ara',
     },
     categories: {
       title: 'Kategoriler',
@@ -49,6 +52,16 @@ export const tr: typeof en = {
     listings: {
       title: 'Son eklenen ilanlar',
       subtitle: 'En yeni ilanlar en üstte',
+      seeAll: 'Tümünü gör',
+    },
+    featured: {
+      title: 'Öne çıkan ilanlar',
+      subtitle: 'Şu an en çok favoriye eklenen ilanlar',
+    },
+    cta: {
+      title: 'Satacak bir şeyin mi var?',
+      text: 'Birkaç dakikada ücretsiz ilan ver, Türkiye’nin dört bir yanındaki alıcılara ulaş.',
+      button: 'İlan ver',
     },
     },
   listing: {
