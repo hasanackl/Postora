@@ -14,3 +14,11 @@ export type User = {
 export type StoredUser = User & {
   password: string
 }
+
+export type RegisterInput = {
+  fullName: string
+  email: string
+  phone: string
+  cityId: number
+  password: string
+}

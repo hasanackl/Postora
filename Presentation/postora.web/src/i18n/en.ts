@@ -97,6 +97,10 @@ export const en = {
     loginError: 'Email or password is incorrect.',
     demoAccounts: 'Demo accounts',
     emailTaken: 'This email is already registered.',
+    phone: 'Phone',
+    city: 'City',
+    selectCity: 'Select a city',
+    passwordHint: 'At least 8 characters, with letters and numbers.',
   },
   favorites: { 
     add: 'Add to favorites', 

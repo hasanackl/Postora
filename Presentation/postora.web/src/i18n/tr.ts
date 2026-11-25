@@ -99,6 +99,10 @@ export const tr: typeof en = {
     loginError: 'E-posta veya şifre hatalı.',
     demoAccounts: 'Deneme hesapları',
     emailTaken: 'Bu e-posta zaten kayıtlı.',
+    phone: 'Telefon',
+    city: 'Şehir',
+    selectCity: 'Şehir seç',
+    passwordHint: 'En az 8 karakter, harf ve rakam içermeli.',
   },
   favorites: {
     add: 'Favorilere ekle', 

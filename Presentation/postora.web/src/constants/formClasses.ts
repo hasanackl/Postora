@@ -6,8 +6,3 @@ export const controlClass =
 export const controlNormalClass = 'border-line focus:border-primary focus:ring-primary/20'
 
 export const controlErrorClass = 'border-accent focus:border-accent focus:ring-accent/20'
-
-export const inputClass = `h-11 ${controlClass} ${controlNormalClass}`
-
-export const submitClass =
-  'w-full h-11 rounded-lg bg-primary text-page font-semibold hover:bg-primary-dark'

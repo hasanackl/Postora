@@ -1,11 +1,15 @@
-import { useState } from 'react'
-import type { SubmitEvent } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faRightToBracket, faCircleExclamation } from '@fortawesome/free-solid-svg-icons'
-import { labelClass, inputClass, submitClass } from '../../constants/formClasses'
+import { faRightToBracket } from '@fortawesome/free-solid-svg-icons'
 import { useAuth } from '../../hooks/useAuth'
+import { loginSchema } from '../../schemas/authSchemas'
+import type { LoginFormValues } from '../../schemas/authSchemas'
+import TextInput from '../../components/common/TextInput'
+import Button from '../../components/common/Button'
+import FieldError from '../../components/common/FieldError'
 
 function LoginPage() {
   const { t } = useTranslation()
@@ -13,17 +17,22 @@ function LoginPage() {
   const navigate = useNavigate()
   const location = useLocation()
   const from = (location.state as { from?: string } | null)?.from ?? '/'
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [error, setError] = useState('')
 
-  async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
-    e.preventDefault()
+  const {
+    register,
+    handleSubmit,
+    setError,
+    formState: { errors, isSubmitting },
+  } = useForm<LoginFormValues>({
+    resolver: zodResolver(loginSchema),
+    defaultValues: { email: '', password: '' },
+  })
 
-    const success = await login(email, password)
+  async function onSubmit(values: LoginFormValues) {
+    const success = await login(values.email, values.password)
 
     if (!success) {
-      setError(t('auth.loginError'))
+      setError('root', { message: 'auth.loginError' })
       return
     }
 
@@ -39,43 +48,28 @@ function LoginPage() {
         <h1 className="font-heading text-2xl font-bold">{t('auth.loginTitle')}</h1>
         <p className="text-muted text-sm mt-1 mb-6">{t('auth.loginText')}</p>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label htmlFor="email" className={labelClass}>{t('auth.email')}</label>
-            <input
-              id="email"
-              type="email"
-              required
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className={inputClass}
-            />
-          </div>
+        <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
+          <TextInput
+            label={t('auth.email')}
+            type="email"
+            autoComplete="email"
+            error={errors.email?.message}
+            {...register('email')}
+          />
 
-          <div>
-            <label htmlFor="password" className={labelClass}>{t('auth.password')}</label>
-            <input
-              id="password"
-              type="password"
-              required
-              autoComplete="current-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className={inputClass}
-            />
-          </div>
+          <TextInput
+            label={t('auth.password')}
+            type="password"
+            autoComplete="current-password"
+            error={errors.password?.message}
+            {...register('password')}
+          />
 
-          {error && (
-            <p role="alert" className="flex items-center gap-2 text-sm text-accent">
-              <FontAwesomeIcon icon={faCircleExclamation} />
-              {error}
-            </p>
-          )}
+          <FieldError messageKey={errors.root?.message} />
 
-          <button type="submit" className={submitClass}>
+          <Button type="submit" size="lg" fullWidth disabled={isSubmitting}>
             {t('auth.loginButton')}
-          </button>
+          </Button>
         </form>
 
         <div className="mt-6 p-3 rounded-lg bg-mint text-xs text-primary-dark">

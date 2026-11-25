@@ -1,34 +1,51 @@
-import { useState } from 'react'
-import type { SubmitEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faUserPlus, faCircleExclamation } from '@fortawesome/free-solid-svg-icons'
-import { labelClass, inputClass, submitClass } from '../../constants/formClasses'
+import { faUserPlus } from '@fortawesome/free-solid-svg-icons'
 import { useAuth } from '../../hooks/useAuth'
+import { useAppData } from '../../hooks/useAppData'
+import { registerSchema } from '../../schemas/authSchemas'
+import type { RegisterFormValues } from '../../schemas/authSchemas'
+import TextInput from '../../components/common/TextInput'
+import SelectInput from '../../components/common/SelectInput'
+import Button from '../../components/common/Button'
 
 function RegisterPage() {
   const { t } = useTranslation()
-  const { register } = useAuth()
+  const { register: registerUser } = useAuth()
+  const { data } = useAppData()
   const navigate = useNavigate()
-  const [fullName, setFullName] = useState('')
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [passwordConfirm, setPasswordConfirm] = useState('')
-  const [error, setError] = useState('')
 
-  async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
-    e.preventDefault()
+  const {
+    register,
+    handleSubmit,
+    setError,
+    formState: { errors, isSubmitting },
+  } = useForm<RegisterFormValues>({
+    resolver: zodResolver(registerSchema),
+    defaultValues: {
+      fullName: '',
+      email: '',
+      phone: '',
+      cityId: '',
+      password: '',
+      passwordConfirm: '',
+    },
+  })
 
-    if (password !== passwordConfirm) {
-      setError(t('auth.passwordMismatch'))
-      return
-    }
-
-    const success = await register(fullName, email, password)
+  async function onSubmit(values: RegisterFormValues) {
+    const success = await registerUser({
+      fullName: values.fullName,
+      email: values.email,
+      phone: values.phone,
+      cityId: Number(values.cityId),
+      password: values.password,
+    })
 
     if (!success) {
-      setError(t('auth.emailTaken'))
+      setError('email', { message: 'auth.emailTaken' })
       return
     }
 
@@ -44,70 +61,64 @@ function RegisterPage() {
         <h1 className="font-heading text-2xl font-bold">{t('auth.registerTitle')}</h1>
         <p className="text-muted text-sm mt-1 mb-6">{t('auth.registerText')}</p>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label htmlFor="fullName" className={labelClass}>{t('auth.fullName')}</label>
-            <input
-              id="fullName"
-              type="text"
-              required
-              autoComplete="name"
-              value={fullName}
-              onChange={(e) => setFullName(e.target.value)}
-              className={inputClass}
-            />
-          </div>
+        <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
+          <TextInput
+            label={t('auth.fullName')}
+            autoComplete="name"
+            error={errors.fullName?.message}
+            {...register('fullName')}
+          />
 
-          <div>
-            <label htmlFor="email" className={labelClass}>{t('auth.email')}</label>
-            <input
-              id="email"
-              type="email"
-              required
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className={inputClass}
-            />
-          </div>
+          <TextInput
+            label={t('auth.email')}
+            type="email"
+            autoComplete="email"
+            error={errors.email?.message}
+            {...register('email')}
+          />
 
-          <div>
-            <label htmlFor="password" className={labelClass}>{t('auth.password')}</label>
-            <input
-              id="password"
-              type="password"
-              required
-              minLength={6}
-              autoComplete="new-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className={inputClass}
-            />
-          </div>
+          <TextInput
+            label={t('auth.phone')}
+            type="tel"
+            autoComplete="tel"
+            placeholder="05XX XXX XX XX"
+            error={errors.phone?.message}
+            {...register('phone')}
+          />
 
-          <div>
-            <label htmlFor="passwordConfirm" className={labelClass}>{t('auth.passwordConfirm')}</label>
-            <input
-              id="passwordConfirm"
-              type="password"
-              required
-              autoComplete="new-password"
-              value={passwordConfirm}
-              onChange={(e) => setPasswordConfirm(e.target.value)}
-              className={inputClass}
-            />
-          </div>
+          <SelectInput
+            label={t('auth.city')}
+            placeholder={t('auth.selectCity')}
+            error={errors.cityId?.message}
+            {...register('cityId')}
+          >
+            {data.cities.map((city) => (
+              <option key={city.id} value={city.id}>
+                {city.name}
+              </option>
+            ))}
+          </SelectInput>
 
-          {error && (
-            <p role="alert" className="flex items-center gap-2 text-sm text-accent">
-              <FontAwesomeIcon icon={faCircleExclamation} />
-              {error}
-            </p>
-          )}
+          <TextInput
+            label={t('auth.password')}
+            type="password"
+            autoComplete="new-password"
+            hint={t('auth.passwordHint')}
+            error={errors.password?.message}
+            {...register('password')}
+          />
 
-          <button type="submit" className={submitClass}>
+          <TextInput
+            label={t('auth.passwordConfirm')}
+            type="password"
+            autoComplete="new-password"
+            error={errors.passwordConfirm?.message}
+            {...register('passwordConfirm')}
+          />
+
+          <Button type="submit" size="lg" fullWidth disabled={isSubmitting}>
             {t('auth.registerButton')}
-          </button>
+          </Button>
         </form>
 
         <p className="text-sm text-muted text-center mt-6">

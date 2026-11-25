@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { AuthContext } from './AuthContext'
-import type { StoredUser, User } from '../types/user'
+import type { RegisterInput, StoredUser, User } from '../types/user'
+import { normalizeEmail, normalizePhone } from '../utils/normalize'
 import { readStorage, writeStorage, removeStorage } from '../lib/storage'
 import { STORAGE_KEYS } from '../constants/storageKeys'
 import { useAppData } from '../hooks/useAppData'
@@ -21,8 +22,11 @@ function AuthProvider({ children }: AuthProviderProps) {
     writeStorage(STORAGE_KEYS.user, newUser)
   }
 
-  async function login(email: string, password: string) {
-    const found = data.users.find((item) => item.email === email && item.password === password)
+    async function login(email: string, password: string) {
+    const normalizedEmail = normalizeEmail(email)
+    const found = data.users.find(
+      (item) => normalizeEmail(item.email) === normalizedEmail && item.password === password,
+    )
 
     if (!found) {
       return false
@@ -32,8 +36,9 @@ function AuthProvider({ children }: AuthProviderProps) {
     return true
   }
 
-  async function register(fullName: string, email: string, password: string) {
-    const exists = data.users.some((item) => item.email === email)
+  async function register(input: RegisterInput) {
+    const email = normalizeEmail(input.email)
+    const exists = data.users.some((item) => normalizeEmail(item.email) === email)
 
     if (exists) {
       return false
@@ -41,14 +46,14 @@ function AuthProvider({ children }: AuthProviderProps) {
 
     const newUser: StoredUser = {
       id: nextId(data.users),
-      fullName,
+      fullName: input.fullName.trim(),
       email,
-      phone: '',
-      cityId: 0,
+      phone: normalizePhone(input.phone),
+      cityId: input.cityId,
       role: 'user',
       isActive: true,
       createdDate: new Date().toISOString(),
-      password,
+      password: input.password,
     }
 
     dispatch({ type: 'user/registered', user: newUser })
