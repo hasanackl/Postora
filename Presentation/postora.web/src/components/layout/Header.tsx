@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faBars, faMagnifyingGlass, faPlus, faRightFromBracket } from '@fortawesome/free-solid-svg-icons'
+import { faBars, faPlus, faRightFromBracket } from '@fortawesome/free-solid-svg-icons'
 import { faHeart, faUser } from '@fortawesome/free-regular-svg-icons'
 import { useAuth } from '../../hooks/useAuth'
+import HeaderSearch from './HeaderSearch'
 
 type HeaderProps = {
   onMenuClick: () => void
@@ -16,6 +17,8 @@ function Header({ onMenuClick }: HeaderProps) {
   const { t, i18n } = useTranslation()
   const { user, logout } = useAuth()
   const isTr = i18n.language === 'tr'
+  const [searchParams] = useSearchParams()
+  const currentQuery = searchParams.get('q') ?? ''
 
   return (
     <header className="bg-white border-b border-line">
@@ -36,17 +39,7 @@ function Header({ onMenuClick }: HeaderProps) {
           <span className="hidden sm:inline font-heading text-2xl font-bold text-primary-dark">postora</span>
         </Link>
 
-        <form className="order-4 lg:order-3 w-full lg:w-auto lg:flex-1 h-12 flex items-center rounded-[14px] border-[1.5px] border-primary bg-white overflow-hidden">
-          <FontAwesomeIcon icon={faMagnifyingGlass} className="ml-3.5 text-muted" />
-          <input
-            type="text"
-            placeholder={t('header.searchPlaceholder')}
-            className="flex-1 min-w-0 h-full px-3 outline-none"
-          />
-          <button type="submit" className="h-full px-[22px] bg-primary text-white font-medium">
-            {t('header.search')}
-          </button>
-        </form>
+        <HeaderSearch key={currentQuery} initialQuery={currentQuery} />
 
         <nav className="order-3 lg:order-4 ml-auto lg:ml-0 flex items-center gap-2">
           <div className="hidden md:flex p-[3px] rounded-full border border-line">

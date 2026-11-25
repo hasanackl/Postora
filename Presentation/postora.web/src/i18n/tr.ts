@@ -10,6 +10,7 @@ export const tr: typeof en = {
     postListing: 'İlan ver',
     switchLanguage: 'Türkçeye geç',
     logout: 'Çıkış yap',
+    searchLabel: 'İlanlarda ara',
   },
   sidebar: {
     mainMenu: 'Ana menü',
@@ -42,9 +43,6 @@ export const tr: typeof en = {
       text: 'Araba, ev, telefon ya da koltuk. İlanını dakikalar içinde ver, beğendiklerini favorine ekle, güvenle sipariş ver.',
       sampleFlat: 'Kiralık 2+1 daire',
       favorited: 'Favorilere eklendi',
-      searchLabel: 'İlanlarda ara',
-      searchPlaceholder: 'Ne arıyorsun? Örn. bisiklet, koltuk, iPhone',
-      searchButton: 'Ara',
     },
     categories: {
       title: 'Kategoriler',
@@ -125,6 +123,13 @@ export const tr: typeof en = {
     empty: 'Henüz favori ilanın yok.',
     emptyText: 'Beğendiğin ilanlardaki kalbe dokun, burada saklansın.',
     browse: 'İlanlara göz at',
+  },
+  catalog: {
+    title: 'Tüm ilanlar',
+    count_one: '{{count}} ilan',
+    count_other: '{{count}} ilan',
+    empty: 'İlan bulunamadı',
+    emptyText: 'Farklı kelimelerle ara ya da filtreleri temizle.',
   },
   common: {
     cancel: 'Vazgeç',

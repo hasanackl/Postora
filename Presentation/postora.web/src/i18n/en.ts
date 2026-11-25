@@ -8,6 +8,7 @@ export const en = {
     postListing: 'Post a listing',
     switchLanguage: 'Switch to English',
     logout: 'Log out',
+    searchLabel: 'Search listings',
   },
   sidebar: {
     mainMenu: 'Main menu',
@@ -40,9 +41,6 @@ export const en = {
       text: 'A car, a home, a phone or a sofa. Post your listing in minutes, save what you like to favorites and order with confidence.',
       sampleFlat: '2+1 flat for rent',
       favorited: 'Added to favorites',
-      searchLabel: 'Search listings',
-      searchPlaceholder: 'What are you looking for? e.g. bicycle, sofa, iPhone',
-      searchButton: 'Search',
     },
       categories: {
         title: 'Categories',
@@ -123,6 +121,13 @@ export const en = {
     empty: "You haven't added any favorites yet.",
     emptyText: 'Tap the heart on a listing to save it here.',
     browse: 'Browse listings',
+  },
+  catalog: {
+    title: 'All listings',
+    count_one: '{{count}} listing',
+    count_other: '{{count}} listings',
+    empty: 'No listings found',
+    emptyText: 'Try different keywords or clear the filters.',
   },
   common: {
     cancel: 'Cancel',

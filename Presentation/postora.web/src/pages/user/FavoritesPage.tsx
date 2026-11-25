@@ -31,7 +31,7 @@ function FavoritesPage() {
           title={t('favorites.empty')}
           text={t('favorites.emptyText')}
           action={
-            <Link to="/" className={getButtonClass()}>
+            <Link to="/listings" className={getButtonClass()}>
               {t('favorites.browse')}
             </Link>
           }
