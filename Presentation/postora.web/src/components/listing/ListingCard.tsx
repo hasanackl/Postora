@@ -6,6 +6,7 @@ import type { ListingView } from '../../types/listing'
 import { formatPrice } from '../../utils/formatPrice'
 import { getDaysAgo } from '../../utils/date'
 import FavoriteButton from './FavoriteButton'
+import { CATEGORY_ICONS, DEFAULT_CATEGORY_ICON } from '../../constants/categoryIcons'
 
 type ListingCardProps = {
   listing: ListingView
@@ -28,7 +29,7 @@ function ListingCard({ listing }: ListingCardProps) {
           {coverPhoto ? (
             <img src={coverPhoto} alt="" className="w-full h-full object-cover" />
           ) : (
-            <FontAwesomeIcon icon={faCamera} />
+            <FontAwesomeIcon icon={CATEGORY_ICONS[listing.categoryIcon] ?? DEFAULT_CATEGORY_ICON} />
           )}
 
           {daysAgo === 0 && (

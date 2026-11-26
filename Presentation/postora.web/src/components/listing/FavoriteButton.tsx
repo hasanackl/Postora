@@ -5,6 +5,7 @@ import { faHeart } from '@fortawesome/free-regular-svg-icons'
 import { faHeart as faHeartSolid } from '@fortawesome/free-solid-svg-icons'
 import { useAuth } from '../../hooks/useAuth'
 import { useFavorites } from '../../hooks/useFavorites'
+import { useCan } from '../../hooks/useCan'
 
 type FavoriteButtonProps = {
   listingId: number
@@ -17,6 +18,11 @@ function FavoriteButton({ listingId, variant = 'icon' }: FavoriteButtonProps) {
   const { isFavorite, toggleFavorite } = useFavorites()
   const navigate = useNavigate()
   const location = useLocation()
+  const can = useCan()
+
+  if (user && !can('favorite:manage')) {
+    return null
+  }
 
   const active = isFavorite(listingId)
   const label = active ? t('favorites.remove') : t('favorites.add')
@@ -24,7 +30,7 @@ function FavoriteButton({ listingId, variant = 'icon' }: FavoriteButtonProps) {
 
   function handleClick() {
     if (!user) {
-      navigate('/login', { state: { from: location.pathname } })
+      navigate('/login', { state: { from: location.pathname + location.search } })
       return
     }
 

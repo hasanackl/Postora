@@ -4,8 +4,9 @@ import ScrollToTop from './components/layout/ScrollToTop'
 import Header from './components/layout/Header'
 import Sidebar from './components/layout/Sidebar'
 import Footer from './components/layout/Footer'
-import ProtectedRoute from './components/routes/ProtectedRoute'
-import AdminRoute from './components/routes/AdminRoute'
+import PermissionRoute from './components/routes/PermissionRoute'
+import UnauthorizedPage from './pages/public/UnauthorizedPage'
+import AdminLoginPage from './pages/admin/AdminLoginPage'
 import HomePage from './pages/public/HomePage'
 import ListingDetailPage from './pages/public/ListingDetailPage'
 import LoginPage from './pages/public/LoginPage'
@@ -30,15 +31,20 @@ function App() {
           <Route path="/listings/:id" element={<ListingDetailPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
+          <Route path="/admin/login" element={<AdminLoginPage />} />
+          <Route path="/unauthorized" element={<UnauthorizedPage />} />
 
-          <Route element={<ProtectedRoute />}>
+          <Route element={<PermissionRoute permission="listing:create" />}>
             <Route path="/listings/new" element={<NotFoundPage />} />
+          </Route>
+
+          <Route element={<PermissionRoute permission="userPanel:access" />}>
             <Route path="/my-listings" element={<NotFoundPage />} />
             <Route path="/favorites" element={<FavoritesPage />} />
             <Route path="/orders" element={<NotFoundPage />} />
           </Route>
 
-          <Route element={<AdminRoute />}>
+          <Route element={<PermissionRoute permission="adminPanel:access" loginPath="/admin/login" />}>
             <Route path="/admin" element={<NotFoundPage />} />
           </Route>
 
@@ -47,6 +53,7 @@ function App() {
       </main>
 
       <Footer />
+
     </div>
   )
 }

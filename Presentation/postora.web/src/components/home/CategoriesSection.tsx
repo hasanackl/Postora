@@ -20,7 +20,7 @@ function CategoriesSection() {
         {categories.map((category) => (
           <Link
             key={category.id}
-            to={`/categories/${category.slug}`}
+            to={`/listings?category=${category.slug}`}
             className="flex flex-col items-center gap-2.5 px-2 py-[18px] rounded-2xl border border-line bg-white text-sm font-medium hover:border-primary"
           >
             <span className="w-[46px] h-[46px] flex items-center justify-center rounded-[14px] bg-mint text-primary text-xl">

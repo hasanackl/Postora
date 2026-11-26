@@ -5,6 +5,7 @@ import { faBars, faPlus, faRightFromBracket } from '@fortawesome/free-solid-svg-
 import { faHeart, faUser } from '@fortawesome/free-regular-svg-icons'
 import { useAuth } from '../../hooks/useAuth'
 import HeaderSearch from './HeaderSearch'
+import { useCan } from '../../hooks/useCan'
 
 type HeaderProps = {
   onMenuClick: () => void
@@ -19,6 +20,7 @@ function Header({ onMenuClick }: HeaderProps) {
   const isTr = i18n.language === 'tr'
   const [searchParams] = useSearchParams()
   const currentQuery = searchParams.get('q') ?? ''
+  const can = useCan()
 
   return (
     <header className="bg-white border-b border-line">
@@ -97,14 +99,16 @@ function Header({ onMenuClick }: HeaderProps) {
             </Link>
           )}
 
-          <Link
-            to="/listings/new"
-            aria-label={t('header.postListing')}
-            className="h-11 px-3 sm:px-[18px] inline-flex items-center gap-2 rounded-xl bg-accent text-white font-medium"
-          >
-            <FontAwesomeIcon icon={faPlus} />
-            <span className="hidden sm:inline">{t('header.postListing')}</span>
-          </Link>
+          {(!user || can('listing:create')) && (
+            <Link
+              to="/listings/new"
+              aria-label={t('header.postListing')}
+              className="h-11 px-3 sm:px-[18px] inline-flex items-center gap-2 rounded-xl bg-accent text-white font-medium"
+            >
+              <FontAwesomeIcon icon={faPlus} />
+              <span className="hidden sm:inline">{t('header.postListing')}</span>
+            </Link>
+          )}
         </nav>
 
       </div>

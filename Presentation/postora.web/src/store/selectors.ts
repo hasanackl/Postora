@@ -31,6 +31,8 @@ export function toListingView(data: AppData, listing: Listing): ListingView {
     ...listing,
     categoryNameTr: category?.nameTr ?? '',
     categoryNameEn: category?.nameEn ?? '',
+    categorySlug: category?.slug ?? '',
+    categoryIcon: category?.icon ?? '',
     cityName: city?.name ?? '',
   }
 }
@@ -56,6 +58,12 @@ export function selectListingsByIds(data: AppData, ids: number[]): ListingView[]
   return data.listings
     .filter((listing) => ids.includes(listing.id) && isApproved(listing))
     .map((listing) => toListingView(data, listing))
+}
+
+export function selectSimilarListings(data: AppData, listing: Listing, count: number): ListingView[] {
+  return selectApprovedListings(data)
+    .filter((item) => item.categoryId === listing.categoryId && item.id !== listing.id)
+    .slice(0, count)
 }
 
 export function selectListingDetail(data: AppData, id: number): ListingDetail | null {

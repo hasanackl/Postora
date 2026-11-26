@@ -1,0 +1,10 @@
+export type Permission =
+  | 'userPanel:access'
+  | 'listing:create'
+  | 'favorite:manage'
+  | 'order:create'
+  | 'adminPanel:access'
+  | 'listing:moderate'
+  | 'user:manage'
+  | 'order:manage'
+  | 'report:view'

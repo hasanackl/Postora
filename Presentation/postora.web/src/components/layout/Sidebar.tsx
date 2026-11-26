@@ -17,6 +17,7 @@ import {
 import { faHeart } from '@fortawesome/free-regular-svg-icons'
 import { useAuth } from '../../hooks/useAuth'
 import { getInitials } from '../../utils/getInitials'
+import { useCan } from '../../hooks/useCan'
 
 type SidebarProps = {
   isOpen: boolean
@@ -33,6 +34,8 @@ function Sidebar({ isOpen, onClose }: SidebarProps) {
   const { t, i18n } = useTranslation()
   const isTr = i18n.language === 'tr'
   const { user, logout } = useAuth()
+  const can = useCan()
+  const showUserLinks = !user || can('userPanel:access')
 
   function handleLogout() {
     logout()
@@ -113,29 +116,36 @@ function Sidebar({ isOpen, onClose }: SidebarProps) {
             <FontAwesomeIcon icon={faHouse} className={iconClass} />
             {t('sidebar.home')}
           </Link>
-          <Link to="/categories" onClick={onClose} className={linkClass}>
+          <Link to="/listings" onClick={onClose} className={linkClass}>
             <FontAwesomeIcon icon={faTableCellsLarge} className={iconClass} />
             {t('sidebar.categories')}
           </Link>
 
-          <p className={labelClass}>{t('sidebar.account')}</p>
-          <Link to="/listings/new" onClick={onClose} className={linkClass}>
-            <FontAwesomeIcon icon={faPlus} className={iconClass} />
-            {t('sidebar.postListing')}
-          </Link>
-          <Link to="/my-listings" onClick={onClose} className={linkClass}>
-            <FontAwesomeIcon icon={faList} className={iconClass} />
-            {t('sidebar.myListings')}
-          </Link>
-          <Link to="/favorites" onClick={onClose} className={linkClass}>
-            <FontAwesomeIcon icon={faHeart} className={iconClass} />
-            {t('sidebar.favorites')}
-          </Link>
-          <Link to="/orders" onClick={onClose} className={linkClass}>
-            <FontAwesomeIcon icon={faBoxOpen} className={iconClass} />
-            {t('sidebar.orders')}
-          </Link>
-          {user?.role === 'admin' && (
+          {showUserLinks && (
+            <>
+              <p className={labelClass}>{t('sidebar.account')}</p>
+              {(!user || can('listing:create')) && (
+                <Link to="/listings/new" onClick={onClose} className={linkClass}>
+                  <FontAwesomeIcon icon={faPlus} className={iconClass} />
+                  {t('sidebar.postListing')}
+                </Link>
+              )}
+              <Link to="/my-listings" onClick={onClose} className={linkClass}>
+                <FontAwesomeIcon icon={faList} className={iconClass} />
+                {t('sidebar.myListings')}
+              </Link>
+              <Link to="/favorites" onClick={onClose} className={linkClass}>
+                <FontAwesomeIcon icon={faHeart} className={iconClass} />
+                {t('sidebar.favorites')}
+              </Link>
+              <Link to="/orders" onClick={onClose} className={linkClass}>
+                <FontAwesomeIcon icon={faBoxOpen} className={iconClass} />
+                {t('sidebar.orders')}
+              </Link>
+            </>
+          )}
+
+          {can('adminPanel:access') && (
             <Link to="/admin" onClick={onClose} className={linkClass}>
               <FontAwesomeIcon icon={faShieldHalved} className={iconClass} />
               {t('sidebar.adminPanel')}

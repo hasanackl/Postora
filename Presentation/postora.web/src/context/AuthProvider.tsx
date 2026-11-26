@@ -2,7 +2,10 @@ import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { AuthContext } from './AuthContext'
 import type { RegisterInput, StoredUser, User } from '../types/user'
+import type { LoginResult } from '../types/loginResult'
+import type { Permission } from '../types/permission'
 import { normalizeEmail, normalizePhone } from '../utils/normalize'
+import { hasPermission } from '../utils/access'
 import { readStorage, writeStorage, removeStorage } from '../lib/storage'
 import { STORAGE_KEYS } from '../constants/storageKeys'
 import { useAppData } from '../hooks/useAppData'
@@ -15,25 +18,39 @@ type AuthProviderProps = {
 
 function AuthProvider({ children }: AuthProviderProps) {
   const { data, dispatch } = useAppData()
-  const [user, setUser] = useState<User | null>(() => readStorage<User | null>(STORAGE_KEYS.user, null))
+  const [sessionUser, setSessionUser] = useState<User | null>(() =>
+    readStorage<User | null>(STORAGE_KEYS.user, null),
+  )
 
-  function saveUser(newUser: User) {
-    setUser(newUser)
+  const storedUser = sessionUser ? data.users.find((item) => item.id === sessionUser.id) : undefined
+  const user = storedUser && storedUser.isActive ? toPublicUser(storedUser) : null
+
+  function saveSession(newUser: User) {
+    setSessionUser(newUser)
     writeStorage(STORAGE_KEYS.user, newUser)
   }
 
-    async function login(email: string, password: string) {
+  async function login(email: string, password: string, requiredPermission?: Permission): Promise<LoginResult> {
     const normalizedEmail = normalizeEmail(email)
     const found = data.users.find(
       (item) => normalizeEmail(item.email) === normalizedEmail && item.password === password,
     )
 
     if (!found) {
-      return false
+      return { ok: false, reason: 'invalidCredentials' }
     }
 
-    saveUser(toPublicUser(found))
-    return true
+    if (!found.isActive) {
+      return { ok: false, reason: 'inactive' }
+    }
+
+    if (requiredPermission && !hasPermission(found, requiredPermission)) {
+      return { ok: false, reason: 'forbidden' }
+    }
+
+    const publicUser = toPublicUser(found)
+    saveSession(publicUser)
+    return { ok: true, user: publicUser }
   }
 
   async function register(input: RegisterInput) {
@@ -57,12 +74,12 @@ function AuthProvider({ children }: AuthProviderProps) {
     }
 
     dispatch({ type: 'user/registered', user: newUser })
-    saveUser(toPublicUser(newUser))
+    saveSession(toPublicUser(newUser))
     return true
   }
 
   function logout() {
-    setUser(null)
+    setSessionUser(null)
     removeStorage(STORAGE_KEYS.user)
   }
 

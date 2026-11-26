@@ -1,42 +1,19 @@
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faRightToBracket } from '@fortawesome/free-solid-svg-icons'
-import { useAuth } from '../../hooks/useAuth'
-import { loginSchema } from '../../schemas/authSchemas'
-import type { LoginFormValues } from '../../schemas/authSchemas'
-import TextInput from '../../components/common/TextInput'
-import Button from '../../components/common/Button'
-import FieldError from '../../components/common/FieldError'
+import { ROLE_HOME_PATH } from '../../constants/access'
+import type { User } from '../../types/user'
+import LoginForm from '../../components/auth/LoginForm'
 
 function LoginPage() {
   const { t } = useTranslation()
-  const { login } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
-  const from = (location.state as { from?: string } | null)?.from ?? '/'
+  const from = (location.state as { from?: string } | null)?.from
 
-  const {
-    register,
-    handleSubmit,
-    setError,
-    formState: { errors, isSubmitting },
-  } = useForm<LoginFormValues>({
-    resolver: zodResolver(loginSchema),
-    defaultValues: { email: '', password: '' },
-  })
-
-  async function onSubmit(values: LoginFormValues) {
-    const success = await login(values.email, values.password)
-
-    if (!success) {
-      setError('root', { message: 'auth.loginError' })
-      return
-    }
-
-    navigate(from, { replace: true })
+  function handleSuccess(user: User) {
+    navigate(from ?? ROLE_HOME_PATH[user.role], { replace: true })
   }
 
   return (
@@ -48,29 +25,7 @@ function LoginPage() {
         <h1 className="font-heading text-2xl font-bold">{t('auth.loginTitle')}</h1>
         <p className="text-muted text-sm mt-1 mb-6">{t('auth.loginText')}</p>
 
-        <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
-          <TextInput
-            label={t('auth.email')}
-            type="email"
-            autoComplete="email"
-            error={errors.email?.message}
-            {...register('email')}
-          />
-
-          <TextInput
-            label={t('auth.password')}
-            type="password"
-            autoComplete="current-password"
-            error={errors.password?.message}
-            {...register('password')}
-          />
-
-          <FieldError messageKey={errors.root?.message} />
-
-          <Button type="submit" size="lg" fullWidth disabled={isSubmitting}>
-            {t('auth.loginButton')}
-          </Button>
-        </form>
+        <LoginForm onSuccess={handleSuccess} />
 
         <div className="mt-6 p-3 rounded-lg bg-mint text-xs text-primary-dark">
           <p className="font-semibold mb-1">{t('auth.demoAccounts')}</p>

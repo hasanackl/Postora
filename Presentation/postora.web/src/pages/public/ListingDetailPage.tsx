@@ -1,16 +1,23 @@
+import { useMemo } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faCamera, faCartShopping, faShieldHalved } from '@fortawesome/free-solid-svg-icons'
+import { faCartShopping, faMagnifyingGlass, faShieldHalved } from '@fortawesome/free-solid-svg-icons'
 import { useAppData } from '../../hooks/useAppData'
-import { selectListingDetail } from '../../store/selectors'
+import { selectListingDetail, selectSimilarListings } from '../../store/selectors'
 import { formatPrice } from '../../utils/formatPrice'
 import { formatDate } from '../../utils/date'
 import { getInitials } from '../../utils/getInitials'
-import NotFoundPage from './NotFoundPage'
+import { CATEGORY_ICONS, DEFAULT_CATEGORY_ICON } from '../../constants/categoryIcons'
+import { getButtonClass } from '../../constants/buttonStyles'
 import FavoriteButton from '../../components/listing/FavoriteButton'
+import ListingGallery from '../../components/listing/ListingGallery'
+import SimilarListingsSection from '../../components/listing/SimilarListingsSection'
 import Badge from '../../components/common/Badge'
 import Button from '../../components/common/Button'
+import EmptyState from '../../components/common/EmptyState'
+
+const SIMILAR_COUNT = 4
 
 const boxClass = 'p-[22px] rounded-[18px] border border-line bg-white'
 const rowClass = 'flex justify-between gap-3 py-2.5 border-b border-line last:border-b-0 text-sm'
@@ -19,45 +26,60 @@ function ListingDetailPage() {
   const { id } = useParams()
   const { t, i18n } = useTranslation()
   const { data } = useAppData()
-  const listing = selectListingDetail(data, Number(id))
+  const listingId = Number(id)
+
+  const listing = useMemo(() => selectListingDetail(data, listingId), [data, listingId])
+  const similarListings = useMemo(
+    () => (listing ? selectSimilarListings(data, listing, SIMILAR_COUNT) : []),
+    [data, listing],
+  )
 
   if (!listing) {
-    return <NotFoundPage />
+    return (
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-12">
+        <title>{`${t('listingDetail.notFoundTitle')} | Postora`}</title>
+        <EmptyState
+          icon={faMagnifyingGlass}
+          title={t('listingDetail.notFoundTitle')}
+          text={t('listingDetail.notFoundText')}
+          action={
+            <Link to="/listings" className={getButtonClass()}>
+              {t('listingDetail.browse')}
+            </Link>
+          }
+        />
+      </div>
+    )
   }
 
   const isTr = i18n.language === 'tr'
   const categoryName = isTr ? listing.categoryNameTr : listing.categoryNameEn
-  const coverPhoto = listing.photos[0]
+  const categoryIcon = CATEGORY_ICONS[listing.categoryIcon] ?? DEFAULT_CATEGORY_ICON
 
   return (
     <div className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-5 pb-14 flex flex-col gap-5">
+      <title>{`${listing.title} | Postora`}</title>
 
       <nav aria-label={t('listingDetail.breadcrumb')} className="flex flex-wrap gap-2 text-sm text-muted">
         <Link to="/" className="text-primary hover:underline">{t('listingDetail.home')}</Link>
-        <span>/</span>
-        <span>{categoryName}</span>
-        <span>/</span>
-        <span className="text-ink">{listing.title}</span>
+        <span aria-hidden="true">/</span>
+        <Link to="/listings" className="text-primary hover:underline">{t('listingDetail.listings')}</Link>
+        <span aria-hidden="true">/</span>
+        <Link to={`/listings?category=${listing.categorySlug}`} className="text-primary hover:underline">
+          {categoryName}
+        </Link>
+        <span aria-hidden="true">/</span>
+        <span className="text-ink" aria-current="page">{listing.title}</span>
       </nav>
 
       <div className="flex flex-wrap items-start gap-6">
-
         <div className="flex-[999_1_560px] min-w-0 flex flex-col gap-5">
-          <div className="p-3 rounded-[18px] border border-line bg-white">
-            <div className="relative h-72 sm:h-[440px] flex items-center justify-center overflow-hidden rounded-[14px] bg-mint text-primary text-7xl">
-              {coverPhoto ? (
-                <img src={coverPhoto} alt={listing.title} className="w-full h-full object-cover" />
-              ) : (
-                <FontAwesomeIcon icon={faCamera} />
-              )}
-              {listing.photos.length > 0 && (
-                <span className="absolute right-3.5 bottom-3.5 px-2.5 py-1 flex items-center gap-1.5 rounded-lg bg-ink/75 text-white text-[13px]">
-                  <FontAwesomeIcon icon={faCamera} />
-                  {listing.photos.length}
-                </span>
-              )}
-            </div>
-          </div>
+          <ListingGallery
+            key={listing.id}
+            photos={listing.photos}
+            title={listing.title}
+            placeholderIcon={categoryIcon}
+          />
 
           <div className={boxClass}>
             <h2 className="font-heading text-[22px] font-bold">{t('listingDetail.description')}</h2>
@@ -68,10 +90,8 @@ function ListingDetailPage() {
         <aside className="flex-[1_1_340px] min-w-0 flex flex-col gap-4">
           <div className={`${boxClass} flex flex-col gap-3.5`}>
             <div className="flex flex-wrap gap-2">
-                <div className="flex flex-wrap gap-2">
-                    <Badge tone="mint">{t('listingDetail.published')}</Badge>
-                    <Badge tone="sand">{t('listingDetail.fromOwner')}</Badge>
-                </div>
+              <Badge tone="mint">{t('listingDetail.published')}</Badge>
+              <Badge tone="sand">{t('listingDetail.fromOwner')}</Badge>
             </div>
 
             <h1 className="font-heading text-[28px] font-bold leading-[1.15] tracking-[-0.5px] text-balance">
@@ -102,8 +122,8 @@ function ListingDetailPage() {
             </dl>
 
             <Button variant="accent" size="lg">
-                 <FontAwesomeIcon icon={faCartShopping} />
-                 {t('listingDetail.order')}
+              <FontAwesomeIcon icon={faCartShopping} />
+              {t('listingDetail.order')}
             </Button>
             <FavoriteButton listingId={listing.id} variant="full" />
           </div>
@@ -128,8 +148,9 @@ function ListingDetailPage() {
             <p>{t('listingDetail.safety')}</p>
           </div>
         </aside>
-
       </div>
+
+      <SimilarListingsSection listings={similarListings} categorySlug={listing.categorySlug} />
     </div>
   )
 }

@@ -18,6 +18,8 @@ export type Listing = {
 export type ListingView = Listing & {
   categoryNameTr: string
   categoryNameEn: string
+  categorySlug: string
+  categoryIcon: string
   cityName: string
 }
 
