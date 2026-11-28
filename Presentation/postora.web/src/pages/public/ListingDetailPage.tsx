@@ -36,7 +36,7 @@ function ListingDetailPage() {
 
   if (!listing) {
     return (
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-12">
+      <div className="page-container py-12">
         <title>{`${t('listingDetail.notFoundTitle')} | Postora`}</title>
         <EmptyState
           icon={faMagnifyingGlass}
@@ -57,7 +57,7 @@ function ListingDetailPage() {
   const categoryIcon = CATEGORY_ICONS[listing.categoryIcon] ?? DEFAULT_CATEGORY_ICON
 
   return (
-    <div className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-5 pb-14 flex flex-col gap-5">
+    <div className="page-container pt-5 pb-14 flex flex-col gap-5">
       <title>{`${listing.title} | Postora`}</title>
 
       <nav aria-label={t('listingDetail.breadcrumb')} className="flex flex-wrap gap-2 text-sm text-muted">

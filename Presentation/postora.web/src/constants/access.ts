@@ -10,3 +10,8 @@ export const ROLE_HOME_PATH: Record<UserRole, string> = {
   user: '/',
   admin: '/admin',
 }
+
+export const ROLE_LABEL_KEYS: Record<UserRole, string> = {
+  user: 'sidebar.roleUser',
+  admin: 'sidebar.roleAdmin',
+}

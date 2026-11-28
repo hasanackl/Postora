@@ -92,7 +92,7 @@ function ListingsPage() {
   }
 
   return (
-    <section className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-7 pb-14 flex flex-col gap-5">
+    <section className="page-container pt-7 pb-14 flex flex-col gap-5">
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
           <h1 className="font-heading text-[26px] font-bold tracking-[-0.5px]">

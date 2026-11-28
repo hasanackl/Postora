@@ -6,6 +6,7 @@ import { faHeart, faUser } from '@fortawesome/free-regular-svg-icons'
 import { useAuth } from '../../hooks/useAuth'
 import HeaderSearch from './HeaderSearch'
 import { useCan } from '../../hooks/useCan'
+import { ROLE_LABEL_KEYS } from '../../constants/access'
 
 type HeaderProps = {
   onMenuClick: () => void
@@ -24,7 +25,7 @@ function Header({ onMenuClick }: HeaderProps) {
 
   return (
     <header className="bg-white border-b border-line">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-3 lg:py-4 flex flex-wrap items-center gap-3 lg:gap-4">
+      <div className="page-container py-3 lg:py-4 flex flex-wrap items-center gap-3 lg:gap-4">
 
         <button
           onClick={onMenuClick}
@@ -67,17 +68,22 @@ function Header({ onMenuClick }: HeaderProps) {
             {isTr ? 'EN' : 'TR'}
           </button>
 
-          <Link
-            to="/favorites"
-            aria-label={t('header.favorites')}
-            className="w-11 h-11 flex items-center justify-center rounded-xl text-lg text-primary-dark"
-          >
-            <FontAwesomeIcon icon={faHeart} />
-          </Link>
+          {(!user || can('favorite:manage')) && (
+            <Link
+              to="/favorites"
+              aria-label={t('header.favorites')}
+              className="w-11 h-11 flex items-center justify-center rounded-xl text-lg text-primary-dark"
+            >
+              <FontAwesomeIcon icon={faHeart} />
+            </Link>
+          )}
 
           {user ? (
             <>
-              <span className="hidden sm:inline font-medium">{user.fullName}</span>
+              <div className="hidden sm:flex flex-col items-end leading-tight">
+                <span className="font-medium">{user.fullName}</span>
+                <span className="text-xs text-muted">{t(ROLE_LABEL_KEYS[user.role])}</span>
+              </div>              
               <button
                 type="button"
                 onClick={logout}
@@ -101,7 +107,7 @@ function Header({ onMenuClick }: HeaderProps) {
 
           {(!user || can('listing:create')) && (
             <Link
-              to="/listings/new"
+              to="/my-listings/new"
               aria-label={t('header.postListing')}
               className="h-11 px-3 sm:px-[18px] inline-flex items-center gap-2 rounded-xl bg-accent text-white font-medium"
             >

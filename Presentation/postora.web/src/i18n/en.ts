@@ -34,6 +34,26 @@ export const en = {
     roleUser: 'Member',
     roleAdmin: 'Admin',
   },
+  userNav: {
+    label: 'Account menu',
+    dashboard: 'Overview',
+    newListing: 'Post a listing',
+    myListings: 'My listings',
+    favorites: 'Favorites',
+    orders: 'My orders',
+    notifications: 'Notifications',
+    profile: 'Profile',
+  },
+  adminNav: {
+    label: 'Admin menu',
+    dashboard: 'Dashboard',
+    listings: 'Listing moderation',
+    users: 'Users',
+    orders: 'Orders',
+    reports: 'Reports',
+    auditLog: 'Audit log',
+    settings: 'Settings',
+  },
   home: {
     hero: {
       badge: 'Direct from owners',

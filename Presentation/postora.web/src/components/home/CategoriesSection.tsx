@@ -11,7 +11,7 @@ function CategoriesSection() {
   const isTr = i18n.language === 'tr'
 
   return (
-    <section className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-8 pb-2 flex flex-col gap-4">
+    <section className="page-container pt-8 pb-2 flex flex-col gap-4">
       <h2 className="font-heading text-[26px] font-bold tracking-[-0.5px]">
         {t('home.categories.title')}
       </h2>

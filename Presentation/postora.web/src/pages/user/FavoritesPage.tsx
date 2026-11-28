@@ -15,7 +15,7 @@ function FavoritesPage() {
   const listings = selectListingsByIds(data, favoriteIds)
 
   return (
-    <section className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-7 pb-14 flex flex-col gap-4">
+    <section className="flex flex-col gap-4">
       <div>
         <h1 className="font-heading text-[26px] font-bold tracking-[-0.5px]">
           {t('favorites.title')}

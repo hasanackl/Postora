@@ -36,6 +36,26 @@ export const tr: typeof en = {
     roleUser: 'Üye',
     roleAdmin: 'Yönetici',
   },
+  userNav: {
+    label: 'Hesap menüsü',
+    dashboard: 'Genel bakış',
+    newListing: 'İlan ver',
+    myListings: 'İlanlarım',
+    favorites: 'Favorilerim',
+    orders: 'Siparişlerim',
+    notifications: 'Bildirimler',
+    profile: 'Profil',
+  },
+  adminNav: {
+    label: 'Yönetim menüsü',
+    dashboard: 'Panel',
+    listings: 'İlan moderasyonu',
+    users: 'Kullanıcılar',
+    orders: 'Siparişler',
+    reports: 'Raporlar',
+    auditLog: 'İşlem geçmişi',
+    settings: 'Ayarlar',
+  },
   home: {
     hero: {
       badge: 'Sahibinden, aracısız',

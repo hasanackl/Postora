@@ -8,7 +8,7 @@ function NotFoundPage() {
   const { t } = useTranslation()
 
   return (
-    <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-12">
+    <div className="page-container py-12">
       <EmptyState
         icon={faSignsPost}
         title={t('notFound.title')}

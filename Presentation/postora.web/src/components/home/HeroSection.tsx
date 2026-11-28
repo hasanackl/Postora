@@ -7,7 +7,7 @@ function HeroSection() {
 
   return (
     <section className="bg-primary text-page overflow-hidden">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-8 lg:py-10 flex items-center gap-10">
+      <div className="page-container py-8 lg:py-10 flex items-center gap-10">
 
         <div className="flex-1 min-w-0 flex flex-col gap-4">
           <span className="self-start px-3 py-1.5 rounded-full border border-dashed border-peach text-peach text-[13px] font-medium uppercase tracking-[1.2px]">

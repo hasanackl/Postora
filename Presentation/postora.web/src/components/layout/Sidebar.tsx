@@ -18,6 +18,7 @@ import { faHeart } from '@fortawesome/free-regular-svg-icons'
 import { useAuth } from '../../hooks/useAuth'
 import { getInitials } from '../../utils/getInitials'
 import { useCan } from '../../hooks/useCan'
+import { ROLE_LABEL_KEYS } from '../../constants/access'
 
 type SidebarProps = {
   isOpen: boolean
@@ -81,9 +82,7 @@ function Sidebar({ isOpen, onClose }: SidebarProps) {
             </span>
             <div className="flex-1 min-w-0">
               <p className="font-heading font-bold truncate">{user.fullName}</p>
-              <p className="text-xs">
-                {user.role === 'admin' ? t('sidebar.roleAdmin') : t('sidebar.roleUser')}
-              </p>
+              <p className="text-xs">{t(ROLE_LABEL_KEYS[user.role])}</p>
             </div>
             <button
               type="button"
@@ -125,7 +124,7 @@ function Sidebar({ isOpen, onClose }: SidebarProps) {
             <>
               <p className={labelClass}>{t('sidebar.account')}</p>
               {(!user || can('listing:create')) && (
-                <Link to="/listings/new" onClick={onClose} className={linkClass}>
+                <Link to="/my-listings/new" onClick={onClose} className={linkClass}>
                   <FontAwesomeIcon icon={faPlus} className={iconClass} />
                   {t('sidebar.postListing')}
                 </Link>

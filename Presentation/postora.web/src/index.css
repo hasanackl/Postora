@@ -18,6 +18,10 @@
     --color-danger-dark: #912018;
 }
 
+@utility page-container {
+    @apply w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8;
+}
+
 body {
     @apply bg-page font-sans text-ink;
 }

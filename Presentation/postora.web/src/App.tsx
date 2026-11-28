@@ -1,31 +1,25 @@
-import { useState } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import ScrollToTop from './components/layout/ScrollToTop'
-import Header from './components/layout/Header'
-import Sidebar from './components/layout/Sidebar'
-import Footer from './components/layout/Footer'
+import PublicLayout from './components/layout/PublicLayout'
+import UserLayout from './components/layout/UserLayout'
+import AdminLayout from './components/layout/AdminLayout'
 import PermissionRoute from './components/routes/PermissionRoute'
-import UnauthorizedPage from './pages/public/UnauthorizedPage'
-import AdminLoginPage from './pages/admin/AdminLoginPage'
 import HomePage from './pages/public/HomePage'
+import ListingsPage from './pages/public/ListingsPage'
 import ListingDetailPage from './pages/public/ListingDetailPage'
 import LoginPage from './pages/public/LoginPage'
 import RegisterPage from './pages/public/RegisterPage'
+import UnauthorizedPage from './pages/public/UnauthorizedPage'
 import NotFoundPage from './pages/public/NotFoundPage'
+import AdminLoginPage from './pages/admin/AdminLoginPage'
 import FavoritesPage from './pages/user/FavoritesPage'
-import ListingsPage from './pages/public/ListingsPage'
 
 function App() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
-
   return (
-    <div className="min-h-screen flex flex-col">
+    <>
       <ScrollToTop />
-      <Header onMenuClick={() => setIsMenuOpen(true)} />
-      <Sidebar isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
-
-      <main className="flex-1">
-        <Routes>
+      <Routes>
+        <Route element={<PublicLayout />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/listings" element={<ListingsPage />} />
           <Route path="/listings/:id" element={<ListingDetailPage />} />
@@ -34,27 +28,36 @@ function App() {
           <Route path="/admin/login" element={<AdminLoginPage />} />
           <Route path="/unauthorized" element={<UnauthorizedPage />} />
 
-          <Route element={<PermissionRoute permission="listing:create" />}>
-            <Route path="/listings/new" element={<NotFoundPage />} />
-          </Route>
-
           <Route element={<PermissionRoute permission="userPanel:access" />}>
-            <Route path="/my-listings" element={<NotFoundPage />} />
-            <Route path="/favorites" element={<FavoritesPage />} />
-            <Route path="/orders" element={<NotFoundPage />} />
+            <Route element={<UserLayout />}>
+              <Route path="/dashboard" element={<NotFoundPage />} />
+              <Route element={<PermissionRoute permission="listing:create" />}>
+                <Route path="/my-listings/new" element={<NotFoundPage />} />
+              </Route>
+              <Route path="/my-listings" element={<NotFoundPage />} />
+              <Route path="/favorites" element={<FavoritesPage />} />
+              <Route path="/orders" element={<NotFoundPage />} />
+              <Route path="/notifications" element={<NotFoundPage />} />
+              <Route path="/profile" element={<NotFoundPage />} />
+            </Route>
           </Route>
 
           <Route element={<PermissionRoute permission="adminPanel:access" loginPath="/admin/login" />}>
-            <Route path="/admin" element={<NotFoundPage />} />
+            <Route element={<AdminLayout />}>
+              <Route path="/admin" element={<NotFoundPage />} />
+              <Route path="/admin/listings" element={<NotFoundPage />} />
+              <Route path="/admin/users" element={<NotFoundPage />} />
+              <Route path="/admin/orders" element={<NotFoundPage />} />
+              <Route path="/admin/reports" element={<NotFoundPage />} />
+              <Route path="/admin/audit-log" element={<NotFoundPage />} />
+              <Route path="/admin/settings" element={<NotFoundPage />} />
+            </Route>
           </Route>
 
           <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </main>
-
-      <Footer />
-
-    </div>
+        </Route>
+      </Routes>
+    </>
   )
 }
 

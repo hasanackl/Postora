@@ -9,7 +9,7 @@ function Footer() {
 
   return (
     <footer className="bg-primary-dark text-sage">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-sm">
+      <div className="page-container py-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-sm">
         <Link to="/" className="font-heading text-lg font-bold text-page">
           postora
         </Link>

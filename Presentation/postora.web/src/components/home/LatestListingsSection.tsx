@@ -14,7 +14,7 @@ function LatestListingsSection() {
   const listings = selectApprovedListings(data).slice(0, LATEST_COUNT)
 
   return (
-    <section className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-7 pb-14 flex flex-col gap-4">
+    <section className="page-container pt-7 pb-14 flex flex-col gap-4">
       <div className="flex items-end justify-between gap-4">
         <div>
           <h2 className="font-heading text-[26px] font-bold tracking-[-0.5px]">
