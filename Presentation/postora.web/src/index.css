@@ -16,6 +16,19 @@
     --color-sage: #c9ddd5;
     --color-danger: #b42318;
     --color-danger-dark: #912018;
+    --animate-toast-in: toast-in 0.25s ease-out;
+
+    @keyframes toast-in {
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
 }
 
 @utility page-container {

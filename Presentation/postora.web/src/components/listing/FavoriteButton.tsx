@@ -6,6 +6,7 @@ import { faHeart as faHeartSolid } from '@fortawesome/free-solid-svg-icons'
 import { useAuth } from '../../hooks/useAuth'
 import { useFavorites } from '../../hooks/useFavorites'
 import { useCan } from '../../hooks/useCan'
+import { useToast } from '../../hooks/useToast'
 
 type FavoriteButtonProps = {
   listingId: number
@@ -19,6 +20,7 @@ function FavoriteButton({ listingId, variant = 'icon' }: FavoriteButtonProps) {
   const navigate = useNavigate()
   const location = useLocation()
   const can = useCan()
+  const toast = useToast()
 
   if (user && !can('favorite:manage')) {
     return null
@@ -35,6 +37,7 @@ function FavoriteButton({ listingId, variant = 'icon' }: FavoriteButtonProps) {
     }
 
     toggleFavorite(listingId)
+    toast.success(active ? 'toast.favoriteRemoved' : 'toast.favoriteAdded')
   }
 
   if (variant === 'full') {

@@ -215,6 +215,12 @@ export const tr: typeof en = {
     title: 'Erişim yetkin yok',
     text: 'Bu sayfayı görüntülemek için gerekli yetkiye sahip değilsin.',
   },
+  toast: {
+    close: 'Bildirimi kapat',
+    loggedIn: 'Giriş yapıldı.',
+    favoriteAdded: 'Favorilere eklendi.',
+    favoriteRemoved: 'Favorilerden çıkarıldı.',
+  },
   validation: {
     required: 'Bu alan zorunlu.',
     fullName: 'Ad soyad en az 3 karakter olmalı.',

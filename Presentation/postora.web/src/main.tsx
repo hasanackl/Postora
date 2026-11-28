@@ -6,15 +6,18 @@ import './i18n'
 import App from './App.tsx'
 import AppDataProvider from './store/AppDataProvider'
 import AuthProvider from './context/AuthProvider'
+import ToastProvider from './context/ToastProvider'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
-      <AppDataProvider>
-        <AuthProvider>
-          <App />
-        </AuthProvider>
-      </AppDataProvider>
+      <ToastProvider>
+        <AppDataProvider>
+          <AuthProvider>
+            <App />
+          </AuthProvider>
+        </AppDataProvider>
+      </ToastProvider>
     </BrowserRouter>
   </StrictMode>,
 )

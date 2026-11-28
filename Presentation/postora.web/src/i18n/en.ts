@@ -213,6 +213,12 @@ export const en = {
     title: 'Access denied',
     text: "You don't have permission to view this page.",
   },
+  toast: {
+    close: 'Close notification',
+    loggedIn: 'You are logged in.',
+    favoriteAdded: 'Added to favorites.',
+    favoriteRemoved: 'Removed from favorites.',
+  },
   validation: {
     required: 'This field is required.',
     fullName: 'Full name must be at least 3 characters.',

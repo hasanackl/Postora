@@ -10,6 +10,7 @@ import type { User } from '../../types/user'
 import TextInput from '../common/TextInput'
 import Button from '../common/Button'
 import FieldError from '../common/FieldError'
+import { useToast } from '../../hooks/useToast'
 
 type LoginFormProps = {
   requiredPermission?: Permission
@@ -19,6 +20,7 @@ type LoginFormProps = {
 function LoginForm({ requiredPermission, onSuccess }: LoginFormProps) {
   const { t } = useTranslation()
   const { login } = useAuth()
+  const toast = useToast()
 
   const {
     register,
@@ -38,6 +40,7 @@ function LoginForm({ requiredPermission, onSuccess }: LoginFormProps) {
       return
     }
 
+    toast.success('toast.loggedIn')
     onSuccess(result.user)
   }
 
