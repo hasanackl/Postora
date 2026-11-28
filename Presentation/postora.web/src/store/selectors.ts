@@ -1,6 +1,8 @@
 import type { AppData } from '../types/appData'
 import type { Listing, ListingDetail, ListingView } from '../types/listing'
 import type { StoredUser, User } from '../types/user'
+import type { UserDashboard } from '../types/dashboard'
+import { LISTING_STATUSES } from '../constants/listingStatus'
 
 export function toPublicUser(user: StoredUser): User {
   return {
@@ -80,5 +82,24 @@ export function selectListingDetail(data: AppData, id: number): ListingDetail | 
     sellerName: owner?.fullName ?? '',
     sellerMemberSince: owner ? new Date(owner.createdDate).getFullYear() : 0,
     sellerListingCount: ownerListingCount,
+  }
+}
+
+export function selectUserDashboard(data: AppData, userId: number): UserDashboard {
+  const myListings = data.listings.filter((listing) => listing.ownerId === userId)
+
+  const statusCounts = LISTING_STATUSES.map((status) => ({
+    status,
+    count: myListings.filter((listing) => listing.status === status).length,
+  }))
+
+  return {
+    listingCount: myListings.length,
+    statusCounts,
+    favoriteCount: data.favorites.filter((item) => item.userId === userId).length,
+    orderCount: data.orders.filter((order) => order.buyerId === userId).length,
+    unreadNotificationCount: data.notifications.filter(
+      (item) => item.userId === userId && !item.isRead,
+    ).length,
   }
 }

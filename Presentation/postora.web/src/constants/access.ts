@@ -7,7 +7,7 @@ export const ROLE_PERMISSIONS: Record<UserRole, Permission[]> = {
 }
 
 export const ROLE_HOME_PATH: Record<UserRole, string> = {
-  user: '/',
+  user: '/dashboard',
   admin: '/admin',
 }
 

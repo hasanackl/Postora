@@ -13,6 +13,7 @@ import {
   faEnvelope,
   faGlobe,
   faRightFromBracket,
+  faGauge,
 } from '@fortawesome/free-solid-svg-icons'
 import { faHeart } from '@fortawesome/free-regular-svg-icons'
 import { useAuth } from '../../hooks/useAuth'
@@ -123,6 +124,10 @@ function Sidebar({ isOpen, onClose }: SidebarProps) {
           {showUserLinks && (
             <>
               <p className={labelClass}>{t('sidebar.account')}</p>
+              <Link to="/dashboard" onClick={onClose} className={linkClass}>
+                <FontAwesomeIcon icon={faGauge} className={iconClass} />
+                {t('userNav.dashboard')}
+              </Link>
               {(!user || can('listing:create')) && (
                 <Link to="/my-listings/new" onClick={onClose} className={linkClass}>
                   <FontAwesomeIcon icon={faPlus} className={iconClass} />

@@ -46,6 +46,18 @@ export const tr: typeof en = {
     notifications: 'Bildirimler',
     profile: 'Profil',
   },
+  dashboard: {
+    title: 'Genel bakış',
+    greeting: 'Merhaba {{name}}',
+    subtitle: 'Hesabındaki son durum burada.',
+    statusTitle: 'İlan durumların',
+    stats: {
+      listings: 'İlanlarım',
+      favorites: 'Favoriler',
+      orders: 'Siparişlerim',
+      notifications: 'Okunmamış bildirim',
+    },
+  },
   adminNav: {
     label: 'Yönetim menüsü',
     dashboard: 'Panel',

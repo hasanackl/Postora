@@ -44,6 +44,18 @@ export const en = {
     notifications: 'Notifications',
     profile: 'Profile',
   },
+  dashboard: {
+    title: 'Overview',
+    greeting: 'Hello {{name}}',
+    subtitle: "Here's what's happening with your account.",
+    statusTitle: 'Your listings by status',
+    stats: {
+      listings: 'My listings',
+      favorites: 'Favorites',
+      orders: 'My orders',
+      notifications: 'Unread notifications',
+    },
+  },
   adminNav: {
     label: 'Admin menu',
     dashboard: 'Dashboard',
