@@ -16,6 +16,8 @@ import SimilarListingsSection from '../../components/listing/SimilarListingsSect
 import Badge from '../../components/common/Badge'
 import Button from '../../components/common/Button'
 import EmptyState from '../../components/common/EmptyState'
+import { useAuth } from '../../hooks/useAuth'
+import StatusBadge from '../../components/common/StatusBadge'
 
 const SIMILAR_COUNT = 4
 
@@ -27,8 +29,13 @@ function ListingDetailPage() {
   const { t, i18n } = useTranslation()
   const { data } = useAppData()
   const listingId = Number(id)
+  const { user } = useAuth()
+  const viewerId = user?.id ?? null
 
-  const listing = useMemo(() => selectListingDetail(data, listingId), [data, listingId])
+  const listing = useMemo(
+    () => selectListingDetail(data, listingId, viewerId),
+    [data, listingId, viewerId],
+  )
   const similarListings = useMemo(
     () => (listing ? selectSimilarListings(data, listing, SIMILAR_COUNT) : []),
     [data, listing],
@@ -71,6 +78,13 @@ function ListingDetailPage() {
         <span aria-hidden="true">/</span>
         <span className="text-ink" aria-current="page">{listing.title}</span>
       </nav>
+
+      {listing.status !== 'approved' && (
+        <p className="flex flex-wrap items-center gap-2 p-3 rounded-xl bg-sand text-sm">
+          <StatusBadge status={listing.status} />
+          {t('listingDetail.previewNotice')}
+        </p>
+      )}
 
       <div className="flex flex-wrap items-start gap-6">
         <div className="flex-[999_1_560px] min-w-0 flex flex-col gap-5">

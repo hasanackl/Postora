@@ -1,5 +1,6 @@
 import type { AppData } from '../types/appData'
 import type { AppAction } from './actions'
+import type { Listing } from '../types/listing'
 
 export function appReducer(state: AppData, action: AppAction): AppData {
   switch (action.type) {
@@ -8,6 +9,24 @@ export function appReducer(state: AppData, action: AppAction): AppData {
 
     case 'listing/created':
       return { ...state, listings: [...state.listings, action.listing] }
+
+    case 'listing/archived':
+      return {
+        ...state,
+        listings: state.listings.map((listing): Listing =>
+          listing.id === action.listingId
+            ? { ...listing, status: 'archived', updatedDate: action.date }
+            : listing,
+        ),
+      }
+
+    case 'listing/deleted':
+      return {
+        ...state,
+        listings: state.listings.filter((listing) => listing.id !== action.listingId),
+        favorites: state.favorites.filter((item) => item.listingId !== action.listingId),
+        notifications: state.notifications.filter((item) => item.listingId !== action.listingId),
+      }
 
     case 'favorite/added': {
       const exists = state.favorites.some(

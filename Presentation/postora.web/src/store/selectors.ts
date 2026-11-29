@@ -1,7 +1,7 @@
 import type { AppData } from '../types/appData'
 import type { Listing, ListingDetail, ListingView } from '../types/listing'
 import type { StoredUser, User } from '../types/user'
-import type { UserDashboard } from '../types/dashboard'
+import type { StatusCount, UserDashboard } from '../types/dashboard'
 import { LISTING_STATUSES } from '../constants/listingStatus'
 
 export function toPublicUser(user: StoredUser): User {
@@ -70,8 +70,11 @@ export function selectSimilarListings(data: AppData, listing: Listing, count: nu
     .slice(0, count)
 }
 
-export function selectListingDetail(data: AppData, id: number): ListingDetail | null {
-  const listing = data.listings.find((item) => item.id === id && isApproved(item))
+export function selectListingDetail(data: AppData, id: number, viewerId: number | null): ListingDetail | null {
+  const listing = data.listings.find(
+    (item) => item.id === id && (isApproved(item) || item.ownerId === viewerId),
+  )
+
   if (!listing) return null
 
   const owner = data.users.find((user) => user.id === listing.ownerId)
@@ -87,13 +90,23 @@ export function selectListingDetail(data: AppData, id: number): ListingDetail | 
   }
 }
 
+export function countListingsByStatus(listings: Listing[]): StatusCount[] {
+  return LISTING_STATUSES.map((status) => ({
+    status,
+    count: listings.filter((listing) => listing.status === status).length,
+  }))
+}
+
+export function selectMyListings(data: AppData, ownerId: number): ListingView[] {
+  return data.listings
+    .filter((listing) => listing.ownerId === ownerId)
+    .sort((a, b) => b.updatedDate.localeCompare(a.updatedDate))
+    .map((listing) => toListingView(data, listing))
+}
+
 export function selectUserDashboard(data: AppData, userId: number): UserDashboard {
   const myListings = data.listings.filter((listing) => listing.ownerId === userId)
-
-  const statusCounts = LISTING_STATUSES.map((status) => ({
-    status,
-    count: myListings.filter((listing) => listing.status === status).length,
-  }))
+  const statusCounts = countListingsByStatus(myListings)
 
   return {
     listingCount: myListings.length,

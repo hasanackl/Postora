@@ -80,7 +80,7 @@ function NewListingPage() {
 
       dispatch({ type: 'listing/created', listing })
       toast.success(status === 'draft' ? 'toast.draftSaved' : 'toast.listingSent')
-      navigate('/dashboard')
+      navigate('/my-listings')
     })
   }
 
