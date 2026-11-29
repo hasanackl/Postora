@@ -106,6 +106,15 @@ export const en = {
     filteredEmpty: 'No listings with this status.',
     showAll: 'Show all',
   },
+  editListing: {
+    pageTitle: 'Edit listing',
+    pageText: 'Make your changes, then save as draft or send for approval again.',
+    notFoundTitle: 'Listing not found',
+    notFoundText: "This listing doesn't exist or doesn't belong to you.",
+    lockedTitle: "This listing can't be edited",
+    lockedText: 'Only draft and rejected listings can be edited.',
+    backToListings: 'Back to my listings',
+  },
   adminNav: {
     label: 'Admin menu',
     dashboard: 'Dashboard',

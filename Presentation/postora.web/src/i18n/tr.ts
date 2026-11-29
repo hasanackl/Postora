@@ -108,6 +108,15 @@ export const tr: typeof en = {
     filteredEmpty: 'Bu durumda ilanın yok.',
     showAll: 'Tümünü göster',
   },
+  editListing: {
+    pageTitle: 'İlanı düzenle',
+    pageText: 'Değişikliklerini yap, taslak olarak kaydet ya da tekrar onaya gönder.',
+    notFoundTitle: 'İlan bulunamadı',
+    notFoundText: 'Bu ilan yok ya da sana ait değil.',
+    lockedTitle: 'Bu ilan düzenlenemez',
+    lockedText: 'Sadece taslak ve reddedilmiş ilanlar düzenlenebilir.',
+    backToListings: 'İlanlarıma dön',
+  },
   adminNav: {
     label: 'Yönetim menüsü',
     dashboard: 'Panel',

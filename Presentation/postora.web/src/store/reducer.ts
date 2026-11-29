@@ -10,6 +10,14 @@ export function appReducer(state: AppData, action: AppAction): AppData {
     case 'listing/created':
       return { ...state, listings: [...state.listings, action.listing] }
 
+    case 'listing/updated':
+      return {
+        ...state,
+        listings: state.listings.map((listing) =>
+          listing.id === action.listing.id ? action.listing : listing,
+        ),
+      }
+
     case 'listing/archived':
       return {
         ...state,

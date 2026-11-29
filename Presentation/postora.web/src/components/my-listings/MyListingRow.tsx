@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
   faBoxArchive,
-  faCircleExclamation,
   faEye,
   faPenToSquare,
   faTrashCan,
@@ -16,6 +15,7 @@ import { CATEGORY_ICONS, DEFAULT_CATEGORY_ICON } from '../../constants/categoryI
 import { getButtonClass } from '../../constants/buttonStyles'
 import StatusBadge from '../common/StatusBadge'
 import Button from '../common/Button'
+import RejectReasonNotice from './RejectReasonNotice'
 
 type MyListingRowProps = {
   listing: ListingView
@@ -55,12 +55,7 @@ function MyListingRow({ listing, onArchive, onDelete }: MyListingRowProps) {
       </div>
 
       {listing.status === 'rejected' && listing.rejectReason && (
-        <p className="flex items-start gap-2 p-3 rounded-xl bg-accent/10 text-sm text-accent">
-          <FontAwesomeIcon icon={faCircleExclamation} className="mt-0.5" />
-          <span>
-            <strong>{t('myListings.rejectReason')}</strong> {listing.rejectReason}
-          </span>
-        </p>
+        <RejectReasonNotice reason={listing.rejectReason} />
       )}
 
       <div className="flex flex-wrap gap-2 pt-3 border-t border-line">

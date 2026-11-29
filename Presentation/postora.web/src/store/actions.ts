@@ -8,3 +8,4 @@ export type AppAction =
   | { type: 'listing/created'; listing: Listing }
   | { type: 'listing/archived'; listingId: number; date: string }
   | { type: 'listing/deleted'; listingId: number }
+  | { type: 'listing/updated'; listing: Listing }
