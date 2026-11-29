@@ -7,6 +7,7 @@ export type Listing = {
   price: number
   categoryId: number
   cityId: number
+  districtId: number
   ownerId: number
   photos: string[]
   status: ListingStatus
@@ -21,6 +22,7 @@ export type ListingView = Listing & {
   categorySlug: string
   categoryIcon: string
   cityName: string
+  districtName: string
 }
 
 export type ListingDetail = ListingView & {

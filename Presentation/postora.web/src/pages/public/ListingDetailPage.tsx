@@ -117,7 +117,7 @@ function ListingDetailPage() {
               </div>
               <div className={rowClass}>
                 <dt className="text-muted">{t('listingDetail.location')}</dt>
-                <dd>{listing.cityName}</dd>
+                <dd>{listing.districtName}, {listing.cityName}</dd>
               </div>
             </dl>
 

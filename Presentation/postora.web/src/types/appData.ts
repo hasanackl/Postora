@@ -6,11 +6,13 @@ import type { Favorite } from './favorite'
 import type { Order } from './order'
 import type { AppNotification } from './notification'
 import type { AuditLog } from './auditLog'
+import type { District } from './district'
 
 export type AppData = {
   users: StoredUser[]
   categories: Category[]
   cities: City[]
+  districts: District[]
   listings: Listing[]
   favorites: Favorite[]
   orders: Order[]

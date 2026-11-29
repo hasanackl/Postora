@@ -14,6 +14,7 @@ import NotFoundPage from './pages/public/NotFoundPage'
 import AdminLoginPage from './pages/admin/AdminLoginPage'
 import FavoritesPage from './pages/user/FavoritesPage'
 import DashboardPage from './pages/user/DashboardPage'
+import NewListingPage from './pages/user/NewListingPage'
 
 function App() {
   return (
@@ -33,7 +34,7 @@ function App() {
             <Route element={<UserLayout />}>
               <Route path="/dashboard" element={<DashboardPage />} />
               <Route element={<PermissionRoute permission="listing:create" />}>
-                <Route path="/my-listings/new" element={<NotFoundPage />} />
+                <Route path="/my-listings/new" element={<NewListingPage />} />
               </Route>
               <Route path="/my-listings" element={<NotFoundPage />} />
               <Route path="/favorites" element={<FavoritesPage />} />

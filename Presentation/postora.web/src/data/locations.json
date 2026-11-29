@@ -1,0 +1,5195 @@
+{
+  "cities": [
+    {
+      "id": 1,
+      "name": "Adana"
+    },
+    {
+      "id": 2,
+      "name": "Adıyaman"
+    },
+    {
+      "id": 3,
+      "name": "Afyonkarahisar"
+    },
+    {
+      "id": 4,
+      "name": "Ağrı"
+    },
+    {
+      "id": 68,
+      "name": "Aksaray"
+    },
+    {
+      "id": 5,
+      "name": "Amasya"
+    },
+    {
+      "id": 6,
+      "name": "Ankara"
+    },
+    {
+      "id": 7,
+      "name": "Antalya"
+    },
+    {
+      "id": 75,
+      "name": "Ardahan"
+    },
+    {
+      "id": 8,
+      "name": "Artvin"
+    },
+    {
+      "id": 9,
+      "name": "Aydın"
+    },
+    {
+      "id": 10,
+      "name": "Balıkesir"
+    },
+    {
+      "id": 74,
+      "name": "Bartın"
+    },
+    {
+      "id": 72,
+      "name": "Batman"
+    },
+    {
+      "id": 69,
+      "name": "Bayburt"
+    },
+    {
+      "id": 11,
+      "name": "Bilecik"
+    },
+    {
+      "id": 12,
+      "name": "Bingöl"
+    },
+    {
+      "id": 13,
+      "name": "Bitlis"
+    },
+    {
+      "id": 14,
+      "name": "Bolu"
+    },
+    {
+      "id": 15,
+      "name": "Burdur"
+    },
+    {
+      "id": 16,
+      "name": "Bursa"
+    },
+    {
+      "id": 17,
+      "name": "Çanakkale"
+    },
+    {
+      "id": 18,
+      "name": "Çankırı"
+    },
+    {
+      "id": 19,
+      "name": "Çorum"
+    },
+    {
+      "id": 20,
+      "name": "Denizli"
+    },
+    {
+      "id": 21,
+      "name": "Diyarbakır"
+    },
+    {
+      "id": 81,
+      "name": "Düzce"
+    },
+    {
+      "id": 22,
+      "name": "Edirne"
+    },
+    {
+      "id": 23,
+      "name": "Elazığ"
+    },
+    {
+      "id": 24,
+      "name": "Erzincan"
+    },
+    {
+      "id": 25,
+      "name": "Erzurum"
+    },
+    {
+      "id": 26,
+      "name": "Eskişehir"
+    },
+    {
+      "id": 27,
+      "name": "Gaziantep"
+    },
+    {
+      "id": 28,
+      "name": "Giresun"
+    },
+    {
+      "id": 29,
+      "name": "Gümüşhane"
+    },
+    {
+      "id": 30,
+      "name": "Hakkari"
+    },
+    {
+      "id": 31,
+      "name": "Hatay"
+    },
+    {
+      "id": 76,
+      "name": "Iğdır"
+    },
+    {
+      "id": 32,
+      "name": "Isparta"
+    },
+    {
+      "id": 34,
+      "name": "İstanbul"
+    },
+    {
+      "id": 35,
+      "name": "İzmir"
+    },
+    {
+      "id": 46,
+      "name": "Kahramanmaraş"
+    },
+    {
+      "id": 78,
+      "name": "Karabük"
+    },
+    {
+      "id": 70,
+      "name": "Karaman"
+    },
+    {
+      "id": 36,
+      "name": "Kars"
+    },
+    {
+      "id": 37,
+      "name": "Kastamonu"
+    },
+    {
+      "id": 38,
+      "name": "Kayseri"
+    },
+    {
+      "id": 71,
+      "name": "Kırıkkale"
+    },
+    {
+      "id": 39,
+      "name": "Kırklareli"
+    },
+    {
+      "id": 40,
+      "name": "Kırşehir"
+    },
+    {
+      "id": 79,
+      "name": "Kilis"
+    },
+    {
+      "id": 41,
+      "name": "Kocaeli"
+    },
+    {
+      "id": 42,
+      "name": "Konya"
+    },
+    {
+      "id": 43,
+      "name": "Kütahya"
+    },
+    {
+      "id": 44,
+      "name": "Malatya"
+    },
+    {
+      "id": 45,
+      "name": "Manisa"
+    },
+    {
+      "id": 47,
+      "name": "Mardin"
+    },
+    {
+      "id": 33,
+      "name": "Mersin"
+    },
+    {
+      "id": 48,
+      "name": "Muğla"
+    },
+    {
+      "id": 49,
+      "name": "Muş"
+    },
+    {
+      "id": 50,
+      "name": "Nevşehir"
+    },
+    {
+      "id": 51,
+      "name": "Niğde"
+    },
+    {
+      "id": 52,
+      "name": "Ordu"
+    },
+    {
+      "id": 80,
+      "name": "Osmaniye"
+    },
+    {
+      "id": 53,
+      "name": "Rize"
+    },
+    {
+      "id": 54,
+      "name": "Sakarya"
+    },
+    {
+      "id": 55,
+      "name": "Samsun"
+    },
+    {
+      "id": 56,
+      "name": "Siirt"
+    },
+    {
+      "id": 57,
+      "name": "Sinop"
+    },
+    {
+      "id": 58,
+      "name": "Sivas"
+    },
+    {
+      "id": 63,
+      "name": "Şanlıurfa"
+    },
+    {
+      "id": 73,
+      "name": "Şırnak"
+    },
+    {
+      "id": 59,
+      "name": "Tekirdağ"
+    },
+    {
+      "id": 60,
+      "name": "Tokat"
+    },
+    {
+      "id": 61,
+      "name": "Trabzon"
+    },
+    {
+      "id": 62,
+      "name": "Tunceli"
+    },
+    {
+      "id": 64,
+      "name": "Uşak"
+    },
+    {
+      "id": 65,
+      "name": "Van"
+    },
+    {
+      "id": 77,
+      "name": "Yalova"
+    },
+    {
+      "id": 66,
+      "name": "Yozgat"
+    },
+    {
+      "id": 67,
+      "name": "Zonguldak"
+    }
+  ],
+  "districts": [
+    {
+      "id": 1830,
+      "cityId": 55,
+      "name": "19 Mayıs"
+    },
+    {
+      "id": 1101,
+      "cityId": 37,
+      "name": "Abana"
+    },
+    {
+      "id": 1749,
+      "cityId": 50,
+      "name": "Acıgöl"
+    },
+    {
+      "id": 1102,
+      "cityId": 20,
+      "name": "Acıpayam"
+    },
+    {
+      "id": 1750,
+      "cityId": 12,
+      "name": "Adaklı"
+    },
+    {
+      "id": 1103,
+      "cityId": 34,
+      "name": "Adalar"
+    },
+    {
+      "id": 2068,
+      "cityId": 54,
+      "name": "Adapazarı"
+    },
+    {
+      "id": 1106,
+      "cityId": 13,
+      "name": "Adilcevaz"
+    },
+    {
+      "id": 1107,
+      "cityId": 46,
+      "name": "Afşin"
+    },
+    {
+      "id": 1860,
+      "cityId": 68,
+      "name": "Ağaçören"
+    },
+    {
+      "id": 1110,
+      "cityId": 23,
+      "name": "Ağın"
+    },
+    {
+      "id": 1109,
+      "cityId": 15,
+      "name": "Ağlasun"
+    },
+    {
+      "id": 1867,
+      "cityId": 37,
+      "name": "Ağlı"
+    },
+    {
+      "id": 1868,
+      "cityId": 42,
+      "name": "Ahırlı"
+    },
+    {
+      "id": 1112,
+      "cityId": 13,
+      "name": "Ahlat"
+    },
+    {
+      "id": 1751,
+      "cityId": 45,
+      "name": "Ahmetli"
+    },
+    {
+      "id": 1113,
+      "cityId": 61,
+      "name": "Akçaabat"
+    },
+    {
+      "id": 1114,
+      "cityId": 44,
+      "name": "Akçadağ"
+    },
+    {
+      "id": 1115,
+      "cityId": 63,
+      "name": "Akçakale"
+    },
+    {
+      "id": 1869,
+      "cityId": 40,
+      "name": "Akçakent"
+    },
+    {
+      "id": 1116,
+      "cityId": 81,
+      "name": "Akçakoca"
+    },
+    {
+      "id": 1117,
+      "cityId": 66,
+      "name": "Akdağmadeni"
+    },
+    {
+      "id": 2064,
+      "cityId": 33,
+      "name": "Akdeniz"
+    },
+    {
+      "id": 1118,
+      "cityId": 45,
+      "name": "Akhisar"
+    },
+    {
+      "id": 1870,
+      "cityId": 58,
+      "name": "Akıncılar"
+    },
+    {
+      "id": 1752,
+      "cityId": 38,
+      "name": "Akkışla"
+    },
+    {
+      "id": 1119,
+      "cityId": 52,
+      "name": "Akkuş"
+    },
+    {
+      "id": 1753,
+      "cityId": 42,
+      "name": "Akören"
+    },
+    {
+      "id": 1754,
+      "cityId": 40,
+      "name": "Akpınar"
+    },
+    {
+      "id": 1121,
+      "cityId": 7,
+      "name": "Akseki"
+    },
+    {
+      "id": 2035,
+      "cityId": 7,
+      "name": "Aksu"
+    },
+    {
+      "id": 1755,
+      "cityId": 32,
+      "name": "Aksu"
+    },
+    {
+      "id": 1122,
+      "cityId": 42,
+      "name": "Akşehir"
+    },
+    {
+      "id": 1756,
+      "cityId": 36,
+      "name": "Akyaka"
+    },
+    {
+      "id": 1123,
+      "cityId": 54,
+      "name": "Akyazı"
+    },
+    {
+      "id": 1872,
+      "cityId": 6,
+      "name": "Akyurt"
+    },
+    {
+      "id": 1124,
+      "cityId": 19,
+      "name": "Alaca"
+    },
+    {
+      "id": 1873,
+      "cityId": 23,
+      "name": "Alacakaya"
+    },
+    {
+      "id": 1125,
+      "cityId": 55,
+      "name": "Alaçam"
+    },
+    {
+      "id": 1757,
+      "cityId": 1,
+      "name": "Aladağ"
+    },
+    {
+      "id": 1126,
+      "cityId": 7,
+      "name": "Alanya"
+    },
+    {
+      "id": 1758,
+      "cityId": 67,
+      "name": "Alaplı"
+    },
+    {
+      "id": 1127,
+      "cityId": 45,
+      "name": "Alaşehir"
+    },
+    {
+      "id": 1128,
+      "cityId": 35,
+      "name": "Aliağa"
+    },
+    {
+      "id": 1129,
+      "cityId": 60,
+      "name": "Almus"
+    },
+    {
+      "id": 1759,
+      "cityId": 26,
+      "name": "Alpu"
+    },
+    {
+      "id": 2077,
+      "cityId": 10,
+      "name": "Altıeylül"
+    },
+    {
+      "id": 1130,
+      "cityId": 6,
+      "name": "Altındağ"
+    },
+    {
+      "id": 1760,
+      "cityId": 42,
+      "name": "Altınekin"
+    },
+    {
+      "id": 2103,
+      "cityId": 52,
+      "name": "Altınordu"
+    },
+    {
+      "id": 2019,
+      "cityId": 77,
+      "name": "Altınova"
+    },
+    {
+      "id": 1131,
+      "cityId": 31,
+      "name": "Altınözü"
+    },
+    {
+      "id": 1132,
+      "cityId": 43,
+      "name": "Altıntaş"
+    },
+    {
+      "id": 1874,
+      "cityId": 15,
+      "name": "Altınyayla"
+    },
+    {
+      "id": 1875,
+      "cityId": 58,
+      "name": "Altınyayla"
+    },
+    {
+      "id": 1876,
+      "cityId": 51,
+      "name": "Altunhisar"
+    },
+    {
+      "id": 1133,
+      "cityId": 28,
+      "name": "Alucra"
+    },
+    {
+      "id": 1761,
+      "cityId": 74,
+      "name": "Amasra"
+    },
+    {
+      "id": 1135,
+      "cityId": 33,
+      "name": "Anamur"
+    },
+    {
+      "id": 1136,
+      "cityId": 46,
+      "name": "Andırın"
+    },
+    {
+      "id": 2080,
+      "cityId": 31,
+      "name": "Antakya"
+    },
+    {
+      "id": 1139,
+      "cityId": 27,
+      "name": "Araban"
+    },
+    {
+      "id": 1140,
+      "cityId": 37,
+      "name": "Araç"
+    },
+    {
+      "id": 1141,
+      "cityId": 61,
+      "name": "Araklı"
+    },
+    {
+      "id": 1142,
+      "cityId": 76,
+      "name": "Aralık"
+    },
+    {
+      "id": 1143,
+      "cityId": 44,
+      "name": "Arapgir"
+    },
+    {
+      "id": 1145,
+      "cityId": 8,
+      "name": "Ardanuç"
+    },
+    {
+      "id": 1146,
+      "cityId": 53,
+      "name": "Ardeşen"
+    },
+    {
+      "id": 1148,
+      "cityId": 44,
+      "name": "Arguvan"
+    },
+    {
+      "id": 1147,
+      "cityId": 8,
+      "name": "Arhavi"
+    },
+    {
+      "id": 1762,
+      "cityId": 23,
+      "name": "Arıcak"
+    },
+    {
+      "id": 2069,
+      "cityId": 54,
+      "name": "Arifiye"
+    },
+    {
+      "id": 2020,
+      "cityId": 77,
+      "name": "Armutlu"
+    },
+    {
+      "id": 2048,
+      "cityId": 34,
+      "name": "Arnavutköy"
+    },
+    {
+      "id": 1149,
+      "cityId": 36,
+      "name": "Arpaçay"
+    },
+    {
+      "id": 1150,
+      "cityId": 61,
+      "name": "Arsin"
+    },
+    {
+      "id": 2081,
+      "cityId": 31,
+      "name": "Arsuz"
+    },
+    {
+      "id": 1151,
+      "cityId": 60,
+      "name": "Artova"
+    },
+    {
+      "id": 2088,
+      "cityId": 47,
+      "name": "Artuklu"
+    },
+    {
+      "id": 1763,
+      "cityId": 55,
+      "name": "Asarcık"
+    },
+    {
+      "id": 1764,
+      "cityId": 43,
+      "name": "Aslanapa"
+    },
+    {
+      "id": 1153,
+      "cityId": 25,
+      "name": "Aşkale"
+    },
+    {
+      "id": 1154,
+      "cityId": 32,
+      "name": "Atabey"
+    },
+    {
+      "id": 2072,
+      "cityId": 55,
+      "name": "Atakum"
+    },
+    {
+      "id": 2049,
+      "cityId": 34,
+      "name": "Ataşehir"
+    },
+    {
+      "id": 1765,
+      "cityId": 18,
+      "name": "Atkaracalar"
+    },
+    {
+      "id": 1155,
+      "cityId": 50,
+      "name": "Avanos"
+    },
+    {
+      "id": 2003,
+      "cityId": 34,
+      "name": "Avcılar"
+    },
+    {
+      "id": 1156,
+      "cityId": 57,
+      "name": "Ayancık"
+    },
+    {
+      "id": 1157,
+      "cityId": 6,
+      "name": "Ayaş"
+    },
+    {
+      "id": 1158,
+      "cityId": 52,
+      "name": "Aybastı"
+    },
+    {
+      "id": 1766,
+      "cityId": 33,
+      "name": "Aydıncık"
+    },
+    {
+      "id": 1877,
+      "cityId": 66,
+      "name": "Aydıncık"
+    },
+    {
+      "id": 1767,
+      "cityId": 69,
+      "name": "Aydıntepe"
+    },
+    {
+      "id": 1768,
+      "cityId": 70,
+      "name": "Ayrancı"
+    },
+    {
+      "id": 1160,
+      "cityId": 17,
+      "name": "Ayvacık"
+    },
+    {
+      "id": 1879,
+      "cityId": 55,
+      "name": "Ayvacık"
+    },
+    {
+      "id": 1161,
+      "cityId": 10,
+      "name": "Ayvalık"
+    },
+    {
+      "id": 1162,
+      "cityId": 37,
+      "name": "Azdavay"
+    },
+    {
+      "id": 1945,
+      "cityId": 25,
+      "name": "Aziziye"
+    },
+    {
+      "id": 1769,
+      "cityId": 20,
+      "name": "Babadağ"
+    },
+    {
+      "id": 1163,
+      "cityId": 39,
+      "name": "Babaeski"
+    },
+    {
+      "id": 1164,
+      "cityId": 55,
+      "name": "Bafra"
+    },
+    {
+      "id": 2004,
+      "cityId": 34,
+      "name": "Bağcılar"
+    },
+    {
+      "id": 2040,
+      "cityId": 21,
+      "name": "Bağlar"
+    },
+    {
+      "id": 1165,
+      "cityId": 80,
+      "name": "Bahçe"
+    },
+    {
+      "id": 2005,
+      "cityId": 34,
+      "name": "Bahçelievler"
+    },
+    {
+      "id": 1770,
+      "cityId": 65,
+      "name": "Bahçesaray"
+    },
+    {
+      "id": 1880,
+      "cityId": 71,
+      "name": "Bahşılı"
+    },
+    {
+      "id": 1166,
+      "cityId": 34,
+      "name": "Bakırköy"
+    },
+    {
+      "id": 1881,
+      "cityId": 20,
+      "name": "Baklan"
+    },
+    {
+      "id": 1167,
+      "cityId": 6,
+      "name": "Bala"
+    },
+    {
+      "id": 2006,
+      "cityId": 35,
+      "name": "Balçova"
+    },
+    {
+      "id": 1882,
+      "cityId": 71,
+      "name": "Balışeyh"
+    },
+    {
+      "id": 1169,
+      "cityId": 10,
+      "name": "Balya"
+    },
+    {
+      "id": 1170,
+      "cityId": 64,
+      "name": "Banaz"
+    },
+    {
+      "id": 1171,
+      "cityId": 10,
+      "name": "Bandırma"
+    },
+    {
+      "id": 1173,
+      "cityId": 23,
+      "name": "Baskil"
+    },
+    {
+      "id": 2050,
+      "cityId": 34,
+      "name": "Başakşehir"
+    },
+    {
+      "id": 1883,
+      "cityId": 60,
+      "name": "Başçiftlik"
+    },
+    {
+      "id": 2058,
+      "cityId": 41,
+      "name": "Başiskele"
+    },
+    {
+      "id": 1175,
+      "cityId": 65,
+      "name": "Başkale"
+    },
+    {
+      "id": 1771,
+      "cityId": 3,
+      "name": "Başmakçı"
+    },
+    {
+      "id": 1884,
+      "cityId": 70,
+      "name": "Başyayla"
+    },
+    {
+      "id": 1772,
+      "cityId": 44,
+      "name": "Battalgazi"
+    },
+    {
+      "id": 1773,
+      "cityId": 3,
+      "name": "Bayat"
+    },
+    {
+      "id": 1177,
+      "cityId": 19,
+      "name": "Bayat"
+    },
+    {
+      "id": 1178,
+      "cityId": 35,
+      "name": "Bayındır"
+    },
+    {
+      "id": 1179,
+      "cityId": 56,
+      "name": "Baykan"
+    },
+    {
+      "id": 2056,
+      "cityId": 35,
+      "name": "Bayraklı"
+    },
+    {
+      "id": 1180,
+      "cityId": 17,
+      "name": "Bayramiç"
+    },
+    {
+      "id": 1885,
+      "cityId": 18,
+      "name": "Bayramören"
+    },
+    {
+      "id": 1886,
+      "cityId": 34,
+      "name": "Bayrampaşa"
+    },
+    {
+      "id": 1774,
+      "cityId": 20,
+      "name": "Bekilli"
+    },
+    {
+      "id": 1887,
+      "cityId": 31,
+      "name": "Belen"
+    },
+    {
+      "id": 1181,
+      "cityId": 35,
+      "name": "Bergama"
+    },
+    {
+      "id": 1182,
+      "cityId": 2,
+      "name": "Besni"
+    },
+    {
+      "id": 1775,
+      "cityId": 61,
+      "name": "Beşikdüzü"
+    },
+    {
+      "id": 1183,
+      "cityId": 34,
+      "name": "Beşiktaş"
+    },
+    {
+      "id": 1184,
+      "cityId": 72,
+      "name": "Beşiri"
+    },
+    {
+      "id": 1888,
+      "cityId": 20,
+      "name": "Beyağaç"
+    },
+    {
+      "id": 1776,
+      "cityId": 35,
+      "name": "Beydağ"
+    },
+    {
+      "id": 1185,
+      "cityId": 34,
+      "name": "Beykoz"
+    },
+    {
+      "id": 2051,
+      "cityId": 34,
+      "name": "Beylikdüzü"
+    },
+    {
+      "id": 1777,
+      "cityId": 26,
+      "name": "Beylikova"
+    },
+    {
+      "id": 1186,
+      "cityId": 34,
+      "name": "Beyoğlu"
+    },
+    {
+      "id": 1187,
+      "cityId": 6,
+      "name": "Beypazarı"
+    },
+    {
+      "id": 1188,
+      "cityId": 42,
+      "name": "Beyşehir"
+    },
+    {
+      "id": 1189,
+      "cityId": 73,
+      "name": "Beytüşşebap"
+    },
+    {
+      "id": 1190,
+      "cityId": 17,
+      "name": "Biga"
+    },
+    {
+      "id": 1191,
+      "cityId": 10,
+      "name": "Bigadiç"
+    },
+    {
+      "id": 1194,
+      "cityId": 63,
+      "name": "Birecik"
+    },
+    {
+      "id": 1195,
+      "cityId": 21,
+      "name": "Bismil"
+    },
+    {
+      "id": 1197,
+      "cityId": 48,
+      "name": "Bodrum"
+    },
+    {
+      "id": 1778,
+      "cityId": 19,
+      "name": "Boğazkale"
+    },
+    {
+      "id": 1198,
+      "cityId": 66,
+      "name": "Boğazlıyan"
+    },
+    {
+      "id": 1200,
+      "cityId": 3,
+      "name": "Bolvadin"
+    },
+    {
+      "id": 1201,
+      "cityId": 51,
+      "name": "Bor"
+    },
+    {
+      "id": 1202,
+      "cityId": 8,
+      "name": "Borçka"
+    },
+    {
+      "id": 1203,
+      "cityId": 35,
+      "name": "Bornova"
+    },
+    {
+      "id": 1204,
+      "cityId": 57,
+      "name": "Boyabat"
+    },
+    {
+      "id": 1205,
+      "cityId": 17,
+      "name": "Bozcaada"
+    },
+    {
+      "id": 1206,
+      "cityId": 9,
+      "name": "Bozdoğan"
+    },
+    {
+      "id": 1207,
+      "cityId": 42,
+      "name": "Bozkır"
+    },
+    {
+      "id": 1889,
+      "cityId": 20,
+      "name": "Bozkurt"
+    },
+    {
+      "id": 1208,
+      "cityId": 37,
+      "name": "Bozkurt"
+    },
+    {
+      "id": 1209,
+      "cityId": 63,
+      "name": "Bozova"
+    },
+    {
+      "id": 1890,
+      "cityId": 40,
+      "name": "Boztepe"
+    },
+    {
+      "id": 1210,
+      "cityId": 11,
+      "name": "Bozüyük"
+    },
+    {
+      "id": 1779,
+      "cityId": 33,
+      "name": "Bozyazı"
+    },
+    {
+      "id": 1780,
+      "cityId": 35,
+      "name": "Buca"
+    },
+    {
+      "id": 1211,
+      "cityId": 15,
+      "name": "Bucak"
+    },
+    {
+      "id": 1781,
+      "cityId": 9,
+      "name": "Buharkent"
+    },
+    {
+      "id": 1212,
+      "cityId": 28,
+      "name": "Bulancak"
+    },
+    {
+      "id": 1213,
+      "cityId": 49,
+      "name": "Bulanık"
+    },
+    {
+      "id": 1214,
+      "cityId": 20,
+      "name": "Buldan"
+    },
+    {
+      "id": 1216,
+      "cityId": 10,
+      "name": "Burhaniye"
+    },
+    {
+      "id": 1218,
+      "cityId": 38,
+      "name": "Bünyan"
+    },
+    {
+      "id": 1782,
+      "cityId": 34,
+      "name": "Büyükçekmece"
+    },
+    {
+      "id": 1783,
+      "cityId": 16,
+      "name": "Büyükorhan"
+    },
+    {
+      "id": 2073,
+      "cityId": 55,
+      "name": "Canik"
+    },
+    {
+      "id": 1219,
+      "cityId": 1,
+      "name": "Ceyhan"
+    },
+    {
+      "id": 1220,
+      "cityId": 63,
+      "name": "Ceylanpınar"
+    },
+    {
+      "id": 1221,
+      "cityId": 37,
+      "name": "Cide"
+    },
+    {
+      "id": 1222,
+      "cityId": 42,
+      "name": "Cihanbeyli"
+    },
+    {
+      "id": 1223,
+      "cityId": 73,
+      "name": "Cizre"
+    },
+    {
+      "id": 1784,
+      "cityId": 81,
+      "name": "Cumayeri"
+    },
+    {
+      "id": 1785,
+      "cityId": 46,
+      "name": "Çağlayancerit"
+    },
+    {
+      "id": 1224,
+      "cityId": 20,
+      "name": "Çal"
+    },
+    {
+      "id": 1786,
+      "cityId": 65,
+      "name": "Çaldıran"
+    },
+    {
+      "id": 1225,
+      "cityId": 51,
+      "name": "Çamardı"
+    },
+    {
+      "id": 1891,
+      "cityId": 52,
+      "name": "Çamaş"
+    },
+    {
+      "id": 1226,
+      "cityId": 20,
+      "name": "Çameli"
+    },
+    {
+      "id": 1227,
+      "cityId": 6,
+      "name": "Çamlıdere"
+    },
+    {
+      "id": 1228,
+      "cityId": 53,
+      "name": "Çamlıhemşin"
+    },
+    {
+      "id": 1892,
+      "cityId": 33,
+      "name": "Çamlıyayla"
+    },
+    {
+      "id": 1893,
+      "cityId": 28,
+      "name": "Çamoluk"
+    },
+    {
+      "id": 1229,
+      "cityId": 17,
+      "name": "Çan"
+    },
+    {
+      "id": 1894,
+      "cityId": 28,
+      "name": "Çanakçı"
+    },
+    {
+      "id": 1895,
+      "cityId": 66,
+      "name": "Çandır"
+    },
+    {
+      "id": 1231,
+      "cityId": 6,
+      "name": "Çankaya"
+    },
+    {
+      "id": 1233,
+      "cityId": 20,
+      "name": "Çardak"
+    },
+    {
+      "id": 1234,
+      "cityId": 55,
+      "name": "Çarşamba"
+    },
+    {
+      "id": 1896,
+      "cityId": 61,
+      "name": "Çarşıbaşı"
+    },
+    {
+      "id": 1235,
+      "cityId": 25,
+      "name": "Çat"
+    },
+    {
+      "id": 1236,
+      "cityId": 65,
+      "name": "Çatak"
+    },
+    {
+      "id": 1237,
+      "cityId": 34,
+      "name": "Çatalca"
+    },
+    {
+      "id": 1897,
+      "cityId": 52,
+      "name": "Çatalpınar"
+    },
+    {
+      "id": 1238,
+      "cityId": 37,
+      "name": "Çatalzeytin"
+    },
+    {
+      "id": 1898,
+      "cityId": 43,
+      "name": "Çavdarhisar"
+    },
+    {
+      "id": 1899,
+      "cityId": 15,
+      "name": "Çavdır"
+    },
+    {
+      "id": 1239,
+      "cityId": 3,
+      "name": "Çay"
+    },
+    {
+      "id": 1900,
+      "cityId": 52,
+      "name": "Çaybaşı"
+    },
+    {
+      "id": 1240,
+      "cityId": 67,
+      "name": "Çaycuma"
+    },
+    {
+      "id": 1241,
+      "cityId": 53,
+      "name": "Çayeli"
+    },
+    {
+      "id": 1242,
+      "cityId": 66,
+      "name": "Çayıralan"
+    },
+    {
+      "id": 1243,
+      "cityId": 24,
+      "name": "Çayırlı"
+    },
+    {
+      "id": 2059,
+      "cityId": 41,
+      "name": "Çayırova"
+    },
+    {
+      "id": 1244,
+      "cityId": 61,
+      "name": "Çaykara"
+    },
+    {
+      "id": 1245,
+      "cityId": 66,
+      "name": "Çekerek"
+    },
+    {
+      "id": 2052,
+      "cityId": 34,
+      "name": "Çekmeköy"
+    },
+    {
+      "id": 1901,
+      "cityId": 71,
+      "name": "Çelebi"
+    },
+    {
+      "id": 1246,
+      "cityId": 2,
+      "name": "Çelikhan"
+    },
+    {
+      "id": 1902,
+      "cityId": 42,
+      "name": "Çeltik"
+    },
+    {
+      "id": 1903,
+      "cityId": 15,
+      "name": "Çeltikçi"
+    },
+    {
+      "id": 1247,
+      "cityId": 62,
+      "name": "Çemişgezek"
+    },
+    {
+      "id": 1248,
+      "cityId": 18,
+      "name": "Çerkeş"
+    },
+    {
+      "id": 1250,
+      "cityId": 59,
+      "name": "Çerkezköy"
+    },
+    {
+      "id": 1249,
+      "cityId": 21,
+      "name": "Çermik"
+    },
+    {
+      "id": 1251,
+      "cityId": 35,
+      "name": "Çeşme"
+    },
+    {
+      "id": 1252,
+      "cityId": 75,
+      "name": "Çıldır"
+    },
+    {
+      "id": 1253,
+      "cityId": 21,
+      "name": "Çınar"
+    },
+    {
+      "id": 2021,
+      "cityId": 77,
+      "name": "Çınarcık"
+    },
+    {
+      "id": 1254,
+      "cityId": 40,
+      "name": "Çiçekdağı"
+    },
+    {
+      "id": 1255,
+      "cityId": 26,
+      "name": "Çifteler"
+    },
+    {
+      "id": 1904,
+      "cityId": 51,
+      "name": "Çiftlik"
+    },
+    {
+      "id": 2022,
+      "cityId": 77,
+      "name": "Çiftlikköy"
+    },
+    {
+      "id": 2007,
+      "cityId": 35,
+      "name": "Çiğli"
+    },
+    {
+      "id": 1905,
+      "cityId": 81,
+      "name": "Çilimli"
+    },
+    {
+      "id": 1256,
+      "cityId": 9,
+      "name": "Çine"
+    },
+    {
+      "id": 1257,
+      "cityId": 20,
+      "name": "Çivril"
+    },
+    {
+      "id": 1906,
+      "cityId": 3,
+      "name": "Çobanlar"
+    },
+    {
+      "id": 1258,
+      "cityId": 59,
+      "name": "Çorlu"
+    },
+    {
+      "id": 1260,
+      "cityId": 6,
+      "name": "Çubuk"
+    },
+    {
+      "id": 1261,
+      "cityId": 30,
+      "name": "Çukurca"
+    },
+    {
+      "id": 2033,
+      "cityId": 1,
+      "name": "Çukurova"
+    },
+    {
+      "id": 1262,
+      "cityId": 42,
+      "name": "Çumra"
+    },
+    {
+      "id": 1263,
+      "cityId": 21,
+      "name": "Çüngüş"
+    },
+    {
+      "id": 1264,
+      "cityId": 37,
+      "name": "Daday"
+    },
+    {
+      "id": 1742,
+      "cityId": 48,
+      "name": "Dalaman"
+    },
+    {
+      "id": 2008,
+      "cityId": 75,
+      "name": "Damal"
+    },
+    {
+      "id": 1265,
+      "cityId": 44,
+      "name": "Darende"
+    },
+    {
+      "id": 1787,
+      "cityId": 47,
+      "name": "Dargeçit"
+    },
+    {
+      "id": 2060,
+      "cityId": 41,
+      "name": "Darıca"
+    },
+    {
+      "id": 1266,
+      "cityId": 48,
+      "name": "Datça"
+    },
+    {
+      "id": 1267,
+      "cityId": 3,
+      "name": "Dazkırı"
+    },
+    {
+      "id": 2082,
+      "cityId": 31,
+      "name": "Defne"
+    },
+    {
+      "id": 1268,
+      "cityId": 71,
+      "name": "Delice"
+    },
+    {
+      "id": 1269,
+      "cityId": 45,
+      "name": "Demirci"
+    },
+    {
+      "id": 1270,
+      "cityId": 39,
+      "name": "Demirköy"
+    },
+    {
+      "id": 1788,
+      "cityId": 69,
+      "name": "Demirözü"
+    },
+    {
+      "id": 1811,
+      "cityId": 7,
+      "name": "Demre"
+    },
+    {
+      "id": 1907,
+      "cityId": 42,
+      "name": "Derbent"
+    },
+    {
+      "id": 1789,
+      "cityId": 42,
+      "name": "Derebucak"
+    },
+    {
+      "id": 2107,
+      "cityId": 30,
+      "name": "Derecik"
+    },
+    {
+      "id": 1272,
+      "cityId": 28,
+      "name": "Dereli"
+    },
+    {
+      "id": 1908,
+      "cityId": 53,
+      "name": "Derepazarı"
+    },
+    {
+      "id": 1273,
+      "cityId": 47,
+      "name": "Derik"
+    },
+    {
+      "id": 2030,
+      "cityId": 41,
+      "name": "Derince"
+    },
+    {
+      "id": 1274,
+      "cityId": 50,
+      "name": "Derinkuyu"
+    },
+    {
+      "id": 1909,
+      "cityId": 61,
+      "name": "Dernekpazarı"
+    },
+    {
+      "id": 1275,
+      "cityId": 38,
+      "name": "Develi"
+    },
+    {
+      "id": 1276,
+      "cityId": 67,
+      "name": "Devrek"
+    },
+    {
+      "id": 1277,
+      "cityId": 37,
+      "name": "Devrekani"
+    },
+    {
+      "id": 1278,
+      "cityId": 21,
+      "name": "Dicle"
+    },
+    {
+      "id": 2000,
+      "cityId": 9,
+      "name": "Didim"
+    },
+    {
+      "id": 1279,
+      "cityId": 36,
+      "name": "Digor"
+    },
+    {
+      "id": 1280,
+      "cityId": 35,
+      "name": "Dikili"
+    },
+    {
+      "id": 1910,
+      "cityId": 57,
+      "name": "Dikmen"
+    },
+    {
+      "id": 2061,
+      "cityId": 41,
+      "name": "Dilovası"
+    },
+    {
+      "id": 1281,
+      "cityId": 3,
+      "name": "Dinar"
+    },
+    {
+      "id": 1282,
+      "cityId": 58,
+      "name": "Divriği"
+    },
+    {
+      "id": 1283,
+      "cityId": 4,
+      "name": "Diyadin"
+    },
+    {
+      "id": 1911,
+      "cityId": 19,
+      "name": "Dodurga"
+    },
+    {
+      "id": 1285,
+      "cityId": 42,
+      "name": "Doğanhisar"
+    },
+    {
+      "id": 1912,
+      "cityId": 28,
+      "name": "Doğankent"
+    },
+    {
+      "id": 1913,
+      "cityId": 58,
+      "name": "Doğanşar"
+    },
+    {
+      "id": 1286,
+      "cityId": 44,
+      "name": "Doğanşehir"
+    },
+    {
+      "id": 1914,
+      "cityId": 44,
+      "name": "Doğanyol"
+    },
+    {
+      "id": 1915,
+      "cityId": 37,
+      "name": "Doğanyurt"
+    },
+    {
+      "id": 1287,
+      "cityId": 4,
+      "name": "Doğubayazıt"
+    },
+    {
+      "id": 1288,
+      "cityId": 43,
+      "name": "Domaniç"
+    },
+    {
+      "id": 1916,
+      "cityId": 14,
+      "name": "Dörtdivan"
+    },
+    {
+      "id": 1289,
+      "cityId": 31,
+      "name": "Dörtyol"
+    },
+    {
+      "id": 2036,
+      "cityId": 7,
+      "name": "Döşemealtı"
+    },
+    {
+      "id": 2084,
+      "cityId": 46,
+      "name": "Dulkadiroğlu"
+    },
+    {
+      "id": 1790,
+      "cityId": 43,
+      "name": "Dumlupınar"
+    },
+    {
+      "id": 1290,
+      "cityId": 57,
+      "name": "Durağan"
+    },
+    {
+      "id": 1291,
+      "cityId": 10,
+      "name": "Dursunbey"
+    },
+    {
+      "id": 1743,
+      "cityId": 80,
+      "name": "Düziçi"
+    },
+    {
+      "id": 1917,
+      "cityId": 61,
+      "name": "Düzköy"
+    },
+    {
+      "id": 1293,
+      "cityId": 17,
+      "name": "Eceabat"
+    },
+    {
+      "id": 1294,
+      "cityId": 10,
+      "name": "Edremit"
+    },
+    {
+      "id": 1918,
+      "cityId": 65,
+      "name": "Edremit"
+    },
+    {
+      "id": 2076,
+      "cityId": 9,
+      "name": "Efeler"
+    },
+    {
+      "id": 1296,
+      "cityId": 78,
+      "name": "Eflani"
+    },
+    {
+      "id": 1791,
+      "cityId": 21,
+      "name": "Eğil"
+    },
+    {
+      "id": 1297,
+      "cityId": 32,
+      "name": "Eğirdir"
+    },
+    {
+      "id": 1919,
+      "cityId": 46,
+      "name": "Ekinözü"
+    },
+    {
+      "id": 2023,
+      "cityId": 79,
+      "name": "Elbeyli"
+    },
+    {
+      "id": 1299,
+      "cityId": 46,
+      "name": "Elbistan"
+    },
+    {
+      "id": 1300,
+      "cityId": 18,
+      "name": "Eldivan"
+    },
+    {
+      "id": 1301,
+      "cityId": 4,
+      "name": "Eleşkirt"
+    },
+    {
+      "id": 1302,
+      "cityId": 6,
+      "name": "Elmadağ"
+    },
+    {
+      "id": 1303,
+      "cityId": 7,
+      "name": "Elmalı"
+    },
+    {
+      "id": 1304,
+      "cityId": 43,
+      "name": "Emet"
+    },
+    {
+      "id": 1306,
+      "cityId": 3,
+      "name": "Emirdağ"
+    },
+    {
+      "id": 1920,
+      "cityId": 42,
+      "name": "Emirgazi"
+    },
+    {
+      "id": 1307,
+      "cityId": 22,
+      "name": "Enez"
+    },
+    {
+      "id": 1308,
+      "cityId": 60,
+      "name": "Erbaa"
+    },
+    {
+      "id": 1309,
+      "cityId": 65,
+      "name": "Erciş"
+    },
+    {
+      "id": 1310,
+      "cityId": 10,
+      "name": "Erdek"
+    },
+    {
+      "id": 1311,
+      "cityId": 33,
+      "name": "Erdemli"
+    },
+    {
+      "id": 1312,
+      "cityId": 42,
+      "name": "Ereğli"
+    },
+    {
+      "id": 1313,
+      "cityId": 67,
+      "name": "Ereğli"
+    },
+    {
+      "id": 2070,
+      "cityId": 54,
+      "name": "Erenler"
+    },
+    {
+      "id": 1314,
+      "cityId": 57,
+      "name": "Erfelek"
+    },
+    {
+      "id": 1315,
+      "cityId": 21,
+      "name": "Ergani"
+    },
+    {
+      "id": 2094,
+      "cityId": 59,
+      "name": "Ergene"
+    },
+    {
+      "id": 1316,
+      "cityId": 70,
+      "name": "Ermenek"
+    },
+    {
+      "id": 1317,
+      "cityId": 56,
+      "name": "Eruh"
+    },
+    {
+      "id": 1792,
+      "cityId": 31,
+      "name": "Erzin"
+    },
+    {
+      "id": 2016,
+      "cityId": 34,
+      "name": "Esenler"
+    },
+    {
+      "id": 2053,
+      "cityId": 34,
+      "name": "Esenyurt"
+    },
+    {
+      "id": 1921,
+      "cityId": 68,
+      "name": "Eskil"
+    },
+    {
+      "id": 1321,
+      "cityId": 78,
+      "name": "Eskipazar"
+    },
+    {
+      "id": 1320,
+      "cityId": 28,
+      "name": "Espiye"
+    },
+    {
+      "id": 1323,
+      "cityId": 64,
+      "name": "Eşme"
+    },
+    {
+      "id": 1922,
+      "cityId": 6,
+      "name": "Etimesgut"
+    },
+    {
+      "id": 1923,
+      "cityId": 3,
+      "name": "Evciler"
+    },
+    {
+      "id": 1924,
+      "cityId": 6,
+      "name": "Evren"
+    },
+    {
+      "id": 1324,
+      "cityId": 28,
+      "name": "Eynesil"
+    },
+    {
+      "id": 1325,
+      "cityId": 34,
+      "name": "Eyüpsultan"
+    },
+    {
+      "id": 2091,
+      "cityId": 63,
+      "name": "Eyyübiye"
+    },
+    {
+      "id": 1326,
+      "cityId": 17,
+      "name": "Ezine"
+    },
+    {
+      "id": 1327,
+      "cityId": 34,
+      "name": "Fatih"
+    },
+    {
+      "id": 1328,
+      "cityId": 52,
+      "name": "Fatsa"
+    },
+    {
+      "id": 1329,
+      "cityId": 1,
+      "name": "Feke"
+    },
+    {
+      "id": 1330,
+      "cityId": 38,
+      "name": "Felahiye"
+    },
+    {
+      "id": 1925,
+      "cityId": 54,
+      "name": "Ferizli"
+    },
+    {
+      "id": 1331,
+      "cityId": 48,
+      "name": "Fethiye"
+    },
+    {
+      "id": 1332,
+      "cityId": 53,
+      "name": "Fındıklı"
+    },
+    {
+      "id": 1333,
+      "cityId": 7,
+      "name": "Finike"
+    },
+    {
+      "id": 1334,
+      "cityId": 35,
+      "name": "Foça"
+    },
+    {
+      "id": 2009,
+      "cityId": 35,
+      "name": "Gaziemir"
+    },
+    {
+      "id": 1336,
+      "cityId": 34,
+      "name": "Gaziosmanpaşa"
+    },
+    {
+      "id": 1337,
+      "cityId": 7,
+      "name": "Gazipaşa"
+    },
+    {
+      "id": 1338,
+      "cityId": 41,
+      "name": "Gebze"
+    },
+    {
+      "id": 1339,
+      "cityId": 43,
+      "name": "Gediz"
+    },
+    {
+      "id": 1341,
+      "cityId": 32,
+      "name": "Gelendost"
+    },
+    {
+      "id": 1340,
+      "cityId": 17,
+      "name": "Gelibolu"
+    },
+    {
+      "id": 1342,
+      "cityId": 58,
+      "name": "Gemerek"
+    },
+    {
+      "id": 1343,
+      "cityId": 16,
+      "name": "Gemlik"
+    },
+    {
+      "id": 1344,
+      "cityId": 12,
+      "name": "Genç"
+    },
+    {
+      "id": 1345,
+      "cityId": 72,
+      "name": "Gercüş"
+    },
+    {
+      "id": 1346,
+      "cityId": 14,
+      "name": "Gerede"
+    },
+    {
+      "id": 1347,
+      "cityId": 2,
+      "name": "Gerger"
+    },
+    {
+      "id": 1348,
+      "cityId": 9,
+      "name": "Germencik"
+    },
+    {
+      "id": 1349,
+      "cityId": 57,
+      "name": "Gerze"
+    },
+    {
+      "id": 1350,
+      "cityId": 65,
+      "name": "Gevaş"
+    },
+    {
+      "id": 1351,
+      "cityId": 54,
+      "name": "Geyve"
+    },
+    {
+      "id": 1408,
+      "cityId": 17,
+      "name": "Gökçeada"
+    },
+    {
+      "id": 1926,
+      "cityId": 67,
+      "name": "Gökçebey"
+    },
+    {
+      "id": 1353,
+      "cityId": 46,
+      "name": "Göksun"
+    },
+    {
+      "id": 1354,
+      "cityId": 2,
+      "name": "Gölbaşı"
+    },
+    {
+      "id": 1744,
+      "cityId": 6,
+      "name": "Gölbaşı"
+    },
+    {
+      "id": 1355,
+      "cityId": 41,
+      "name": "Gölcük"
+    },
+    {
+      "id": 1356,
+      "cityId": 75,
+      "name": "Göle"
+    },
+    {
+      "id": 1357,
+      "cityId": 15,
+      "name": "Gölhisar"
+    },
+    {
+      "id": 1358,
+      "cityId": 52,
+      "name": "Gölköy"
+    },
+    {
+      "id": 1793,
+      "cityId": 45,
+      "name": "Gölmarmara"
+    },
+    {
+      "id": 1927,
+      "cityId": 58,
+      "name": "Gölova"
+    },
+    {
+      "id": 1359,
+      "cityId": 11,
+      "name": "Gölpazarı"
+    },
+    {
+      "id": 1794,
+      "cityId": 81,
+      "name": "Gölyaka"
+    },
+    {
+      "id": 1928,
+      "cityId": 10,
+      "name": "Gömeç"
+    },
+    {
+      "id": 1360,
+      "cityId": 10,
+      "name": "Gönen"
+    },
+    {
+      "id": 1929,
+      "cityId": 32,
+      "name": "Gönen"
+    },
+    {
+      "id": 1362,
+      "cityId": 45,
+      "name": "Gördes"
+    },
+    {
+      "id": 1361,
+      "cityId": 28,
+      "name": "Görele"
+    },
+    {
+      "id": 1363,
+      "cityId": 5,
+      "name": "Göynücek"
+    },
+    {
+      "id": 1364,
+      "cityId": 14,
+      "name": "Göynük"
+    },
+    {
+      "id": 1930,
+      "cityId": 28,
+      "name": "Güce"
+    },
+    {
+      "id": 1931,
+      "cityId": 73,
+      "name": "Güçlükonak"
+    },
+    {
+      "id": 1365,
+      "cityId": 6,
+      "name": "Güdül"
+    },
+    {
+      "id": 1932,
+      "cityId": 68,
+      "name": "Gülağaç"
+    },
+    {
+      "id": 1366,
+      "cityId": 33,
+      "name": "Gülnar"
+    },
+    {
+      "id": 1367,
+      "cityId": 50,
+      "name": "Gülşehir"
+    },
+    {
+      "id": 1795,
+      "cityId": 52,
+      "name": "Gülyalı"
+    },
+    {
+      "id": 1368,
+      "cityId": 5,
+      "name": "Gümüşhacıköy"
+    },
+    {
+      "id": 2017,
+      "cityId": 81,
+      "name": "Gümüşova"
+    },
+    {
+      "id": 1370,
+      "cityId": 7,
+      "name": "Gündoğmuş"
+    },
+    {
+      "id": 1371,
+      "cityId": 20,
+      "name": "Güney"
+    },
+    {
+      "id": 1933,
+      "cityId": 42,
+      "name": "Güneysınır"
+    },
+    {
+      "id": 1796,
+      "cityId": 53,
+      "name": "Güneysu"
+    },
+    {
+      "id": 2010,
+      "cityId": 34,
+      "name": "Güngören"
+    },
+    {
+      "id": 1934,
+      "cityId": 26,
+      "name": "Günyüzü"
+    },
+    {
+      "id": 1797,
+      "cityId": 52,
+      "name": "Gürgentepe"
+    },
+    {
+      "id": 1798,
+      "cityId": 13,
+      "name": "Güroymak"
+    },
+    {
+      "id": 1372,
+      "cityId": 65,
+      "name": "Gürpınar"
+    },
+    {
+      "id": 1935,
+      "cityId": 16,
+      "name": "Gürsu"
+    },
+    {
+      "id": 1373,
+      "cityId": 58,
+      "name": "Gürün"
+    },
+    {
+      "id": 2018,
+      "cityId": 35,
+      "name": "Güzelbahçe"
+    },
+    {
+      "id": 1861,
+      "cityId": 68,
+      "name": "Güzelyurt"
+    },
+    {
+      "id": 1374,
+      "cityId": 50,
+      "name": "Hacıbektaş"
+    },
+    {
+      "id": 1936,
+      "cityId": 38,
+      "name": "Hacılar"
+    },
+    {
+      "id": 1375,
+      "cityId": 42,
+      "name": "Hadim"
+    },
+    {
+      "id": 1376,
+      "cityId": 58,
+      "name": "Hafik"
+    },
+    {
+      "id": 1378,
+      "cityId": 63,
+      "name": "Halfeti"
+    },
+    {
+      "id": 2092,
+      "cityId": 63,
+      "name": "Haliliye"
+    },
+    {
+      "id": 1937,
+      "cityId": 42,
+      "name": "Halkapınar"
+    },
+    {
+      "id": 1938,
+      "cityId": 5,
+      "name": "Hamamözü"
+    },
+    {
+      "id": 1379,
+      "cityId": 4,
+      "name": "Hamur"
+    },
+    {
+      "id": 1939,
+      "cityId": 26,
+      "name": "Han"
+    },
+    {
+      "id": 1380,
+      "cityId": 75,
+      "name": "Hanak"
+    },
+    {
+      "id": 1381,
+      "cityId": 21,
+      "name": "Hani"
+    },
+    {
+      "id": 1940,
+      "cityId": 37,
+      "name": "Hanönü"
+    },
+    {
+      "id": 1799,
+      "cityId": 16,
+      "name": "Harmancık"
+    },
+    {
+      "id": 1800,
+      "cityId": 63,
+      "name": "Harran"
+    },
+    {
+      "id": 2027,
+      "cityId": 80,
+      "name": "Hasanbeyli"
+    },
+    {
+      "id": 1941,
+      "cityId": 72,
+      "name": "Hasankeyf"
+    },
+    {
+      "id": 1801,
+      "cityId": 49,
+      "name": "Hasköy"
+    },
+    {
+      "id": 1382,
+      "cityId": 31,
+      "name": "Hassa"
+    },
+    {
+      "id": 1384,
+      "cityId": 10,
+      "name": "Havran"
+    },
+    {
+      "id": 1385,
+      "cityId": 22,
+      "name": "Havsa"
+    },
+    {
+      "id": 1386,
+      "cityId": 55,
+      "name": "Havza"
+    },
+    {
+      "id": 1387,
+      "cityId": 6,
+      "name": "Haymana"
+    },
+    {
+      "id": 1388,
+      "cityId": 59,
+      "name": "Hayrabolu"
+    },
+    {
+      "id": 1942,
+      "cityId": 61,
+      "name": "Hayrat"
+    },
+    {
+      "id": 1389,
+      "cityId": 21,
+      "name": "Hazro"
+    },
+    {
+      "id": 1390,
+      "cityId": 44,
+      "name": "Hekimhan"
+    },
+    {
+      "id": 1943,
+      "cityId": 53,
+      "name": "Hemşin"
+    },
+    {
+      "id": 1391,
+      "cityId": 54,
+      "name": "Hendek"
+    },
+    {
+      "id": 1392,
+      "cityId": 25,
+      "name": "Hınıs"
+    },
+    {
+      "id": 1393,
+      "cityId": 63,
+      "name": "Hilvan"
+    },
+    {
+      "id": 1802,
+      "cityId": 43,
+      "name": "Hisarcık"
+    },
+    {
+      "id": 1394,
+      "cityId": 13,
+      "name": "Hizan"
+    },
+    {
+      "id": 1944,
+      "cityId": 3,
+      "name": "Hocalar"
+    },
+    {
+      "id": 1803,
+      "cityId": 20,
+      "name": "Honaz"
+    },
+    {
+      "id": 1395,
+      "cityId": 8,
+      "name": "Hopa"
+    },
+    {
+      "id": 1396,
+      "cityId": 25,
+      "name": "Horasan"
+    },
+    {
+      "id": 1397,
+      "cityId": 62,
+      "name": "Hozat"
+    },
+    {
+      "id": 1804,
+      "cityId": 42,
+      "name": "Hüyük"
+    },
+    {
+      "id": 1399,
+      "cityId": 18,
+      "name": "Ilgaz"
+    },
+    {
+      "id": 1400,
+      "cityId": 42,
+      "name": "Ilgın"
+    },
+    {
+      "id": 1946,
+      "cityId": 7,
+      "name": "İbradı"
+    },
+    {
+      "id": 1403,
+      "cityId": 73,
+      "name": "İdil"
+    },
+    {
+      "id": 1805,
+      "cityId": 37,
+      "name": "İhsangazi"
+    },
+    {
+      "id": 1404,
+      "cityId": 3,
+      "name": "İhsaniye"
+    },
+    {
+      "id": 1947,
+      "cityId": 52,
+      "name": "İkizce"
+    },
+    {
+      "id": 1405,
+      "cityId": 53,
+      "name": "İkizdere"
+    },
+    {
+      "id": 1406,
+      "cityId": 24,
+      "name": "İliç"
+    },
+    {
+      "id": 2074,
+      "cityId": 55,
+      "name": "İlkadım"
+    },
+    {
+      "id": 1806,
+      "cityId": 1,
+      "name": "İmamoğlu"
+    },
+    {
+      "id": 1407,
+      "cityId": 58,
+      "name": "İmranlı"
+    },
+    {
+      "id": 1409,
+      "cityId": 38,
+      "name": "İncesu"
+    },
+    {
+      "id": 1807,
+      "cityId": 9,
+      "name": "İncirliova"
+    },
+    {
+      "id": 1410,
+      "cityId": 37,
+      "name": "İnebolu"
+    },
+    {
+      "id": 1411,
+      "cityId": 16,
+      "name": "İnegöl"
+    },
+    {
+      "id": 1948,
+      "cityId": 11,
+      "name": "İnhisar"
+    },
+    {
+      "id": 1808,
+      "cityId": 26,
+      "name": "İnönü"
+    },
+    {
+      "id": 2098,
+      "cityId": 65,
+      "name": "İpekyolu"
+    },
+    {
+      "id": 1412,
+      "cityId": 22,
+      "name": "İpsala"
+    },
+    {
+      "id": 1809,
+      "cityId": 3,
+      "name": "İscehisar"
+    },
+    {
+      "id": 1413,
+      "cityId": 31,
+      "name": "İskenderun"
+    },
+    {
+      "id": 1414,
+      "cityId": 19,
+      "name": "İskilip"
+    },
+    {
+      "id": 1415,
+      "cityId": 27,
+      "name": "İslahiye"
+    },
+    {
+      "id": 1416,
+      "cityId": 25,
+      "name": "İspir"
+    },
+    {
+      "id": 1418,
+      "cityId": 10,
+      "name": "İvrindi"
+    },
+    {
+      "id": 1949,
+      "cityId": 53,
+      "name": "İyidere"
+    },
+    {
+      "id": 2062,
+      "cityId": 41,
+      "name": "İzmit"
+    },
+    {
+      "id": 1420,
+      "cityId": 16,
+      "name": "İznik"
+    },
+    {
+      "id": 1950,
+      "cityId": 52,
+      "name": "Kabadüz"
+    },
+    {
+      "id": 1951,
+      "cityId": 52,
+      "name": "Kabataş"
+    },
+    {
+      "id": 1421,
+      "cityId": 34,
+      "name": "Kadıköy"
+    },
+    {
+      "id": 1422,
+      "cityId": 42,
+      "name": "Kadınhanı"
+    },
+    {
+      "id": 1952,
+      "cityId": 66,
+      "name": "Kadışehri"
+    },
+    {
+      "id": 1423,
+      "cityId": 80,
+      "name": "Kadirli"
+    },
+    {
+      "id": 1810,
+      "cityId": 34,
+      "name": "Kağıthane"
+    },
+    {
+      "id": 1424,
+      "cityId": 36,
+      "name": "Kağızman"
+    },
+    {
+      "id": 1815,
+      "cityId": 6,
+      "name": "Kahramankazan"
+    },
+    {
+      "id": 1425,
+      "cityId": 2,
+      "name": "Kahta"
+    },
+    {
+      "id": 1426,
+      "cityId": 20,
+      "name": "Kale"
+    },
+    {
+      "id": 1953,
+      "cityId": 44,
+      "name": "Kale"
+    },
+    {
+      "id": 1427,
+      "cityId": 6,
+      "name": "Kalecik"
+    },
+    {
+      "id": 1428,
+      "cityId": 53,
+      "name": "Kalkandere"
+    },
+    {
+      "id": 1429,
+      "cityId": 40,
+      "name": "Kaman"
+    },
+    {
+      "id": 1430,
+      "cityId": 41,
+      "name": "Kandıra"
+    },
+    {
+      "id": 1431,
+      "cityId": 58,
+      "name": "Kangal"
+    },
+    {
+      "id": 2095,
+      "cityId": 59,
+      "name": "Kapaklı"
+    },
+    {
+      "id": 2057,
+      "cityId": 35,
+      "name": "Karabağlar"
+    },
+    {
+      "id": 1432,
+      "cityId": 35,
+      "name": "Karaburun"
+    },
+    {
+      "id": 1434,
+      "cityId": 16,
+      "name": "Karacabey"
+    },
+    {
+      "id": 1435,
+      "cityId": 9,
+      "name": "Karacasu"
+    },
+    {
+      "id": 1812,
+      "cityId": 25,
+      "name": "Karaçoban"
+    },
+    {
+      "id": 1436,
+      "cityId": 64,
+      "name": "Karahallı"
+    },
+    {
+      "id": 1437,
+      "cityId": 1,
+      "name": "Karaisalı"
+    },
+    {
+      "id": 1954,
+      "cityId": 71,
+      "name": "Karakeçili"
+    },
+    {
+      "id": 1438,
+      "cityId": 23,
+      "name": "Karakoçan"
+    },
+    {
+      "id": 2011,
+      "cityId": 76,
+      "name": "Karakoyunlu"
+    },
+    {
+      "id": 2093,
+      "cityId": 63,
+      "name": "Karaköprü"
+    },
+    {
+      "id": 1813,
+      "cityId": 15,
+      "name": "Karamanlı"
+    },
+    {
+      "id": 1440,
+      "cityId": 41,
+      "name": "Karamürsel"
+    },
+    {
+      "id": 1441,
+      "cityId": 42,
+      "name": "Karapınar"
+    },
+    {
+      "id": 1955,
+      "cityId": 54,
+      "name": "Karapürçek"
+    },
+    {
+      "id": 1442,
+      "cityId": 54,
+      "name": "Karasu"
+    },
+    {
+      "id": 1443,
+      "cityId": 1,
+      "name": "Karataş"
+    },
+    {
+      "id": 1814,
+      "cityId": 42,
+      "name": "Karatay"
+    },
+    {
+      "id": 1444,
+      "cityId": 25,
+      "name": "Karayazı"
+    },
+    {
+      "id": 2078,
+      "cityId": 10,
+      "name": "Karesi"
+    },
+    {
+      "id": 1445,
+      "cityId": 19,
+      "name": "Kargı"
+    },
+    {
+      "id": 1956,
+      "cityId": 27,
+      "name": "Karkamış"
+    },
+    {
+      "id": 1446,
+      "cityId": 12,
+      "name": "Karlıova"
+    },
+    {
+      "id": 1957,
+      "cityId": 9,
+      "name": "Karpuzlu"
+    },
+    {
+      "id": 1448,
+      "cityId": 35,
+      "name": "Karşıyaka"
+    },
+    {
+      "id": 1449,
+      "cityId": 34,
+      "name": "Kartal"
+    },
+    {
+      "id": 2063,
+      "cityId": 41,
+      "name": "Kartepe"
+    },
+    {
+      "id": 1451,
+      "cityId": 7,
+      "name": "Kaş"
+    },
+    {
+      "id": 1452,
+      "cityId": 55,
+      "name": "Kavak"
+    },
+    {
+      "id": 1958,
+      "cityId": 48,
+      "name": "Kavaklıdere"
+    },
+    {
+      "id": 2041,
+      "cityId": 21,
+      "name": "Kayapınar"
+    },
+    {
+      "id": 1453,
+      "cityId": 54,
+      "name": "Kaynarca"
+    },
+    {
+      "id": 2031,
+      "cityId": 81,
+      "name": "Kaynaşlı"
+    },
+    {
+      "id": 1862,
+      "cityId": 70,
+      "name": "Kazımkarabekir"
+    },
+    {
+      "id": 1455,
+      "cityId": 23,
+      "name": "Keban"
+    },
+    {
+      "id": 1456,
+      "cityId": 32,
+      "name": "Keçiborlu"
+    },
+    {
+      "id": 1745,
+      "cityId": 6,
+      "name": "Keçiören"
+    },
+    {
+      "id": 1457,
+      "cityId": 16,
+      "name": "Keles"
+    },
+    {
+      "id": 1458,
+      "cityId": 29,
+      "name": "Kelkit"
+    },
+    {
+      "id": 1459,
+      "cityId": 24,
+      "name": "Kemah"
+    },
+    {
+      "id": 1460,
+      "cityId": 24,
+      "name": "Kemaliye"
+    },
+    {
+      "id": 2105,
+      "cityId": 8,
+      "name": "Kemalpaşa"
+    },
+    {
+      "id": 1461,
+      "cityId": 35,
+      "name": "Kemalpaşa"
+    },
+    {
+      "id": 1959,
+      "cityId": 7,
+      "name": "Kemer"
+    },
+    {
+      "id": 1816,
+      "cityId": 15,
+      "name": "Kemer"
+    },
+    {
+      "id": 2037,
+      "cityId": 7,
+      "name": "Kepez"
+    },
+    {
+      "id": 1462,
+      "cityId": 10,
+      "name": "Kepsut"
+    },
+    {
+      "id": 1463,
+      "cityId": 71,
+      "name": "Keskin"
+    },
+    {
+      "id": 1960,
+      "cityId": 16,
+      "name": "Kestel"
+    },
+    {
+      "id": 1464,
+      "cityId": 22,
+      "name": "Keşan"
+    },
+    {
+      "id": 1465,
+      "cityId": 28,
+      "name": "Keşap"
+    },
+    {
+      "id": 1466,
+      "cityId": 14,
+      "name": "Kıbrıscık"
+    },
+    {
+      "id": 1467,
+      "cityId": 35,
+      "name": "Kınık"
+    },
+    {
+      "id": 1468,
+      "cityId": 31,
+      "name": "Kırıkhan"
+    },
+    {
+      "id": 1470,
+      "cityId": 45,
+      "name": "Kırkağaç"
+    },
+    {
+      "id": 1473,
+      "cityId": 6,
+      "name": "Kızılcahamam"
+    },
+    {
+      "id": 1817,
+      "cityId": 18,
+      "name": "Kızılırmak"
+    },
+    {
+      "id": 1961,
+      "cityId": 3,
+      "name": "Kızılören"
+    },
+    {
+      "id": 1474,
+      "cityId": 47,
+      "name": "Kızıltepe"
+    },
+    {
+      "id": 1475,
+      "cityId": 12,
+      "name": "Kiğı"
+    },
+    {
+      "id": 2100,
+      "cityId": 67,
+      "name": "Kilimli"
+    },
+    {
+      "id": 1477,
+      "cityId": 35,
+      "name": "Kiraz"
+    },
+    {
+      "id": 1818,
+      "cityId": 54,
+      "name": "Kocaali"
+    },
+    {
+      "id": 1962,
+      "cityId": 21,
+      "name": "Kocaköy"
+    },
+    {
+      "id": 1863,
+      "cityId": 38,
+      "name": "Kocasinan"
+    },
+    {
+      "id": 1479,
+      "cityId": 9,
+      "name": "Koçarlı"
+    },
+    {
+      "id": 1480,
+      "cityId": 39,
+      "name": "Kofçaz"
+    },
+    {
+      "id": 1819,
+      "cityId": 35,
+      "name": "Konak"
+    },
+    {
+      "id": 2038,
+      "cityId": 7,
+      "name": "Konyaaltı"
+    },
+    {
+      "id": 1482,
+      "cityId": 52,
+      "name": "Korgan"
+    },
+    {
+      "id": 1963,
+      "cityId": 18,
+      "name": "Korgun"
+    },
+    {
+      "id": 1964,
+      "cityId": 49,
+      "name": "Korkut"
+    },
+    {
+      "id": 1483,
+      "cityId": 7,
+      "name": "Korkuteli"
+    },
+    {
+      "id": 1820,
+      "cityId": 23,
+      "name": "Kovancılar"
+    },
+    {
+      "id": 1484,
+      "cityId": 58,
+      "name": "Koyulhisar"
+    },
+    {
+      "id": 1485,
+      "cityId": 50,
+      "name": "Kozaklı"
+    },
+    {
+      "id": 1486,
+      "cityId": 1,
+      "name": "Kozan"
+    },
+    {
+      "id": 2101,
+      "cityId": 67,
+      "name": "Kozlu"
+    },
+    {
+      "id": 1487,
+      "cityId": 72,
+      "name": "Kozluk"
+    },
+    {
+      "id": 1965,
+      "cityId": 45,
+      "name": "Köprübaşı"
+    },
+    {
+      "id": 1966,
+      "cityId": 61,
+      "name": "Köprübaşı"
+    },
+    {
+      "id": 1967,
+      "cityId": 25,
+      "name": "Köprüköy"
+    },
+    {
+      "id": 1821,
+      "cityId": 41,
+      "name": "Körfez"
+    },
+    {
+      "id": 1822,
+      "cityId": 29,
+      "name": "Köse"
+    },
+    {
+      "id": 1968,
+      "cityId": 9,
+      "name": "Köşk"
+    },
+    {
+      "id": 1488,
+      "cityId": 48,
+      "name": "Köyceğiz"
+    },
+    {
+      "id": 1489,
+      "cityId": 45,
+      "name": "Kula"
+    },
+    {
+      "id": 1490,
+      "cityId": 21,
+      "name": "Kulp"
+    },
+    {
+      "id": 1491,
+      "cityId": 42,
+      "name": "Kulu"
+    },
+    {
+      "id": 1969,
+      "cityId": 44,
+      "name": "Kuluncak"
+    },
+    {
+      "id": 1970,
+      "cityId": 31,
+      "name": "Kumlu"
+    },
+    {
+      "id": 1492,
+      "cityId": 7,
+      "name": "Kumluca"
+    },
+    {
+      "id": 1493,
+      "cityId": 52,
+      "name": "Kumru"
+    },
+    {
+      "id": 1494,
+      "cityId": 18,
+      "name": "Kurşunlu"
+    },
+    {
+      "id": 1495,
+      "cityId": 56,
+      "name": "Kurtalan"
+    },
+    {
+      "id": 1496,
+      "cityId": 74,
+      "name": "Kurucaşile"
+    },
+    {
+      "id": 1497,
+      "cityId": 9,
+      "name": "Kuşadası"
+    },
+    {
+      "id": 1498,
+      "cityId": 9,
+      "name": "Kuyucak"
+    },
+    {
+      "id": 1823,
+      "cityId": 34,
+      "name": "Küçükçekmece"
+    },
+    {
+      "id": 1499,
+      "cityId": 37,
+      "name": "Küre"
+    },
+    {
+      "id": 1971,
+      "cityId": 29,
+      "name": "Kürtün"
+    },
+    {
+      "id": 1972,
+      "cityId": 19,
+      "name": "Laçin"
+    },
+    {
+      "id": 1501,
+      "cityId": 55,
+      "name": "Ladik"
+    },
+    {
+      "id": 1502,
+      "cityId": 22,
+      "name": "Lalapaşa"
+    },
+    {
+      "id": 1503,
+      "cityId": 17,
+      "name": "Lapseki"
+    },
+    {
+      "id": 1504,
+      "cityId": 21,
+      "name": "Lice"
+    },
+    {
+      "id": 1505,
+      "cityId": 39,
+      "name": "Lüleburgaz"
+    },
+    {
+      "id": 1507,
+      "cityId": 61,
+      "name": "Maçka"
+    },
+    {
+      "id": 1506,
+      "cityId": 23,
+      "name": "Maden"
+    },
+    {
+      "id": 1508,
+      "cityId": 26,
+      "name": "Mahmudiye"
+    },
+    {
+      "id": 1510,
+      "cityId": 49,
+      "name": "Malazgirt"
+    },
+    {
+      "id": 1511,
+      "cityId": 59,
+      "name": "Malkara"
+    },
+    {
+      "id": 2012,
+      "cityId": 34,
+      "name": "Maltepe"
+    },
+    {
+      "id": 1746,
+      "cityId": 6,
+      "name": "Mamak"
+    },
+    {
+      "id": 1512,
+      "cityId": 7,
+      "name": "Manavgat"
+    },
+    {
+      "id": 1514,
+      "cityId": 10,
+      "name": "Manyas"
+    },
+    {
+      "id": 1824,
+      "cityId": 10,
+      "name": "Marmara"
+    },
+    {
+      "id": 1825,
+      "cityId": 59,
+      "name": "Marmaraereğlisi"
+    },
+    {
+      "id": 1517,
+      "cityId": 48,
+      "name": "Marmaris"
+    },
+    {
+      "id": 1518,
+      "cityId": 62,
+      "name": "Mazgirt"
+    },
+    {
+      "id": 1519,
+      "cityId": 47,
+      "name": "Mazıdağı"
+    },
+    {
+      "id": 1520,
+      "cityId": 19,
+      "name": "Mecitözü"
+    },
+    {
+      "id": 1864,
+      "cityId": 38,
+      "name": "Melikgazi"
+    },
+    {
+      "id": 1826,
+      "cityId": 35,
+      "name": "Menderes"
+    },
+    {
+      "id": 1521,
+      "cityId": 35,
+      "name": "Menemen"
+    },
+    {
+      "id": 1522,
+      "cityId": 14,
+      "name": "Mengen"
+    },
+    {
+      "id": 2089,
+      "cityId": 48,
+      "name": "Menteşe"
+    },
+    {
+      "id": 1827,
+      "cityId": 42,
+      "name": "Meram"
+    },
+    {
+      "id": 1523,
+      "cityId": 22,
+      "name": "Meriç"
+    },
+    {
+      "id": 1105,
+      "cityId": 2,
+      "name": "Merkez"
+    },
+    {
+      "id": 1108,
+      "cityId": 3,
+      "name": "Merkez"
+    },
+    {
+      "id": 1111,
+      "cityId": 4,
+      "name": "Merkez"
+    },
+    {
+      "id": 1134,
+      "cityId": 5,
+      "name": "Merkez"
+    },
+    {
+      "id": 1152,
+      "cityId": 8,
+      "name": "Merkez"
+    },
+    {
+      "id": 1192,
+      "cityId": 11,
+      "name": "Merkez"
+    },
+    {
+      "id": 1193,
+      "cityId": 12,
+      "name": "Merkez"
+    },
+    {
+      "id": 1196,
+      "cityId": 13,
+      "name": "Merkez"
+    },
+    {
+      "id": 1199,
+      "cityId": 14,
+      "name": "Merkez"
+    },
+    {
+      "id": 1215,
+      "cityId": 15,
+      "name": "Merkez"
+    },
+    {
+      "id": 1230,
+      "cityId": 17,
+      "name": "Merkez"
+    },
+    {
+      "id": 1232,
+      "cityId": 18,
+      "name": "Merkez"
+    },
+    {
+      "id": 1259,
+      "cityId": 19,
+      "name": "Merkez"
+    },
+    {
+      "id": 1295,
+      "cityId": 22,
+      "name": "Merkez"
+    },
+    {
+      "id": 1298,
+      "cityId": 23,
+      "name": "Merkez"
+    },
+    {
+      "id": 1318,
+      "cityId": 24,
+      "name": "Merkez"
+    },
+    {
+      "id": 1352,
+      "cityId": 28,
+      "name": "Merkez"
+    },
+    {
+      "id": 1369,
+      "cityId": 29,
+      "name": "Merkez"
+    },
+    {
+      "id": 1377,
+      "cityId": 30,
+      "name": "Merkez"
+    },
+    {
+      "id": 1401,
+      "cityId": 32,
+      "name": "Merkez"
+    },
+    {
+      "id": 1447,
+      "cityId": 36,
+      "name": "Merkez"
+    },
+    {
+      "id": 1450,
+      "cityId": 37,
+      "name": "Merkez"
+    },
+    {
+      "id": 1471,
+      "cityId": 39,
+      "name": "Merkez"
+    },
+    {
+      "id": 1472,
+      "cityId": 40,
+      "name": "Merkez"
+    },
+    {
+      "id": 1500,
+      "cityId": 43,
+      "name": "Merkez"
+    },
+    {
+      "id": 1534,
+      "cityId": 49,
+      "name": "Merkez"
+    },
+    {
+      "id": 1543,
+      "cityId": 50,
+      "name": "Merkez"
+    },
+    {
+      "id": 1544,
+      "cityId": 51,
+      "name": "Merkez"
+    },
+    {
+      "id": 1586,
+      "cityId": 53,
+      "name": "Merkez"
+    },
+    {
+      "id": 1620,
+      "cityId": 56,
+      "name": "Merkez"
+    },
+    {
+      "id": 1627,
+      "cityId": 57,
+      "name": "Merkez"
+    },
+    {
+      "id": 1628,
+      "cityId": 58,
+      "name": "Merkez"
+    },
+    {
+      "id": 1679,
+      "cityId": 60,
+      "name": "Merkez"
+    },
+    {
+      "id": 1688,
+      "cityId": 62,
+      "name": "Merkez"
+    },
+    {
+      "id": 1704,
+      "cityId": 64,
+      "name": "Merkez"
+    },
+    {
+      "id": 1733,
+      "cityId": 66,
+      "name": "Merkez"
+    },
+    {
+      "id": 1741,
+      "cityId": 67,
+      "name": "Merkez"
+    },
+    {
+      "id": 1120,
+      "cityId": 68,
+      "name": "Merkez"
+    },
+    {
+      "id": 1176,
+      "cityId": 69,
+      "name": "Merkez"
+    },
+    {
+      "id": 1439,
+      "cityId": 70,
+      "name": "Merkez"
+    },
+    {
+      "id": 1469,
+      "cityId": 71,
+      "name": "Merkez"
+    },
+    {
+      "id": 1174,
+      "cityId": 72,
+      "name": "Merkez"
+    },
+    {
+      "id": 1661,
+      "cityId": 73,
+      "name": "Merkez"
+    },
+    {
+      "id": 1172,
+      "cityId": 74,
+      "name": "Merkez"
+    },
+    {
+      "id": 1144,
+      "cityId": 75,
+      "name": "Merkez"
+    },
+    {
+      "id": 1398,
+      "cityId": 76,
+      "name": "Merkez"
+    },
+    {
+      "id": 1716,
+      "cityId": 77,
+      "name": "Merkez"
+    },
+    {
+      "id": 1433,
+      "cityId": 78,
+      "name": "Merkez"
+    },
+    {
+      "id": 1476,
+      "cityId": 79,
+      "name": "Merkez"
+    },
+    {
+      "id": 1560,
+      "cityId": 80,
+      "name": "Merkez"
+    },
+    {
+      "id": 1292,
+      "cityId": 81,
+      "name": "Merkez"
+    },
+    {
+      "id": 2079,
+      "cityId": 20,
+      "name": "Merkezefendi"
+    },
+    {
+      "id": 1524,
+      "cityId": 5,
+      "name": "Merzifon"
+    },
+    {
+      "id": 1525,
+      "cityId": 52,
+      "name": "Mesudiye"
+    },
+    {
+      "id": 2065,
+      "cityId": 33,
+      "name": "Mezitli"
+    },
+    {
+      "id": 1526,
+      "cityId": 47,
+      "name": "Midyat"
+    },
+    {
+      "id": 1973,
+      "cityId": 26,
+      "name": "Mihalgazi"
+    },
+    {
+      "id": 1527,
+      "cityId": 26,
+      "name": "Mihalıççık"
+    },
+    {
+      "id": 1528,
+      "cityId": 48,
+      "name": "Milas"
+    },
+    {
+      "id": 1529,
+      "cityId": 40,
+      "name": "Mucur"
+    },
+    {
+      "id": 1530,
+      "cityId": 16,
+      "name": "Mudanya"
+    },
+    {
+      "id": 1531,
+      "cityId": 14,
+      "name": "Mudurnu"
+    },
+    {
+      "id": 1533,
+      "cityId": 65,
+      "name": "Muradiye"
+    },
+    {
+      "id": 1538,
+      "cityId": 59,
+      "name": "Muratlı"
+    },
+    {
+      "id": 2039,
+      "cityId": 7,
+      "name": "Muratpaşa"
+    },
+    {
+      "id": 1828,
+      "cityId": 8,
+      "name": "Murgul"
+    },
+    {
+      "id": 2024,
+      "cityId": 79,
+      "name": "Musabeyli"
+    },
+    {
+      "id": 1535,
+      "cityId": 16,
+      "name": "Mustafakemalpaşa"
+    },
+    {
+      "id": 1536,
+      "cityId": 33,
+      "name": "Mut"
+    },
+    {
+      "id": 1537,
+      "cityId": 13,
+      "name": "Mutki"
+    },
+    {
+      "id": 1539,
+      "cityId": 6,
+      "name": "Nallıhan"
+    },
+    {
+      "id": 2013,
+      "cityId": 35,
+      "name": "Narlıdere"
+    },
+    {
+      "id": 1540,
+      "cityId": 25,
+      "name": "Narman"
+    },
+    {
+      "id": 1541,
+      "cityId": 62,
+      "name": "Nazımiye"
+    },
+    {
+      "id": 1542,
+      "cityId": 9,
+      "name": "Nazilli"
+    },
+    {
+      "id": 1545,
+      "cityId": 60,
+      "name": "Niksar"
+    },
+    {
+      "id": 1829,
+      "cityId": 16,
+      "name": "Nilüfer"
+    },
+    {
+      "id": 1546,
+      "cityId": 27,
+      "name": "Nizip"
+    },
+    {
+      "id": 1974,
+      "cityId": 27,
+      "name": "Nurdağı"
+    },
+    {
+      "id": 1975,
+      "cityId": 46,
+      "name": "Nurhak"
+    },
+    {
+      "id": 1547,
+      "cityId": 47,
+      "name": "Nusaybin"
+    },
+    {
+      "id": 2046,
+      "cityId": 26,
+      "name": "Odunpazarı"
+    },
+    {
+      "id": 1548,
+      "cityId": 61,
+      "name": "Of"
+    },
+    {
+      "id": 1549,
+      "cityId": 27,
+      "name": "Oğuzeli"
+    },
+    {
+      "id": 1976,
+      "cityId": 19,
+      "name": "Oğuzlar"
+    },
+    {
+      "id": 1550,
+      "cityId": 25,
+      "name": "Oltu"
+    },
+    {
+      "id": 1551,
+      "cityId": 25,
+      "name": "Olur"
+    },
+    {
+      "id": 2085,
+      "cityId": 46,
+      "name": "Onikişubat"
+    },
+    {
+      "id": 1553,
+      "cityId": 16,
+      "name": "Orhaneli"
+    },
+    {
+      "id": 1554,
+      "cityId": 16,
+      "name": "Orhangazi"
+    },
+    {
+      "id": 1555,
+      "cityId": 18,
+      "name": "Orta"
+    },
+    {
+      "id": 1831,
+      "cityId": 48,
+      "name": "Ortaca"
+    },
+    {
+      "id": 2097,
+      "cityId": 61,
+      "name": "Ortahisar"
+    },
+    {
+      "id": 1556,
+      "cityId": 19,
+      "name": "Ortaköy"
+    },
+    {
+      "id": 1557,
+      "cityId": 68,
+      "name": "Ortaköy"
+    },
+    {
+      "id": 1558,
+      "cityId": 19,
+      "name": "Osmancık"
+    },
+    {
+      "id": 1559,
+      "cityId": 11,
+      "name": "Osmaneli"
+    },
+    {
+      "id": 1832,
+      "cityId": 16,
+      "name": "Osmangazi"
+    },
+    {
+      "id": 1977,
+      "cityId": 24,
+      "name": "Otlukbeli"
+    },
+    {
+      "id": 1562,
+      "cityId": 62,
+      "name": "Ovacık"
+    },
+    {
+      "id": 1561,
+      "cityId": 78,
+      "name": "Ovacık"
+    },
+    {
+      "id": 1563,
+      "cityId": 35,
+      "name": "Ödemiş"
+    },
+    {
+      "id": 1564,
+      "cityId": 47,
+      "name": "Ömerli"
+    },
+    {
+      "id": 1565,
+      "cityId": 65,
+      "name": "Özalp"
+    },
+    {
+      "id": 1978,
+      "cityId": 38,
+      "name": "Özvatan"
+    },
+    {
+      "id": 2044,
+      "cityId": 25,
+      "name": "Palandöken"
+    },
+    {
+      "id": 1566,
+      "cityId": 23,
+      "name": "Palu"
+    },
+    {
+      "id": 1871,
+      "cityId": 20,
+      "name": "Pamukkale"
+    },
+    {
+      "id": 1833,
+      "cityId": 54,
+      "name": "Pamukova"
+    },
+    {
+      "id": 1567,
+      "cityId": 25,
+      "name": "Pasinler"
+    },
+    {
+      "id": 1568,
+      "cityId": 4,
+      "name": "Patnos"
+    },
+    {
+      "id": 2083,
+      "cityId": 31,
+      "name": "Payas"
+    },
+    {
+      "id": 1569,
+      "cityId": 53,
+      "name": "Pazar"
+    },
+    {
+      "id": 1834,
+      "cityId": 60,
+      "name": "Pazar"
+    },
+    {
+      "id": 1570,
+      "cityId": 46,
+      "name": "Pazarcık"
+    },
+    {
+      "id": 1979,
+      "cityId": 43,
+      "name": "Pazarlar"
+    },
+    {
+      "id": 1571,
+      "cityId": 11,
+      "name": "Pazaryeri"
+    },
+    {
+      "id": 1865,
+      "cityId": 25,
+      "name": "Pazaryolu"
+    },
+    {
+      "id": 1572,
+      "cityId": 39,
+      "name": "Pehlivanköy"
+    },
+    {
+      "id": 1835,
+      "cityId": 34,
+      "name": "Pendik"
+    },
+    {
+      "id": 1573,
+      "cityId": 52,
+      "name": "Perşembe"
+    },
+    {
+      "id": 1574,
+      "cityId": 62,
+      "name": "Pertek"
+    },
+    {
+      "id": 1575,
+      "cityId": 56,
+      "name": "Pervari"
+    },
+    {
+      "id": 1836,
+      "cityId": 37,
+      "name": "Pınarbaşı"
+    },
+    {
+      "id": 1576,
+      "cityId": 38,
+      "name": "Pınarbaşı"
+    },
+    {
+      "id": 1577,
+      "cityId": 39,
+      "name": "Pınarhisar"
+    },
+    {
+      "id": 1837,
+      "cityId": 28,
+      "name": "Piraziz"
+    },
+    {
+      "id": 2025,
+      "cityId": 79,
+      "name": "Polateli"
+    },
+    {
+      "id": 1578,
+      "cityId": 6,
+      "name": "Polatlı"
+    },
+    {
+      "id": 1579,
+      "cityId": 75,
+      "name": "Posof"
+    },
+    {
+      "id": 1580,
+      "cityId": 1,
+      "name": "Pozantı"
+    },
+    {
+      "id": 2034,
+      "cityId": 6,
+      "name": "Pursaklar"
+    },
+    {
+      "id": 1581,
+      "cityId": 62,
+      "name": "Pülümür"
+    },
+    {
+      "id": 1582,
+      "cityId": 44,
+      "name": "Pütürge"
+    },
+    {
+      "id": 1583,
+      "cityId": 24,
+      "name": "Refahiye"
+    },
+    {
+      "id": 1584,
+      "cityId": 60,
+      "name": "Reşadiye"
+    },
+    {
+      "id": 1585,
+      "cityId": 31,
+      "name": "Reyhanlı"
+    },
+    {
+      "id": 1587,
+      "cityId": 78,
+      "name": "Safranbolu"
+    },
+    {
+      "id": 1588,
+      "cityId": 1,
+      "name": "Saimbeyli"
+    },
+    {
+      "id": 1838,
+      "cityId": 55,
+      "name": "Salıpazarı"
+    },
+    {
+      "id": 1590,
+      "cityId": 45,
+      "name": "Salihli"
+    },
+    {
+      "id": 1591,
+      "cityId": 31,
+      "name": "Samandağ"
+    },
+    {
+      "id": 1592,
+      "cityId": 2,
+      "name": "Samsat"
+    },
+    {
+      "id": 2054,
+      "cityId": 34,
+      "name": "Sancaktepe"
+    },
+    {
+      "id": 1594,
+      "cityId": 3,
+      "name": "Sandıklı"
+    },
+    {
+      "id": 1595,
+      "cityId": 54,
+      "name": "Sapanca"
+    },
+    {
+      "id": 1596,
+      "cityId": 59,
+      "name": "Saray"
+    },
+    {
+      "id": 1980,
+      "cityId": 65,
+      "name": "Saray"
+    },
+    {
+      "id": 1981,
+      "cityId": 57,
+      "name": "Saraydüzü"
+    },
+    {
+      "id": 1982,
+      "cityId": 66,
+      "name": "Saraykent"
+    },
+    {
+      "id": 1597,
+      "cityId": 20,
+      "name": "Sarayköy"
+    },
+    {
+      "id": 1598,
+      "cityId": 42,
+      "name": "Sarayönü"
+    },
+    {
+      "id": 1599,
+      "cityId": 26,
+      "name": "Sarıcakaya"
+    },
+    {
+      "id": 2032,
+      "cityId": 1,
+      "name": "Sarıçam"
+    },
+    {
+      "id": 1600,
+      "cityId": 45,
+      "name": "Sarıgöl"
+    },
+    {
+      "id": 1601,
+      "cityId": 36,
+      "name": "Sarıkamış"
+    },
+    {
+      "id": 1602,
+      "cityId": 66,
+      "name": "Sarıkaya"
+    },
+    {
+      "id": 1603,
+      "cityId": 38,
+      "name": "Sarıoğlan"
+    },
+    {
+      "id": 1983,
+      "cityId": 70,
+      "name": "Sarıveliler"
+    },
+    {
+      "id": 1866,
+      "cityId": 68,
+      "name": "Sarıyahşi"
+    },
+    {
+      "id": 1604,
+      "cityId": 34,
+      "name": "Sarıyer"
+    },
+    {
+      "id": 1605,
+      "cityId": 38,
+      "name": "Sarız"
+    },
+    {
+      "id": 1606,
+      "cityId": 45,
+      "name": "Saruhanlı"
+    },
+    {
+      "id": 1607,
+      "cityId": 72,
+      "name": "Sason"
+    },
+    {
+      "id": 1608,
+      "cityId": 10,
+      "name": "Savaştepe"
+    },
+    {
+      "id": 1609,
+      "cityId": 47,
+      "name": "Savur"
+    },
+    {
+      "id": 1610,
+      "cityId": 14,
+      "name": "Seben"
+    },
+    {
+      "id": 1611,
+      "cityId": 35,
+      "name": "Seferihisar"
+    },
+    {
+      "id": 1612,
+      "cityId": 35,
+      "name": "Selçuk"
+    },
+    {
+      "id": 1839,
+      "cityId": 42,
+      "name": "Selçuklu"
+    },
+    {
+      "id": 1613,
+      "cityId": 45,
+      "name": "Selendi"
+    },
+    {
+      "id": 1614,
+      "cityId": 36,
+      "name": "Selim"
+    },
+    {
+      "id": 1615,
+      "cityId": 32,
+      "name": "Senirkent"
+    },
+    {
+      "id": 2071,
+      "cityId": 54,
+      "name": "Serdivan"
+    },
+    {
+      "id": 1616,
+      "cityId": 7,
+      "name": "Serik"
+    },
+    {
+      "id": 1840,
+      "cityId": 20,
+      "name": "Serinhisar"
+    },
+    {
+      "id": 2090,
+      "cityId": 48,
+      "name": "Seydikemer"
+    },
+    {
+      "id": 1984,
+      "cityId": 37,
+      "name": "Seydiler"
+    },
+    {
+      "id": 1617,
+      "cityId": 42,
+      "name": "Seydişehir"
+    },
+    {
+      "id": 1104,
+      "cityId": 1,
+      "name": "Seyhan"
+    },
+    {
+      "id": 1618,
+      "cityId": 26,
+      "name": "Seyitgazi"
+    },
+    {
+      "id": 1619,
+      "cityId": 10,
+      "name": "Sındırgı"
+    },
+    {
+      "id": 1621,
+      "cityId": 33,
+      "name": "Silifke"
+    },
+    {
+      "id": 1622,
+      "cityId": 34,
+      "name": "Silivri"
+    },
+    {
+      "id": 1623,
+      "cityId": 73,
+      "name": "Silopi"
+    },
+    {
+      "id": 1624,
+      "cityId": 21,
+      "name": "Silvan"
+    },
+    {
+      "id": 1625,
+      "cityId": 43,
+      "name": "Simav"
+    },
+    {
+      "id": 1626,
+      "cityId": 3,
+      "name": "Sinanpaşa"
+    },
+    {
+      "id": 1747,
+      "cityId": 6,
+      "name": "Sincan"
+    },
+    {
+      "id": 1985,
+      "cityId": 2,
+      "name": "Sincik"
+    },
+    {
+      "id": 1629,
+      "cityId": 64,
+      "name": "Sivaslı"
+    },
+    {
+      "id": 1630,
+      "cityId": 63,
+      "name": "Siverek"
+    },
+    {
+      "id": 1631,
+      "cityId": 23,
+      "name": "Sivrice"
+    },
+    {
+      "id": 1632,
+      "cityId": 26,
+      "name": "Sivrihisar"
+    },
+    {
+      "id": 1633,
+      "cityId": 12,
+      "name": "Solhan"
+    },
+    {
+      "id": 1634,
+      "cityId": 45,
+      "name": "Soma"
+    },
+    {
+      "id": 1635,
+      "cityId": 66,
+      "name": "Sorgun"
+    },
+    {
+      "id": 1636,
+      "cityId": 11,
+      "name": "Söğüt"
+    },
+    {
+      "id": 1986,
+      "cityId": 54,
+      "name": "Söğütlü"
+    },
+    {
+      "id": 1637,
+      "cityId": 9,
+      "name": "Söke"
+    },
+    {
+      "id": 1638,
+      "cityId": 71,
+      "name": "Sulakyurt"
+    },
+    {
+      "id": 2014,
+      "cityId": 34,
+      "name": "Sultanbeyli"
+    },
+    {
+      "id": 1639,
+      "cityId": 3,
+      "name": "Sultandağı"
+    },
+    {
+      "id": 2055,
+      "cityId": 34,
+      "name": "Sultangazi"
+    },
+    {
+      "id": 2106,
+      "cityId": 68,
+      "name": "Sultanhanı"
+    },
+    {
+      "id": 1640,
+      "cityId": 9,
+      "name": "Sultanhisar"
+    },
+    {
+      "id": 1641,
+      "cityId": 5,
+      "name": "Suluova"
+    },
+    {
+      "id": 1987,
+      "cityId": 60,
+      "name": "Sulusaray"
+    },
+    {
+      "id": 2028,
+      "cityId": 80,
+      "name": "Sumbas"
+    },
+    {
+      "id": 1642,
+      "cityId": 19,
+      "name": "Sungurlu"
+    },
+    {
+      "id": 2042,
+      "cityId": 21,
+      "name": "Sur"
+    },
+    {
+      "id": 1643,
+      "cityId": 63,
+      "name": "Suruç"
+    },
+    {
+      "id": 1644,
+      "cityId": 10,
+      "name": "Susurluk"
+    },
+    {
+      "id": 1645,
+      "cityId": 36,
+      "name": "Susuz"
+    },
+    {
+      "id": 1646,
+      "cityId": 58,
+      "name": "Suşehri"
+    },
+    {
+      "id": 2096,
+      "cityId": 59,
+      "name": "Süleymanpaşa"
+    },
+    {
+      "id": 1988,
+      "cityId": 22,
+      "name": "Süloğlu"
+    },
+    {
+      "id": 1647,
+      "cityId": 61,
+      "name": "Sürmene"
+    },
+    {
+      "id": 1648,
+      "cityId": 32,
+      "name": "Sütçüler"
+    },
+    {
+      "id": 1649,
+      "cityId": 18,
+      "name": "Şabanözü"
+    },
+    {
+      "id": 1841,
+      "cityId": 27,
+      "name": "Şahinbey"
+    },
+    {
+      "id": 1842,
+      "cityId": 61,
+      "name": "Şalpazarı"
+    },
+    {
+      "id": 1843,
+      "cityId": 43,
+      "name": "Şaphane"
+    },
+    {
+      "id": 1650,
+      "cityId": 58,
+      "name": "Şarkışla"
+    },
+    {
+      "id": 1651,
+      "cityId": 32,
+      "name": "Şarkikaraağaç"
+    },
+    {
+      "id": 1652,
+      "cityId": 59,
+      "name": "Şarköy"
+    },
+    {
+      "id": 1653,
+      "cityId": 8,
+      "name": "Şavşat"
+    },
+    {
+      "id": 1654,
+      "cityId": 28,
+      "name": "Şebinkarahisar"
+    },
+    {
+      "id": 1655,
+      "cityId": 66,
+      "name": "Şefaatli"
+    },
+    {
+      "id": 1844,
+      "cityId": 27,
+      "name": "Şehitkamil"
+    },
+    {
+      "id": 2086,
+      "cityId": 45,
+      "name": "Şehzadeler"
+    },
+    {
+      "id": 1656,
+      "cityId": 30,
+      "name": "Şemdinli"
+    },
+    {
+      "id": 1657,
+      "cityId": 25,
+      "name": "Şenkaya"
+    },
+    {
+      "id": 1845,
+      "cityId": 37,
+      "name": "Şenpazar"
+    },
+    {
+      "id": 1658,
+      "cityId": 6,
+      "name": "Şereflikoçhisar"
+    },
+    {
+      "id": 1659,
+      "cityId": 34,
+      "name": "Şile"
+    },
+    {
+      "id": 1660,
+      "cityId": 29,
+      "name": "Şiran"
+    },
+    {
+      "id": 1662,
+      "cityId": 56,
+      "name": "Şirvan"
+    },
+    {
+      "id": 1663,
+      "cityId": 34,
+      "name": "Şişli"
+    },
+    {
+      "id": 1664,
+      "cityId": 3,
+      "name": "Şuhut"
+    },
+    {
+      "id": 1846,
+      "cityId": 38,
+      "name": "Talas"
+    },
+    {
+      "id": 1847,
+      "cityId": 54,
+      "name": "Taraklı"
+    },
+    {
+      "id": 1665,
+      "cityId": 33,
+      "name": "Tarsus"
+    },
+    {
+      "id": 1848,
+      "cityId": 42,
+      "name": "Taşkent"
+    },
+    {
+      "id": 1666,
+      "cityId": 37,
+      "name": "Taşköprü"
+    },
+    {
+      "id": 1667,
+      "cityId": 4,
+      "name": "Taşlıçay"
+    },
+    {
+      "id": 1668,
+      "cityId": 5,
+      "name": "Taşova"
+    },
+    {
+      "id": 1669,
+      "cityId": 13,
+      "name": "Tatvan"
+    },
+    {
+      "id": 1670,
+      "cityId": 20,
+      "name": "Tavas"
+    },
+    {
+      "id": 1671,
+      "cityId": 43,
+      "name": "Tavşanlı"
+    },
+    {
+      "id": 1672,
+      "cityId": 15,
+      "name": "Tefenni"
+    },
+    {
+      "id": 1849,
+      "cityId": 55,
+      "name": "Tekkeköy"
+    },
+    {
+      "id": 1674,
+      "cityId": 25,
+      "name": "Tekman"
+    },
+    {
+      "id": 2047,
+      "cityId": 26,
+      "name": "Tepebaşı"
+    },
+    {
+      "id": 1675,
+      "cityId": 24,
+      "name": "Tercan"
+    },
+    {
+      "id": 2026,
+      "cityId": 77,
+      "name": "Termal"
+    },
+    {
+      "id": 1676,
+      "cityId": 55,
+      "name": "Terme"
+    },
+    {
+      "id": 1878,
+      "cityId": 56,
+      "name": "Tillo"
+    },
+    {
+      "id": 1677,
+      "cityId": 35,
+      "name": "Tire"
+    },
+    {
+      "id": 1678,
+      "cityId": 28,
+      "name": "Tirebolu"
+    },
+    {
+      "id": 1680,
+      "cityId": 38,
+      "name": "Tomarza"
+    },
+    {
+      "id": 1681,
+      "cityId": 61,
+      "name": "Tonya"
+    },
+    {
+      "id": 2029,
+      "cityId": 80,
+      "name": "Toprakkale"
+    },
+    {
+      "id": 1682,
+      "cityId": 35,
+      "name": "Torbalı"
+    },
+    {
+      "id": 2066,
+      "cityId": 33,
+      "name": "Toroslar"
+    },
+    {
+      "id": 1683,
+      "cityId": 25,
+      "name": "Tortum"
+    },
+    {
+      "id": 1684,
+      "cityId": 29,
+      "name": "Torul"
+    },
+    {
+      "id": 1685,
+      "cityId": 37,
+      "name": "Tosya"
+    },
+    {
+      "id": 1687,
+      "cityId": 1,
+      "name": "Tufanbeyli"
+    },
+    {
+      "id": 1689,
+      "cityId": 45,
+      "name": "Turgutlu"
+    },
+    {
+      "id": 1690,
+      "cityId": 60,
+      "name": "Turhal"
+    },
+    {
+      "id": 2099,
+      "cityId": 65,
+      "name": "Tuşba"
+    },
+    {
+      "id": 1989,
+      "cityId": 2,
+      "name": "Tut"
+    },
+    {
+      "id": 1691,
+      "cityId": 4,
+      "name": "Tutak"
+    },
+    {
+      "id": 2015,
+      "cityId": 34,
+      "name": "Tuzla"
+    },
+    {
+      "id": 1692,
+      "cityId": 76,
+      "name": "Tuzluca"
+    },
+    {
+      "id": 1990,
+      "cityId": 42,
+      "name": "Tuzlukçu"
+    },
+    {
+      "id": 1693,
+      "cityId": 57,
+      "name": "Türkeli"
+    },
+    {
+      "id": 1694,
+      "cityId": 46,
+      "name": "Türkoğlu"
+    },
+    {
+      "id": 1850,
+      "cityId": 19,
+      "name": "Uğurludağ"
+    },
+    {
+      "id": 1695,
+      "cityId": 48,
+      "name": "Ula"
+    },
+    {
+      "id": 1991,
+      "cityId": 58,
+      "name": "Ulaş"
+    },
+    {
+      "id": 1696,
+      "cityId": 52,
+      "name": "Ulubey"
+    },
+    {
+      "id": 1697,
+      "cityId": 64,
+      "name": "Ulubey"
+    },
+    {
+      "id": 1699,
+      "cityId": 32,
+      "name": "Uluborlu"
+    },
+    {
+      "id": 1698,
+      "cityId": 73,
+      "name": "Uludere"
+    },
+    {
+      "id": 1700,
+      "cityId": 51,
+      "name": "Ulukışla"
+    },
+    {
+      "id": 1701,
+      "cityId": 74,
+      "name": "Ulus"
+    },
+    {
+      "id": 1703,
+      "cityId": 35,
+      "name": "Urla"
+    },
+    {
+      "id": 1851,
+      "cityId": 25,
+      "name": "Uzundere"
+    },
+    {
+      "id": 1705,
+      "cityId": 22,
+      "name": "Uzunköprü"
+    },
+    {
+      "id": 1852,
+      "cityId": 34,
+      "name": "Ümraniye"
+    },
+    {
+      "id": 1706,
+      "cityId": 52,
+      "name": "Ünye"
+    },
+    {
+      "id": 1707,
+      "cityId": 50,
+      "name": "Ürgüp"
+    },
+    {
+      "id": 1708,
+      "cityId": 34,
+      "name": "Üsküdar"
+    },
+    {
+      "id": 1853,
+      "cityId": 24,
+      "name": "Üzümlü"
+    },
+    {
+      "id": 1709,
+      "cityId": 61,
+      "name": "Vakfıkebir"
+    },
+    {
+      "id": 1711,
+      "cityId": 49,
+      "name": "Varto"
+    },
+    {
+      "id": 1712,
+      "cityId": 55,
+      "name": "Vezirköprü"
+    },
+    {
+      "id": 1713,
+      "cityId": 63,
+      "name": "Viranşehir"
+    },
+    {
+      "id": 1714,
+      "cityId": 39,
+      "name": "Vize"
+    },
+    {
+      "id": 1854,
+      "cityId": 28,
+      "name": "Yağlıdere"
+    },
+    {
+      "id": 1992,
+      "cityId": 71,
+      "name": "Yahşihan"
+    },
+    {
+      "id": 1715,
+      "cityId": 38,
+      "name": "Yahyalı"
+    },
+    {
+      "id": 1993,
+      "cityId": 55,
+      "name": "Yakakent"
+    },
+    {
+      "id": 2045,
+      "cityId": 25,
+      "name": "Yakutiye"
+    },
+    {
+      "id": 1994,
+      "cityId": 42,
+      "name": "Yalıhüyük"
+    },
+    {
+      "id": 1717,
+      "cityId": 32,
+      "name": "Yalvaç"
+    },
+    {
+      "id": 1718,
+      "cityId": 18,
+      "name": "Yapraklı"
+    },
+    {
+      "id": 1719,
+      "cityId": 48,
+      "name": "Yatağan"
+    },
+    {
+      "id": 1720,
+      "cityId": 27,
+      "name": "Yavuzeli"
+    },
+    {
+      "id": 1721,
+      "cityId": 31,
+      "name": "Yayladağı"
+    },
+    {
+      "id": 1855,
+      "cityId": 12,
+      "name": "Yayladere"
+    },
+    {
+      "id": 1995,
+      "cityId": 44,
+      "name": "Yazıhan"
+    },
+    {
+      "id": 1996,
+      "cityId": 12,
+      "name": "Yedisu"
+    },
+    {
+      "id": 1722,
+      "cityId": 17,
+      "name": "Yenice"
+    },
+    {
+      "id": 1856,
+      "cityId": 78,
+      "name": "Yenice"
+    },
+    {
+      "id": 1997,
+      "cityId": 14,
+      "name": "Yeniçağa"
+    },
+    {
+      "id": 1998,
+      "cityId": 66,
+      "name": "Yenifakılı"
+    },
+    {
+      "id": 1723,
+      "cityId": 6,
+      "name": "Yenimahalle"
+    },
+    {
+      "id": 1724,
+      "cityId": 9,
+      "name": "Yenipazar"
+    },
+    {
+      "id": 1857,
+      "cityId": 11,
+      "name": "Yenipazar"
+    },
+    {
+      "id": 2001,
+      "cityId": 32,
+      "name": "Yenişarbademli"
+    },
+    {
+      "id": 1725,
+      "cityId": 16,
+      "name": "Yenişehir"
+    },
+    {
+      "id": 2043,
+      "cityId": 21,
+      "name": "Yenişehir"
+    },
+    {
+      "id": 2067,
+      "cityId": 33,
+      "name": "Yenişehir"
+    },
+    {
+      "id": 1726,
+      "cityId": 66,
+      "name": "Yerköy"
+    },
+    {
+      "id": 1727,
+      "cityId": 38,
+      "name": "Yeşilhisar"
+    },
+    {
+      "id": 2002,
+      "cityId": 47,
+      "name": "Yeşilli"
+    },
+    {
+      "id": 1728,
+      "cityId": 15,
+      "name": "Yeşilova"
+    },
+    {
+      "id": 1729,
+      "cityId": 44,
+      "name": "Yeşilyurt"
+    },
+    {
+      "id": 1858,
+      "cityId": 60,
+      "name": "Yeşilyurt"
+    },
+    {
+      "id": 1730,
+      "cityId": 81,
+      "name": "Yığılca"
+    },
+    {
+      "id": 1859,
+      "cityId": 16,
+      "name": "Yıldırım"
+    },
+    {
+      "id": 1731,
+      "cityId": 58,
+      "name": "Yıldızeli"
+    },
+    {
+      "id": 1732,
+      "cityId": 61,
+      "name": "Yomra"
+    },
+    {
+      "id": 1734,
+      "cityId": 1,
+      "name": "Yumurtalık"
+    },
+    {
+      "id": 1735,
+      "cityId": 42,
+      "name": "Yunak"
+    },
+    {
+      "id": 2087,
+      "cityId": 45,
+      "name": "Yunusemre"
+    },
+    {
+      "id": 1736,
+      "cityId": 8,
+      "name": "Yusufeli"
+    },
+    {
+      "id": 1737,
+      "cityId": 30,
+      "name": "Yüksekova"
+    },
+    {
+      "id": 1748,
+      "cityId": 1,
+      "name": "Yüreğir"
+    },
+    {
+      "id": 1738,
+      "cityId": 58,
+      "name": "Zara"
+    },
+    {
+      "id": 1739,
+      "cityId": 34,
+      "name": "Zeytinburnu"
+    },
+    {
+      "id": 1740,
+      "cityId": 60,
+      "name": "Zile"
+    }
+  ]
+}

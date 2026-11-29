@@ -52,7 +52,7 @@ export function filterListings(listings: ListingView[], filters: CatalogFilters)
   return listings.filter((listing) => {
     if (query) {
       const searchable = normalizeSearchText(
-        [listing.title, listing.categoryNameTr, listing.categoryNameEn, listing.cityName].join(' '),
+        [listing.title, listing.categoryNameTr, listing.categoryNameEn, listing.cityName, listing.districtName].join(' '),
       )
       if (!searchable.includes(query)) return false
     }

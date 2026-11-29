@@ -53,7 +53,7 @@ function ListingCard({ listing }: ListingCardProps) {
           <span className="text-[15px] font-medium leading-snug">{listing.title}</span>
           <span className="flex items-center gap-1.5 text-[13px] text-muted">
             <FontAwesomeIcon icon={faLocationDot} />
-            {listing.cityName} · {dateLabel}
+            {listing.districtName}, {listing.cityName} · {dateLabel}
           </span>
         </div>
 

@@ -6,6 +6,9 @@ export function appReducer(state: AppData, action: AppAction): AppData {
     case 'user/registered':
       return { ...state, users: [...state.users, action.user] }
 
+    case 'listing/created':
+      return { ...state, listings: [...state.listings, action.listing] }
+
     case 'favorite/added': {
       const exists = state.favorites.some(
         (item) => item.userId === action.userId && item.listingId === action.listingId,

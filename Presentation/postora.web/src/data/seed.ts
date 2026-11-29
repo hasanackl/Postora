@@ -1,4 +1,5 @@
 import type { AppData } from '../types/appData'
+import locations from './locations.json'
 
 const DAY = 24 * 60 * 60 * 1000
 
@@ -19,10 +20,10 @@ function demoPhotos(listingId: number, count: number): string[] {
 }
 export const seedData: AppData = {
   users: [
-    { id: 1, fullName: 'Ahmet Yılmaz', email: 'user@postora.com', phone: '05321234567', cityId: 1, role: 'user', isActive: true, createdDate: '2024-03-12T10:00:00.000Z', password: '123456' },
-    { id: 2, fullName: 'Elif Kaya', email: 'admin@postora.com', phone: '05331112233', cityId: 2, role: 'admin', isActive: true, createdDate: '2022-09-01T10:00:00.000Z', password: '123456' },
-    { id: 3, fullName: 'Mehmet Demir', email: 'mehmet@postora.com', phone: '05447654321', cityId: 3, role: 'user', isActive: true, createdDate: '2023-06-20T10:00:00.000Z', password: '123456' },
-    { id: 4, fullName: 'Zeynep Arslan', email: 'zeynep@postora.com', phone: '05059876543', cityId: 4, role: 'user', isActive: false, createdDate: '2025-01-15T10:00:00.000Z', password: '123456' },
+    { id: 1, fullName: 'Ahmet Yılmaz', email: 'user@postora.com', phone: '05321234567', cityId: 34, role: 'user', isActive: true, createdDate: '2024-03-12T10:00:00.000Z', password: '123456' },
+    { id: 2, fullName: 'Elif Kaya', email: 'admin@postora.com', phone: '05331112233', cityId: 6, role: 'admin', isActive: true, createdDate: '2022-09-01T10:00:00.000Z', password: '123456' },
+    { id: 3, fullName: 'Mehmet Demir', email: 'mehmet@postora.com', phone: '05447654321', cityId: 35, role: 'user', isActive: true, createdDate: '2023-06-20T10:00:00.000Z', password: '123456' },
+    { id: 4, fullName: 'Zeynep Arslan', email: 'zeynep@postora.com', phone: '05059876543', cityId: 16, role: 'user', isActive: false, createdDate: '2025-01-15T10:00:00.000Z', password: '123456' },
   ],
 
   categories: [
@@ -34,41 +35,34 @@ export const seedData: AppData = {
     { id: 6, nameTr: 'Spor ve hobi', nameEn: 'Sports & hobbies', slug: 'spor-ve-hobi', icon: 'bicycle' },
   ],
 
-  cities: [
-    { id: 1, name: 'İstanbul' },
-    { id: 2, name: 'Ankara' },
-    { id: 3, name: 'İzmir' },
-    { id: 4, name: 'Bursa' },
-    { id: 5, name: 'Antalya' },
-    { id: 6, name: 'Konya' },
-    { id: 7, name: 'Eskişehir' },
-  ],
+  cities: locations.cities,
+  districts: locations.districts,
 
   listings: [
-    { id: 1, title: 'Renault Clio 1.0 TCe Joy, hatasız boyasız', description: DESCRIPTION, price: 685000, categoryId: 1, cityId: 3, ownerId: 3, photos: demoPhotos(1, 4), status: 'approved', createdDate: daysAgo(0), updatedDate: daysAgo(0) },
-    { id: 2, title: 'Kadıköy merkezde kiralık 2+1 daire', description: DESCRIPTION, price: 17500, categoryId: 2, cityId: 1, ownerId: 1, photos: demoPhotos(2, 4), status: 'approved', createdDate: daysAgo(0), updatedDate: daysAgo(0) },
-    { id: 3, title: 'MacBook Air M2, 256 GB, kutulu', description: DESCRIPTION, price: 32000, categoryId: 3, cityId: 2, ownerId: 3, photos: [], status: 'approved', createdDate: daysAgo(1), updatedDate: daysAgo(1) },
-    { id: 4, title: 'L koltuk takımı, 1 yıllık', description: DESCRIPTION, price: 14750, categoryId: 4, cityId: 4, ownerId: 1, photos: [], status: 'approved', createdDate: daysAgo(2), updatedDate: daysAgo(2) },
-    { id: 5, title: 'Trek Marlin 5 dağ bisikleti', description: DESCRIPTION, price: 18900, categoryId: 6, cityId: 5, ownerId: 3, photos: [], status: 'approved', createdDate: daysAgo(3), updatedDate: daysAgo(3) },
-    { id: 6, title: 'iPhone 15, 128 GB, garantili', description: DESCRIPTION, price: 41500, categoryId: 3, cityId: 1, ownerId: 1, photos: [], status: 'approved', createdDate: daysAgo(3), updatedDate: daysAgo(3) },
-    { id: 7, title: 'Sahibinden satılık 3+1 daire', description: DESCRIPTION, price: 3450000, categoryId: 2, cityId: 7, ownerId: 3, photos: [], status: 'approved', createdDate: daysAgo(4), updatedDate: daysAgo(4) },
-    { id: 8, title: 'Kışlık kaban, M beden, az giyildi', description: DESCRIPTION, price: 1200, categoryId: 5, cityId: 6, ownerId: 1, photos: [], status: 'approved', createdDate: daysAgo(5), updatedDate: daysAgo(5) },
-    { id: 9, title: 'Samsung Galaxy Tab S9, kalemli', description: DESCRIPTION, price: 14500, categoryId: 3, cityId: 3, ownerId: 1, photos: [], status: 'pending', createdDate: daysAgo(0), updatedDate: daysAgo(0) },
-    { id: 10, title: 'Replika kol saati', description: DESCRIPTION, price: 2500, categoryId: 5, cityId: 4, ownerId: 3, photos: [], status: 'rejected', rejectReason: REJECT_REASON, createdDate: daysAgo(2), updatedDate: daysAgo(1) },
-    { id: 11, title: 'Ahşap çalışma masası', description: DESCRIPTION, price: 3200, categoryId: 4, cityId: 2, ownerId: 1, photos: [], status: 'draft', createdDate: daysAgo(1), updatedDate: daysAgo(1) },
-    { id: 12, title: 'Canon EOS 250D fotoğraf makinesi', description: DESCRIPTION, price: 19500, categoryId: 3, cityId: 1, ownerId: 3, photos: [], status: 'archived', createdDate: daysAgo(20), updatedDate: daysAgo(6) },
-    { id: 13, title: 'Volkswagen Golf 1.5 TSI, 2021 model', description: DESCRIPTION, price: 1450000, categoryId: 1, cityId: 1, ownerId: 3, photos: [], status: 'approved', createdDate: daysAgo(6), updatedDate: daysAgo(6) },
-    { id: 14, title: 'Honda PCX 125 motosiklet', description: DESCRIPTION, price: 98000, categoryId: 1, cityId: 5, ownerId: 1, photos: [], status: 'approved', createdDate: daysAgo(7), updatedDate: daysAgo(7) },
-    { id: 15, title: 'Çankaya kiralık 1+1 eşyalı daire', description: DESCRIPTION, price: 13000, categoryId: 2, cityId: 2, ownerId: 3, photos: [], status: 'approved', createdDate: daysAgo(6), updatedDate: daysAgo(6) },
-    { id: 16, title: 'Denize yakın satılık 2+1 daire', description: DESCRIPTION, price: 4250000, categoryId: 2, cityId: 5, ownerId: 1, photos: [], status: 'approved', createdDate: daysAgo(9), updatedDate: daysAgo(9) },
-    { id: 17, title: 'PlayStation 5, iki kollu', description: DESCRIPTION, price: 21500, categoryId: 3, cityId: 3, ownerId: 1, photos: [], status: 'approved', createdDate: daysAgo(7), updatedDate: daysAgo(7) },
-    { id: 18, title: 'Samsung 55 inç 4K akıllı televizyon', description: DESCRIPTION, price: 17900, categoryId: 3, cityId: 4, ownerId: 3, photos: [], status: 'approved', createdDate: daysAgo(8), updatedDate: daysAgo(8) },
-    { id: 19, title: 'Altı kişilik yemek masası takımı', description: DESCRIPTION, price: 9800, categoryId: 4, cityId: 2, ownerId: 3, photos: [], status: 'approved', createdDate: daysAgo(10), updatedDate: daysAgo(10) },
-    { id: 20, title: 'Bosch bulaşık makinesi, A++', description: DESCRIPTION, price: 11250, categoryId: 4, cityId: 1, ownerId: 1, photos: [], status: 'approved', createdDate: daysAgo(11), updatedDate: daysAgo(11) },
-    { id: 21, title: 'Deri ceket, L beden', description: DESCRIPTION, price: 2400, categoryId: 5, cityId: 1, ownerId: 3, photos: [], status: 'approved', createdDate: daysAgo(8), updatedDate: daysAgo(8) },
-    { id: 22, title: 'Spor ayakkabı, 42 numara, sıfır', description: DESCRIPTION, price: 1750, categoryId: 5, cityId: 7, ownerId: 1, photos: [], status: 'approved', createdDate: daysAgo(12), updatedDate: daysAgo(12) },
-    { id: 23, title: 'Dört kişilik kamp çadırı', description: DESCRIPTION, price: 3600, categoryId: 6, cityId: 6, ownerId: 3, photos: [], status: 'approved', createdDate: daysAgo(13), updatedDate: daysAgo(13) },
-    { id: 24, title: 'Akustik gitar, kılıfıyla', description: DESCRIPTION, price: 4900, categoryId: 6, cityId: 3, ownerId: 1, photos: [], status: 'approved', createdDate: daysAgo(14), updatedDate: daysAgo(14) },
+    { id: 1, title: 'Renault Clio 1.0 TCe Joy, hatasız boyasız', description: DESCRIPTION, price: 685000, categoryId: 1, cityId: 35, districtId: 1448, ownerId: 3, photos: demoPhotos(1, 4), status: 'approved', createdDate: daysAgo(0), updatedDate: daysAgo(0) },
+    { id: 2, title: 'Kadıköy merkezde kiralık 2+1 daire', description: DESCRIPTION, price: 17500, categoryId: 2, cityId: 34, districtId: 1421, ownerId: 1, photos: demoPhotos(2, 4), status: 'approved', createdDate: daysAgo(0), updatedDate: daysAgo(0) },
+    { id: 3, title: 'MacBook Air M2, 256 GB, kutulu', description: DESCRIPTION, price: 32000, categoryId: 3, cityId: 6, districtId: 1231, ownerId: 3, photos: [], status: 'approved', createdDate: daysAgo(1), updatedDate: daysAgo(1) },
+    { id: 4, title: 'L koltuk takımı, 1 yıllık', description: DESCRIPTION, price: 14750, categoryId: 4, cityId: 16, districtId: 1829, ownerId: 1, photos: [], status: 'approved', createdDate: daysAgo(2), updatedDate: daysAgo(2) },
+    { id: 5, title: 'Trek Marlin 5 dağ bisikleti', description: DESCRIPTION, price: 18900, categoryId: 6, cityId: 7, districtId: 2038, ownerId: 3, photos: [], status: 'approved', createdDate: daysAgo(3), updatedDate: daysAgo(3) },
+    { id: 6, title: 'iPhone 15, 128 GB, garantili', description: DESCRIPTION, price: 41500, categoryId: 3, cityId: 34, districtId: 1183, ownerId: 1, photos: [], status: 'approved', createdDate: daysAgo(3), updatedDate: daysAgo(3) },
+    { id: 7, title: 'Sahibinden satılık 3+1 daire', description: DESCRIPTION, price: 3450000, categoryId: 2, cityId: 26, districtId: 2047, ownerId: 3, photos: [], status: 'approved', createdDate: daysAgo(4), updatedDate: daysAgo(4) },
+    { id: 8, title: 'Kışlık kaban, M beden, az giyildi', description: DESCRIPTION, price: 1200, categoryId: 5, cityId: 42, districtId: 1839, ownerId: 1, photos: [], status: 'approved', createdDate: daysAgo(5), updatedDate: daysAgo(5) },
+    { id: 9, title: 'Samsung Galaxy Tab S9, kalemli', description: DESCRIPTION, price: 14500, categoryId: 3, cityId: 35, districtId: 1203, ownerId: 1, photos: [], status: 'pending', createdDate: daysAgo(0), updatedDate: daysAgo(0) },
+    { id: 10, title: 'Replika kol saati', description: DESCRIPTION, price: 2500, categoryId: 5, cityId: 16, districtId: 1832, ownerId: 3, photos: [], status: 'rejected', rejectReason: REJECT_REASON, createdDate: daysAgo(2), updatedDate: daysAgo(1) },
+    { id: 11, title: 'Ahşap çalışma masası', description: DESCRIPTION, price: 3200, categoryId: 4, cityId: 6, districtId: 1723, ownerId: 1, photos: [], status: 'draft', createdDate: daysAgo(1), updatedDate: daysAgo(1) },
+    { id: 12, title: 'Canon EOS 250D fotoğraf makinesi', description: DESCRIPTION, price: 19500, categoryId: 3, cityId: 34, districtId: 1708, ownerId: 3, photos: [], status: 'archived', createdDate: daysAgo(20), updatedDate: daysAgo(6) },
+    { id: 13, title: 'Volkswagen Golf 1.5 TSI, 2021 model', description: DESCRIPTION, price: 1450000, categoryId: 1, cityId: 34, districtId: 2049, ownerId: 3, photos: [], status: 'approved', createdDate: daysAgo(6), updatedDate: daysAgo(6) },
+    { id: 14, title: 'Honda PCX 125 motosiklet', description: DESCRIPTION, price: 98000, categoryId: 1, cityId: 7, districtId: 2039, ownerId: 1, photos: [], status: 'approved', createdDate: daysAgo(7), updatedDate: daysAgo(7) },
+    { id: 15, title: 'Çankaya kiralık 1+1 eşyalı daire', description: DESCRIPTION, price: 13000, categoryId: 2, cityId: 6, districtId: 1231, ownerId: 3, photos: [], status: 'approved', createdDate: daysAgo(6), updatedDate: daysAgo(6) },
+    { id: 16, title: 'Denize yakın satılık 2+1 daire', description: DESCRIPTION, price: 4250000, categoryId: 2, cityId: 7, districtId: 2038, ownerId: 1, photos: [], status: 'approved', createdDate: daysAgo(9), updatedDate: daysAgo(9) },
+    { id: 17, title: 'PlayStation 5, iki kollu', description: DESCRIPTION, price: 21500, categoryId: 3, cityId: 35, districtId: 1819, ownerId: 1, photos: [], status: 'approved', createdDate: daysAgo(7), updatedDate: daysAgo(7) },
+    { id: 18, title: 'Samsung 55 inç 4K akıllı televizyon', description: DESCRIPTION, price: 17900, categoryId: 3, cityId: 16, districtId: 1829, ownerId: 3, photos: [], status: 'approved', createdDate: daysAgo(8), updatedDate: daysAgo(8) },
+    { id: 19, title: 'Altı kişilik yemek masası takımı', description: DESCRIPTION, price: 9800, categoryId: 4, cityId: 6, districtId: 1745, ownerId: 3, photos: [], status: 'approved', createdDate: daysAgo(10), updatedDate: daysAgo(10) },
+    { id: 20, title: 'Bosch bulaşık makinesi, A++', description: DESCRIPTION, price: 11250, categoryId: 4, cityId: 34, districtId: 1663, ownerId: 1, photos: [], status: 'approved', createdDate: daysAgo(11), updatedDate: daysAgo(11) },
+    { id: 21, title: 'Deri ceket, L beden', description: DESCRIPTION, price: 2400, categoryId: 5, cityId: 34, districtId: 1421, ownerId: 3, photos: [], status: 'approved', createdDate: daysAgo(8), updatedDate: daysAgo(8) },
+    { id: 22, title: 'Spor ayakkabı, 42 numara, sıfır', description: DESCRIPTION, price: 1750, categoryId: 5, cityId: 26, districtId: 2046, ownerId: 1, photos: [], status: 'approved', createdDate: daysAgo(12), updatedDate: daysAgo(12) },
+    { id: 23, title: 'Dört kişilik kamp çadırı', description: DESCRIPTION, price: 3600, categoryId: 6, cityId: 42, districtId: 1827, ownerId: 3, photos: [], status: 'approved', createdDate: daysAgo(13), updatedDate: daysAgo(13) },
+    { id: 24, title: 'Akustik gitar, kılıfıyla', description: DESCRIPTION, price: 4900, categoryId: 6, cityId: 35, districtId: 1448, ownerId: 1, photos: [], status: 'approved', createdDate: daysAgo(14), updatedDate: daysAgo(14) },
   ],
   
   favorites: [
