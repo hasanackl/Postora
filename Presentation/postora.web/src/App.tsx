@@ -19,6 +19,7 @@ import MyListingsPage from './pages/user/MyListingsPage'
 import EditListingPage from './pages/user/EditListingPage'
 import OrdersPage from './pages/user/OrdersPage'
 import NotificationsPage from './pages/user/NotificationsPage'
+import ProfilePage from './pages/user/ProfilePage'
 
 function App() {
   return (
@@ -45,7 +46,7 @@ function App() {
               <Route path="/favorites" element={<FavoritesPage />} />
               <Route path="/orders" element={<OrdersPage />} />
               <Route path="/notifications" element={<NotificationsPage />} />
-              <Route path="/profile" element={<NotFoundPage />} />
+              <Route path="/profile" element={<ProfilePage />} />
             </Route>
           </Route>
 

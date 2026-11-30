@@ -182,6 +182,19 @@ export const en = {
       orderCancelled: 'The order for "{{title}}" was cancelled',
     },
   },
+  profile: {
+    title: 'Profile',
+    subtitle: 'Update your account details.',
+    memberSince: 'Member since {{date}}',
+    infoTitle: 'Personal details',
+    save: 'Save changes',
+    passwordTitle: 'Change password',
+    passwordText: 'For your security, enter your current password too.',
+    currentPassword: 'Current password',
+    newPassword: 'New password',
+    newPasswordConfirm: 'Repeat new password',
+    changePassword: 'Change password',
+  },
   adminNav: {
     label: 'Admin menu',
     dashboard: 'Dashboard',
@@ -373,6 +386,8 @@ export const en = {
     orderPlaced: 'Your order was placed.',
     orderCancelled: 'Order cancelled.',
     allNotificationsRead: 'All notifications marked as read.',
+    profileUpdated: 'Your profile was updated.',
+    passwordChanged: 'Your password was changed.',
   },
   validation: {
     required: 'This field is required.',
@@ -390,5 +405,7 @@ export const en = {
     photoUrl: 'Enter a valid image URL.',
     address: 'Address must be at least 10 characters.',
     note: 'Note can be at most 200 characters.',
+    wrongPassword: 'Current password is incorrect.',
+    samePassword: 'New password must be different from the current one.',
   },
 }

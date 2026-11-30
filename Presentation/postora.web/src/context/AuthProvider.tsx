@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { AuthContext } from './AuthContext'
-import type { RegisterInput, StoredUser, User } from '../types/user'
+import type { RegisterInput, StoredUser, User, ProfileInput } from '../types/user'
 import type { LoginResult } from '../types/loginResult'
 import type { Permission } from '../types/permission'
 import { normalizeEmail, normalizePhone } from '../utils/normalize'
@@ -78,16 +78,52 @@ function AuthProvider({ children }: AuthProviderProps) {
     return true
   }
 
+  async function updateProfile(input: ProfileInput) {
+    if (!storedUser) return false
+
+    const email = normalizeEmail(input.email)
+    const emailTaken = data.users.some(
+      (item) => item.id !== storedUser.id && normalizeEmail(item.email) === email,
+    )
+
+    if (emailTaken) {
+      return false
+    }
+
+    dispatch({
+      type: 'user/profileUpdated',
+      userId: storedUser.id,
+      changes: {
+        fullName: input.fullName.trim(),
+        email,
+        phone: normalizePhone(input.phone),
+        cityId: input.cityId,
+      },
+    })
+    return true
+  }
+
+  async function changePassword(currentPassword: string, newPassword: string) {
+    if (!storedUser || storedUser.password !== currentPassword) {
+      return false
+    }
+
+    dispatch({ type: 'user/passwordChanged', userId: storedUser.id, password: newPassword })
+    return true
+  }
+
   function logout() {
     setSessionUser(null)
     removeStorage(STORAGE_KEYS.user)
   }
 
   return (
-    <AuthContext value={{ user, login, register, logout }}>
+    <AuthContext value={{ user, login, register, updateProfile, changePassword, logout }}>
       {children}
     </AuthContext>
   )
 }
+
+
 
 export default AuthProvider

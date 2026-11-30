@@ -22,3 +22,10 @@ export type RegisterInput = {
   cityId: number
   password: string
 }
+
+export type ProfileInput = {
+  fullName: string
+  email: string
+  phone: string
+  cityId: number
+}

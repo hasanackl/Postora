@@ -10,6 +10,22 @@ export function appReducer(state: AppData, action: AppAction): AppData {
     case 'user/registered':
       return { ...state, users: [...state.users, action.user] }
 
+    case 'user/profileUpdated':
+      return {
+        ...state,
+        users: state.users.map((item) =>
+          item.id === action.userId ? { ...item, ...action.changes } : item,
+        ),
+      }
+
+    case 'user/passwordChanged':
+      return {
+        ...state,
+        users: state.users.map((item) =>
+          item.id === action.userId ? { ...item, password: action.password } : item,
+        ),
+      }
+
     case 'listing/created':
       return { ...state, listings: [...state.listings, action.listing] }
 

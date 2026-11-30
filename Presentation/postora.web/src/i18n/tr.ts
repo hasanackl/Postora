@@ -184,6 +184,19 @@ export const tr: typeof en = {
       orderCancelled: '"{{title}}" siparişi iptal edildi',
     },
   },
+  profile: {
+    title: 'Profil',
+    subtitle: 'Hesap bilgilerini güncelle.',
+    memberSince: 'Üyelik: {{date}}',
+    infoTitle: 'Kişisel bilgiler',
+    save: 'Değişiklikleri kaydet',
+    passwordTitle: 'Şifre değiştir',
+    passwordText: 'Güvenliğin için mevcut şifreni de gir.',
+    currentPassword: 'Mevcut şifre',
+    newPassword: 'Yeni şifre',
+    newPasswordConfirm: 'Yeni şifre tekrar',
+    changePassword: 'Şifreyi değiştir',
+  },
   adminNav: {
     label: 'Yönetim menüsü',
     dashboard: 'Panel',
@@ -375,6 +388,8 @@ export const tr: typeof en = {
     orderPlaced: 'Siparişin oluşturuldu.',
     orderCancelled: 'Sipariş iptal edildi.',
     allNotificationsRead: 'Bütün bildirimler okundu olarak işaretlendi.',
+    profileUpdated: 'Bilgilerin güncellendi.',
+    passwordChanged: 'Şifren değiştirildi.',
   },
   validation: {
     required: 'Bu alan zorunlu.',
@@ -392,5 +407,7 @@ export const tr: typeof en = {
     photoUrl: 'Geçerli bir görsel adresi gir.',
     address: 'Açık adres en az 10 karakter olmalı.',
     note: 'Not en fazla 200 karakter olabilir.',
+    wrongPassword: 'Mevcut şifre hatalı.',
+    samePassword: 'Yeni şifre mevcut şifrenden farklı olmalı.',
   },
 }

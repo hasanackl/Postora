@@ -1,9 +1,11 @@
-import type { StoredUser } from '../types/user'
+import type { StoredUser, ProfileInput } from '../types/user'
 import type { Listing } from '../types/listing'
 import type { OrderDelivery } from '../types/order'
 
 export type AppAction =
   | { type: 'user/registered'; user: StoredUser }
+  | { type: 'user/profileUpdated'; userId: number; changes: ProfileInput }
+  | { type: 'user/passwordChanged'; userId: number; password: string }
   | { type: 'favorite/added'; userId: number; listingId: number }
   | { type: 'favorite/removed'; userId: number; listingId: number }
   | { type: 'listing/created'; listing: Listing }
