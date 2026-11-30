@@ -4,6 +4,7 @@ import type { CatalogFilters } from '../types/catalogFilters'
 import type { CatalogFilterDraft } from '../types/catalogFilterDraft'
 import type { CatalogSort } from '../types/catalogSort'
 import { DEFAULT_SORT, SORT_OPTIONS } from '../constants/catalog'
+import type { Subcategory } from '../types/subcategory'
 
 function toNonNegativeNumber(value: string | null) {
   if (!value) return null
@@ -14,12 +15,20 @@ function toNonNegativeNumber(value: string | null) {
   return number
 }
 
-export function parseCatalogFilters(params: URLSearchParams, categories: Category[]): CatalogFilters {
+export function parseCatalogFilters(
+  params: URLSearchParams,
+  categories: Category[],
+  subcategories: Subcategory[],
+): CatalogFilters {
   const category = categories.find((item) => item.slug === params.get('category'))
+  const subcategory = subcategories.find(
+    (item) => item.slug === params.get('sub') && item.categoryId === category?.id,
+  )
 
   return {
     q: (params.get('q') ?? '').trim(),
     categoryId: category?.id ?? null,
+    subcategoryId: subcategory?.id ?? null,
     cityId: toNonNegativeNumber(params.get('city')),
     minPrice: toNonNegativeNumber(params.get('minPrice')),
     maxPrice: toNonNegativeNumber(params.get('maxPrice')),
@@ -29,6 +38,7 @@ export function parseCatalogFilters(params: URLSearchParams, categories: Categor
 export function getFilterDraft(params: URLSearchParams): CatalogFilterDraft {
   return {
     category: params.get('category') ?? '',
+    subcategory: params.get('sub') ?? '',
     city: params.get('city') ?? '',
     minPrice: params.get('minPrice') ?? '',
     maxPrice: params.get('maxPrice') ?? '',
@@ -52,12 +62,21 @@ export function filterListings(listings: ListingView[], filters: CatalogFilters)
   return listings.filter((listing) => {
     if (query) {
       const searchable = normalizeSearchText(
-        [listing.title, listing.categoryNameTr, listing.categoryNameEn, listing.cityName, listing.districtName].join(' '),
+        [
+          listing.title,
+          listing.categoryNameTr,
+          listing.categoryNameEn,
+          listing.subcategoryNameTr,
+          listing.subcategoryNameEn,
+          listing.cityName,
+          listing.districtName,
+        ].join(' '),
       )
       if (!searchable.includes(query)) return false
     }
 
     if (filters.categoryId !== null && listing.categoryId !== filters.categoryId) return false
+    if (filters.subcategoryId !== null && listing.subcategoryId !== filters.subcategoryId) return false
     if (filters.cityId !== null && listing.cityId !== filters.cityId) return false
     if (filters.minPrice !== null && listing.price < filters.minPrice) return false
     if (filters.maxPrice !== null && listing.price > filters.maxPrice) return false

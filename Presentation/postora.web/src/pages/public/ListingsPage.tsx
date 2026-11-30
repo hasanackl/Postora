@@ -30,8 +30,8 @@ function ListingsPage() {
 
   const allListings = useMemo(() => selectApprovedListings(data), [data])
   const filters = useMemo(
-    () => parseCatalogFilters(searchParams, data.categories),
-    [searchParams, data.categories],
+    () => parseCatalogFilters(searchParams, data.categories, data.subcategories),
+    [searchParams, data.categories, data.subcategories],
   )
   const deferredFilters = useDeferredValue(filters)
   const isUpdating = filters !== deferredFilters
@@ -59,6 +59,7 @@ function ListingsPage() {
   function applyFilters(values: CatalogFilterDraft) {
     updateParams((params) => {
       setParam(params, 'category', values.category)
+      setParam(params, 'sub', values.subcategory)
       setParam(params, 'city', values.city)
       setParam(params, 'minPrice', values.minPrice)
       setParam(params, 'maxPrice', values.maxPrice)
@@ -69,6 +70,7 @@ function ListingsPage() {
   function removeFilter(key: string) {
     updateParams((params) => {
       params.delete(key)
+      if (key === 'category') params.delete('sub')
       params.delete('page')
     })
   }

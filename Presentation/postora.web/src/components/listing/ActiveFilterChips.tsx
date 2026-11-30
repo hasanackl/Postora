@@ -17,11 +17,13 @@ function ActiveFilterChips({ filters, onRemove, onClear }: ActiveFilterChipsProp
   const isTr = i18n.language === 'tr'
 
   const category = data.categories.find((item) => item.id === filters.categoryId)
+  const subcategory = data.subcategories.find((item) => item.id === filters.subcategoryId)
   const city = data.cities.find((item) => item.id === filters.cityId)
 
   const chips: { key: string; label: string }[] = []
   if (filters.q) chips.push({ key: 'q', label: `"${filters.q}"` })
   if (category) chips.push({ key: 'category', label: isTr ? category.nameTr : category.nameEn })
+  if (subcategory) chips.push({ key: 'sub', label: isTr ? subcategory.nameTr : subcategory.nameEn })  
   if (city) chips.push({ key: 'city', label: city.name })
   if (filters.minPrice !== null) {
     chips.push({ key: 'minPrice', label: t('catalog.minChip', { price: formatPrice(filters.minPrice) }) })

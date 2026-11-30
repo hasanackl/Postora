@@ -6,6 +6,7 @@ export const listingSchema = z.object({
   description: z.string().trim().min(20, 'validation.description'),
   price: z.string().refine((value) => Number(value) > 0, 'validation.price'),
   cityId: z.string().min(1, 'validation.city'),
+  subcategoryId: z.string().min(1, 'validation.subcategory'),
   districtId: z.string().min(1, 'validation.district'),
   photos: z.array(
     z.object({

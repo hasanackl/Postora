@@ -27,6 +27,7 @@ function byNewest(a: Listing, b: Listing) {
 
 export function toListingView(data: AppData, listing: Listing): ListingView {
   const category = data.categories.find((item) => item.id === listing.categoryId)
+  const subcategory = data.subcategories.find((item) => item.id === listing.subcategoryId)
   const city = data.cities.find((item) => item.id === listing.cityId)
   const district = data.districts.find((item) => item.id === listing.districtId)
 
@@ -36,6 +37,9 @@ export function toListingView(data: AppData, listing: Listing): ListingView {
     categoryNameEn: category?.nameEn ?? '',
     categorySlug: category?.slug ?? '',
     categoryIcon: category?.icon ?? '',
+    subcategoryNameTr: subcategory?.nameTr ?? '',
+    subcategoryNameEn: subcategory?.nameEn ?? '',
+    subcategorySlug: subcategory?.slug ?? '',
     cityName: city?.name ?? '',
     districtName: district?.name ?? '',
   }

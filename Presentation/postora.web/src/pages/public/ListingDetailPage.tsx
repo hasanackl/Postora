@@ -61,6 +61,7 @@ function ListingDetailPage() {
 
   const isTr = i18n.language === 'tr'
   const categoryName = isTr ? listing.categoryNameTr : listing.categoryNameEn
+  const subcategoryName = isTr ? listing.subcategoryNameTr : listing.subcategoryNameEn 
   const categoryIcon = CATEGORY_ICONS[listing.categoryIcon] ?? DEFAULT_CATEGORY_ICON
 
   return (
@@ -76,6 +77,12 @@ function ListingDetailPage() {
           {categoryName}
         </Link>
         <span aria-hidden="true">/</span>
+        <Link
+          to={`/listings?category=${listing.categorySlug}&sub=${listing.subcategorySlug}`}
+          className="text-primary hover:underline"
+        >
+          {subcategoryName}
+        </Link>
         <span className="text-ink" aria-current="page">{listing.title}</span>
       </nav>
 
@@ -127,7 +134,7 @@ function ListingDetailPage() {
               </div>
               <div className={rowClass}>
                 <dt className="text-muted">{t('listingDetail.category')}</dt>
-                <dd>{categoryName}</dd>
+                <dd>{categoryName} › {subcategoryName}</dd>
               </div>
               <div className={rowClass}>
                 <dt className="text-muted">{t('listingDetail.location')}</dt>

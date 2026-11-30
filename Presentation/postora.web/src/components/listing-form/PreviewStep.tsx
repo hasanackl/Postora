@@ -14,9 +14,11 @@ function PreviewStep() {
   const isTr = i18n.language === 'tr'
 
   const category = data.categories.find((item) => item.id === Number(values.categoryId))
+  const subcategory = data.subcategories.find((item) => item.id === Number(values.subcategoryId))
   const city = data.cities.find((item) => item.id === Number(values.cityId))
   const district = data.districts.find((item) => item.id === Number(values.districtId))
   const categoryName = category ? (isTr ? category.nameTr : category.nameEn) : ''
+  const subcategoryName = subcategory ? (isTr ? subcategory.nameTr : subcategory.nameEn) : ''
   const categoryIcon = CATEGORY_ICONS[category?.icon ?? ''] ?? DEFAULT_CATEGORY_ICON
 
   return (
@@ -31,7 +33,7 @@ function PreviewStep() {
 
       <div>
         <p className="text-sm text-muted">
-            {categoryName} · {district?.name}, {city?.name}
+            {categoryName} › {subcategoryName} · {district?.name}, {city?.name}
         </p>
         <h2 className="mt-1 font-heading text-2xl font-bold">{values.title}</h2>
         <p className="mt-2 font-heading text-2xl font-bold text-primary">{formatPrice(Number(values.price))}</p>

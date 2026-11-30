@@ -18,6 +18,12 @@ function FilterPanel({ initialValues, onApply, onClear }: FilterPanelProps) {
   const { data } = useAppData()
   const [draft, setDraft] = useState(initialValues)
   const isTr = i18n.language === 'tr'
+  const selectedCategory = data.categories.find((item) => item.slug === draft.category)
+  const subcategories = data.subcategories.filter((item) => item.categoryId === selectedCategory?.id)
+
+  function updateCategory(value: string) {
+    setDraft((current) => ({ ...current, category: value, subcategory: '' }))
+  }
 
   function updateField(field: keyof CatalogFilterDraft, value: string) {
     setDraft((current) => ({ ...current, [field]: value }))
@@ -39,11 +45,24 @@ function FilterPanel({ initialValues, onApply, onClear }: FilterPanelProps) {
         label={t('catalog.category')}
         placeholder={t('catalog.allCategories')}
         value={draft.category}
-        onChange={(e) => updateField('category', e.target.value)}
+        onChange={(e) => updateCategory(e.target.value)}
       >
         {data.categories.map((category) => (
           <option key={category.id} value={category.slug}>
             {isTr ? category.nameTr : category.nameEn}
+          </option>
+        ))}
+      </SelectInput>
+
+      <SelectInput
+        label={t('catalog.subcategory')}
+        placeholder={selectedCategory ? t('catalog.allSubcategories') : t('catalog.selectCategoryFirst')}
+        value={draft.subcategory}
+        onChange={(e) => updateField('subcategory', e.target.value)}
+      >
+        {subcategories.map((subcategory) => (
+          <option key={subcategory.id} value={subcategory.slug}>
+            {isTr ? subcategory.nameTr : subcategory.nameEn}
           </option>
         ))}
       </SelectInput>

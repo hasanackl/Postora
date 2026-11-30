@@ -20,7 +20,7 @@ type FormStep = {
 }
 
 const STEPS: FormStep[] = [
-  { titleKey: 'listingForm.steps.basic', fields: ['title', 'categoryId', 'description'] },
+  { titleKey: 'listingForm.steps.basic', fields: ['title', 'categoryId', 'subcategoryId', 'description'] },
   { titleKey: 'listingForm.steps.priceLocation', fields: ['price', 'cityId', 'districtId'] },
   { titleKey: 'listingForm.steps.photos', fields: ['photos'] },
   { titleKey: 'listingForm.steps.preview', fields: [] },

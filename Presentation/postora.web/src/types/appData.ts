@@ -7,10 +7,12 @@ import type { Order } from './order'
 import type { AppNotification } from './notification'
 import type { AuditLog } from './auditLog'
 import type { District } from './district'
+import type { Subcategory } from './subcategory'
 
 export type AppData = {
   users: StoredUser[]
   categories: Category[]
+  subcategories: Subcategory[]
   cities: City[]
   districts: District[]
   listings: Listing[]
