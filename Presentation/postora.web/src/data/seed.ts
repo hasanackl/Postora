@@ -27,12 +27,12 @@ export const seedData: AppData = {
   ],
 
   categories: [
-    { id: 1, nameTr: 'Vasıta', nameEn: 'Vehicles', slug: 'vasita', icon: 'car' },
-    { id: 2, nameTr: 'Emlak', nameEn: 'Real estate', slug: 'emlak', icon: 'house' },
-    { id: 3, nameTr: 'Elektronik', nameEn: 'Electronics', slug: 'elektronik', icon: 'laptop' },
-    { id: 4, nameTr: 'Ev ve yaşam', nameEn: 'Home & living', slug: 'ev-ve-yasam', icon: 'couch' },
-    { id: 5, nameTr: 'Giyim', nameEn: 'Clothing', slug: 'giyim', icon: 'shirt' },
-    { id: 6, nameTr: 'Spor ve hobi', nameEn: 'Sports & hobbies', slug: 'spor-ve-hobi', icon: 'bicycle' },
+    { id: 1, nameTr: 'Vasıta', nameEn: 'Vehicles', slug: 'vasita', icon: 'car', allowsOrder: false },
+    { id: 2, nameTr: 'Emlak', nameEn: 'Real estate', slug: 'emlak', icon: 'house', allowsOrder: false },
+    { id: 3, nameTr: 'Elektronik', nameEn: 'Electronics', slug: 'elektronik', icon: 'laptop', allowsOrder: true },
+    { id: 4, nameTr: 'Ev ve yaşam', nameEn: 'Home & living', slug: 'ev-ve-yasam', icon: 'couch', allowsOrder: true },
+    { id: 5, nameTr: 'Giyim', nameEn: 'Clothing', slug: 'giyim', icon: 'shirt', allowsOrder: true },
+    { id: 6, nameTr: 'Spor ve hobi', nameEn: 'Sports & hobbies', slug: 'spor-ve-hobi', icon: 'bicycle', allowsOrder: true },
   ],
 
   subcategories: [
@@ -100,9 +100,9 @@ export const seedData: AppData = {
   ],
 
   orders: [
-    { id: 1, listingId: 3, buyerId: 1, sellerId: 3, price: 32000, status: 'pending', createdDate: daysAgo(0), updatedDate: daysAgo(0) },
-    { id: 2, listingId: 6, buyerId: 3, sellerId: 1, price: 41500, status: 'approved', createdDate: daysAgo(2), updatedDate: daysAgo(1) },
-    { id: 3, listingId: 4, buyerId: 3, sellerId: 1, price: 14750, status: 'cancelled', createdDate: daysAgo(2), updatedDate: daysAgo(2) },
+    { id: 1, listingId: 3, buyerId: 1, sellerId: 3, price: 32000, status: 'pending', delivery: { method: 'shipping', fullName: 'Ahmet Yılmaz', phone: '05321234567', cityId: 34, districtId: 1421, address: 'Caferağa Mah. Moda Cad. No: 12 Daire: 4', note: '' }, createdDate: daysAgo(0), updatedDate: daysAgo(0) },
+    { id: 2, listingId: 6, buyerId: 3, sellerId: 1, price: 41500, status: 'approved', delivery: { method: 'shipping', fullName: 'Mehmet Demir', phone: '05447654321', cityId: 35, districtId: 1448, address: 'Bostanlı Mah. Cemal Gürsel Cad. No: 210 Daire: 7', note: 'Akşam 18.00 sonrası teslim edilirse sevinirim.' }, createdDate: daysAgo(2), updatedDate: daysAgo(1) },
+    { id: 3, listingId: 4, buyerId: 3, sellerId: 1, price: 14750, status: 'cancelled', delivery: { method: 'pickup', fullName: 'Mehmet Demir', phone: '05447654321', cityId: null, districtId: null, address: '', note: 'Hafta sonu gelip alabilirim.' }, createdDate: daysAgo(2), updatedDate: daysAgo(2) },
   ],
 
   notifications: [

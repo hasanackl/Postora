@@ -1,3 +1,15 @@
+export type DeliveryMethod = 'shipping' | 'pickup'
+
+export type OrderDelivery = {
+  method: DeliveryMethod
+  fullName: string
+  phone: string
+  cityId: number | null
+  districtId: number | null
+  address: string
+  note: string
+}
+
 export type OrderStatus = 'pending' | 'approved' | 'cancelled'
 
 export type Order = {
@@ -7,6 +19,17 @@ export type Order = {
   sellerId: number
   price: number
   status: OrderStatus
+  delivery: OrderDelivery
   createdDate: string
   updatedDate: string
+}
+
+export type OrderRole = 'buyer' | 'seller'
+
+export type OrderView = Order & {
+  listingTitle: string
+  listingPhoto: string | null
+  categoryIcon: string
+  otherPartyName: string
+  deliveryLocation: string
 }

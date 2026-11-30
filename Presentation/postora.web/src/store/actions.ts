@@ -1,5 +1,6 @@
 import type { StoredUser } from '../types/user'
 import type { Listing } from '../types/listing'
+import type { OrderDelivery } from '../types/order'
 
 export type AppAction =
   | { type: 'user/registered'; user: StoredUser }
@@ -9,3 +10,5 @@ export type AppAction =
   | { type: 'listing/archived'; listingId: number; date: string }
   | { type: 'listing/deleted'; listingId: number }
   | { type: 'listing/updated'; listing: Listing }
+  | { type: 'order/placed'; listingId: number; buyerId: number; delivery: OrderDelivery; date: string }
+  | { type: 'order/cancelled'; orderId: number; date: string }

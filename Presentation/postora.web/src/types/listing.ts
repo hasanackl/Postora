@@ -26,11 +26,13 @@ export type ListingView = Listing & {
   subcategoryNameEn: string
   subcategorySlug: string
   cityName: string
+  allowsOrder: boolean
   districtName: string
 }
 
 export type ListingDetail = ListingView & {
   sellerName: string
+  sellerPhone: string
   sellerMemberSince: number
   sellerListingCount: number
 }

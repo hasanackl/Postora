@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faCartShopping, faMagnifyingGlass, faShieldHalved } from '@fortawesome/free-solid-svg-icons'
+import { faMagnifyingGlass, faShieldHalved } from '@fortawesome/free-solid-svg-icons'
 import { useAppData } from '../../hooks/useAppData'
 import { selectListingDetail, selectSimilarListings } from '../../store/selectors'
 import { formatPrice } from '../../utils/formatPrice'
@@ -14,10 +14,11 @@ import FavoriteButton from '../../components/listing/FavoriteButton'
 import ListingGallery from '../../components/listing/ListingGallery'
 import SimilarListingsSection from '../../components/listing/SimilarListingsSection'
 import Badge from '../../components/common/Badge'
-import Button from '../../components/common/Button'
 import EmptyState from '../../components/common/EmptyState'
 import { useAuth } from '../../hooks/useAuth'
 import StatusBadge from '../../components/common/StatusBadge'
+import OrderButton from '../../components/listing/OrderButton'
+import ContactSellerButton from '../../components/listing/ContactSellerButton'
 
 const SIMILAR_COUNT = 4
 
@@ -142,10 +143,11 @@ function ListingDetailPage() {
               </div>
             </dl>
 
-            <Button variant="accent" size="lg">
-              <FontAwesomeIcon icon={faCartShopping} />
-              {t('listingDetail.order')}
-            </Button>
+            {listing.allowsOrder ? (
+              <OrderButton listing={listing} />
+            ) : (
+              <ContactSellerButton ownerId={listing.ownerId} phone={listing.sellerPhone} />
+            )}
             <FavoriteButton listingId={listing.id} variant="full" />
           </div>
 

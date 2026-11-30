@@ -4,4 +4,5 @@ export type Category = {
   nameEn: string
   slug: string
   icon: string
+  allowsOrder: boolean
 }

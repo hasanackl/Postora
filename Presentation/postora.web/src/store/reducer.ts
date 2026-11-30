@@ -1,6 +1,9 @@
 import type { AppData } from '../types/appData'
 import type { AppAction } from './actions'
 import type { Listing } from '../types/listing'
+import type { Order } from '../types/order'
+import type { AppNotification } from '../types/notification'
+import { nextId } from '../utils/nextId'
 
 export function appReducer(state: AppData, action: AppAction): AppData {
   switch (action.type) {
@@ -35,6 +38,62 @@ export function appReducer(state: AppData, action: AppAction): AppData {
         favorites: state.favorites.filter((item) => item.listingId !== action.listingId),
         notifications: state.notifications.filter((item) => item.listingId !== action.listingId),
       }
+
+        case 'order/placed': {
+      const listing = state.listings.find((item) => item.id === action.listingId)
+      if (!listing) return state
+
+      const order: Order = {
+        id: nextId(state.orders),
+        listingId: listing.id,
+        buyerId: action.buyerId,
+        sellerId: listing.ownerId,
+        delivery: action.delivery,
+        price: listing.price,
+        status: 'pending',
+        createdDate: action.date,
+        updatedDate: action.date,
+      }
+
+      const notification: AppNotification = {
+        id: nextId(state.notifications),
+        userId: listing.ownerId,
+        type: 'orderReceived',
+        listingId: listing.id,
+        orderId: order.id,
+        isRead: false,
+        createdDate: action.date,
+      }
+
+      return {
+        ...state,
+        orders: [...state.orders, order],
+        notifications: [...state.notifications, notification],
+      }
+    }
+
+    case 'order/cancelled': {
+      const order = state.orders.find((item) => item.id === action.orderId)
+      if (!order || order.status !== 'pending') return state
+
+      const notification: AppNotification = {
+        id: nextId(state.notifications),
+        userId: order.sellerId,
+        type: 'orderCancelled',
+        listingId: order.listingId,
+        orderId: order.id,
+        isRead: false,
+        createdDate: action.date,
+      }
+
+      return {
+        ...state,
+        orders: state.orders.map((item): Order =>
+          item.id === order.id ? { ...item, status: 'cancelled', updatedDate: action.date } : item,
+        ),
+        notifications: [...state.notifications, notification],
+      }
+    }
 
     case 'favorite/added': {
       const exists = state.favorites.some(

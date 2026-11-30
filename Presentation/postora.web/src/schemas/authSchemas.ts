@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-const PHONE_PATTERN = /^05\d{9}$/
+export const PHONE_PATTERN = /^05\d{9}$/
 
 export const loginSchema = z.object({
   email: z.email('validation.email'),

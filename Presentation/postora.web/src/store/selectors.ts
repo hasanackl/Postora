@@ -3,6 +3,7 @@ import type { Listing, ListingDetail, ListingView } from '../types/listing'
 import type { StoredUser, User } from '../types/user'
 import type { StatusCount, UserDashboard } from '../types/dashboard'
 import { LISTING_STATUSES } from '../constants/listingStatus'
+import type { Order, OrderRole, OrderView } from '../types/order'
 
 export function toPublicUser(user: StoredUser): User {
   return {
@@ -41,6 +42,7 @@ export function toListingView(data: AppData, listing: Listing): ListingView {
     subcategoryNameEn: subcategory?.nameEn ?? '',
     subcategorySlug: subcategory?.slug ?? '',
     cityName: city?.name ?? '',
+    allowsOrder: category?.allowsOrder ?? false,
     districtName: district?.name ?? '',
   }
 }
@@ -89,6 +91,7 @@ export function selectListingDetail(data: AppData, id: number, viewerId: number 
   return {
     ...toListingView(data, listing),
     sellerName: owner?.fullName ?? '',
+    sellerPhone: owner?.phone ?? '',
     sellerMemberSince: owner ? new Date(owner.createdDate).getFullYear() : 0,
     sellerListingCount: ownerListingCount,
   }
@@ -121,4 +124,34 @@ export function selectUserDashboard(data: AppData, userId: number): UserDashboar
       (item) => item.userId === userId && !item.isRead,
     ).length,
   }
+}
+
+export function selectOrders(data: AppData, userId: number, role: OrderRole): OrderView[] {
+  return data.orders
+    .filter((order) => (role === 'buyer' ? order.buyerId : order.sellerId) === userId)
+    .sort((a, b) => b.createdDate.localeCompare(a.createdDate))
+    .map((order) => {
+      const listing = data.listings.find((item) => item.id === order.listingId)
+      const category = data.categories.find((item) => item.id === listing?.categoryId)
+      const otherPartyId = role === 'buyer' ? order.sellerId : order.buyerId
+      const otherParty = data.users.find((user) => user.id === otherPartyId)
+      const deliveryCity = data.cities.find((item) => item.id === order.delivery.cityId)
+      const deliveryDistrict = data.districts.find((item) => item.id === order.delivery.districtId)
+
+      return {
+        ...order,
+        listingTitle: listing?.title ?? '',
+        listingPhoto: listing?.photos[0] ?? null,
+        categoryIcon: category?.icon ?? '',
+        otherPartyName: otherParty?.fullName ?? '',
+        deliveryLocation:
+          deliveryCity && deliveryDistrict ? `${deliveryDistrict.name}, ${deliveryCity.name}` : '',
+      }
+    })
+}
+
+export function selectPendingOrder(data: AppData, listingId: number, buyerId: number): Order | undefined {
+  return data.orders.find(
+    (order) => order.listingId === listingId && order.buyerId === buyerId && order.status === 'pending',
+  )
 }
