@@ -95,6 +95,22 @@ export function appReducer(state: AppData, action: AppAction): AppData {
       }
     }
 
+    case 'notification/read':
+      return {
+        ...state,
+        notifications: state.notifications.map((item) =>
+          item.id === action.notificationId ? { ...item, isRead: true } : item,
+        ),
+      }
+
+    case 'notification/allRead':
+      return {
+        ...state,
+        notifications: state.notifications.map((item) =>
+          item.userId === action.userId ? { ...item, isRead: true } : item,
+        ),
+      }
+
     case 'favorite/added': {
       const exists = state.favorites.some(
         (item) => item.userId === action.userId && item.listingId === action.listingId,

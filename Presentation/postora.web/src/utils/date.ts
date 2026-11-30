@@ -1,3 +1,5 @@
+import type { TFunction } from 'i18next'
+
 const DAY = 24 * 60 * 60 * 1000
 
 export function getDaysAgo(date: string): number {
@@ -13,4 +15,12 @@ export function formatDate(date: string, language: string): string {
     month: 'long',
     year: 'numeric',
   })
+}
+
+export function formatRelativeDay(date: string, t: TFunction): string {
+  const days = getDaysAgo(date)
+
+  if (days === 0) return t('listing.today')
+  if (days === 1) return t('listing.yesterday')
+  return t('listing.daysAgo', { count: days })
 }

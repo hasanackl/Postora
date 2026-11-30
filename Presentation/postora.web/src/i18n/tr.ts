@@ -11,6 +11,9 @@ export const tr: typeof en = {
     switchLanguage: 'Türkçeye geç',
     logout: 'Çıkış yap',
     searchLabel: 'İlanlarda ara',
+    notifications_zero: 'Bildirimler',
+    notifications_one: 'Bildirimler, {{count}} okunmamış',
+    notifications_other: 'Bildirimler, {{count}} okunmamış',
   },
   sidebar: {
     mainMenu: 'Ana menü',
@@ -162,6 +165,24 @@ export const tr: typeof en = {
   delivery: {
     shipping: 'Kargo',
     pickup: 'Elden teslim',
+  },
+  notifications: {
+    title: 'Bildirimler',
+    subtitle: 'İlanların ve siparişlerinle ilgili gelişmeler.',
+    filterLabel: 'Bildirimleri filtrele',
+    all: 'Tümü',
+    unread: 'Okunmamış',
+    markAllRead: 'Tümünü okundu işaretle',
+    empty: 'Henüz bildirimin yok.',
+    emptyText: 'İlanların incelendiğinde ya da sipariş aldığında burada haber vereceğiz.',
+    emptyUnread: 'Okunmamış bildirimin yok.',
+    types: {
+      listingApproved: 'İlanın yayına alındı: "{{title}}"',
+      listingRejected: 'İlanın reddedildi: "{{title}}"',
+      orderReceived: 'İlanına sipariş geldi: "{{title}}"',
+      orderApproved: '"{{title}}" siparişi onaylandı',
+      orderCancelled: '"{{title}}" siparişi iptal edildi',
+    },
   },
   adminNav: {
     label: 'Yönetim menüsü',
@@ -353,6 +374,7 @@ export const tr: typeof en = {
     listingDeleted: 'İlan silindi.',
     orderPlaced: 'Siparişin oluşturuldu.',
     orderCancelled: 'Sipariş iptal edildi.',
+    allNotificationsRead: 'Bütün bildirimler okundu olarak işaretlendi.',
   },
   validation: {
     required: 'Bu alan zorunlu.',

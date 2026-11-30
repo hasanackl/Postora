@@ -2,11 +2,13 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faBars, faPlus, faRightFromBracket } from '@fortawesome/free-solid-svg-icons'
-import { faHeart, faUser } from '@fortawesome/free-regular-svg-icons'
+import { faHeart, faUser, faBell } from '@fortawesome/free-regular-svg-icons'
 import { useAuth } from '../../hooks/useAuth'
 import HeaderSearch from './HeaderSearch'
 import { useCan } from '../../hooks/useCan'
 import { ROLE_LABEL_KEYS } from '../../constants/access'
+import { useAppData } from '../../hooks/useAppData'
+import { selectUnreadNotificationCount } from '../../store/selectors'
 
 type HeaderProps = {
   onMenuClick: () => void
@@ -22,6 +24,9 @@ function Header({ onMenuClick }: HeaderProps) {
   const [searchParams] = useSearchParams()
   const currentQuery = searchParams.get('q') ?? ''
   const can = useCan()
+  const { data } = useAppData()
+  const showNotifications = user !== null && can('userPanel:access')
+  const unreadCount = user ? selectUnreadNotificationCount(data, user.id) : 0
 
   return (
     <header className="bg-white border-b border-line">
@@ -67,6 +72,24 @@ function Header({ onMenuClick }: HeaderProps) {
           >
             {isTr ? 'EN' : 'TR'}
           </button>
+
+          {showNotifications && (
+            <Link
+              to="/notifications"
+              aria-label={t('header.notifications', { count: unreadCount })}
+              className="relative w-11 h-11 flex items-center justify-center rounded-xl text-lg text-primary-dark"
+            >
+              <FontAwesomeIcon icon={faBell} />
+              {unreadCount > 0 && (
+                <span
+                  aria-hidden="true"
+                  className="absolute top-1 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-accent text-white text-[11px] font-bold grid place-items-center"
+                >
+                  {unreadCount > 9 ? '9+' : unreadCount}
+                </span>
+              )}
+            </Link>
+          )}
 
           {(!user || can('favorite:manage')) && (
             <Link

@@ -12,3 +12,5 @@ export type AppAction =
   | { type: 'listing/updated'; listing: Listing }
   | { type: 'order/placed'; listingId: number; buyerId: number; delivery: OrderDelivery; date: string }
   | { type: 'order/cancelled'; orderId: number; date: string }
+  | { type: 'notification/read'; notificationId: number }
+  | { type: 'notification/allRead'; userId: number }

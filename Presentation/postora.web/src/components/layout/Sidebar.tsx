@@ -15,7 +15,7 @@ import {
   faRightFromBracket,
   faGauge,
 } from '@fortawesome/free-solid-svg-icons'
-import { faHeart } from '@fortawesome/free-regular-svg-icons'
+import { faHeart, faBell } from '@fortawesome/free-regular-svg-icons'
 import { useAuth } from '../../hooks/useAuth'
 import { getInitials } from '../../utils/getInitials'
 import { useCan } from '../../hooks/useCan'
@@ -145,6 +145,10 @@ function Sidebar({ isOpen, onClose }: SidebarProps) {
               <Link to="/orders" onClick={onClose} className={linkClass}>
                 <FontAwesomeIcon icon={faBoxOpen} className={iconClass} />
                 {t('sidebar.orders')}
+              </Link>
+              <Link to="/notifications" onClick={onClose} className={linkClass}>
+                <FontAwesomeIcon icon={faBell} className={iconClass} />
+                {t('userNav.notifications')}
               </Link>
             </>
           )}

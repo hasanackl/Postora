@@ -9,6 +9,9 @@ export const en = {
     switchLanguage: 'Switch to English',
     logout: 'Log out',
     searchLabel: 'Search listings',
+    notifications_zero: 'Notifications',
+    notifications_one: 'Notifications, {{count}} unread',
+    notifications_other: 'Notifications, {{count}} unread',
   },
   sidebar: {
     mainMenu: 'Main menu',
@@ -160,6 +163,24 @@ export const en = {
   delivery: {
     shipping: 'Shipping',
     pickup: 'Hand delivery',
+  },
+  notifications: {
+    title: 'Notifications',
+    subtitle: 'Updates about your listings and orders.',
+    filterLabel: 'Filter notifications',
+    all: 'All',
+    unread: 'Unread',
+    markAllRead: 'Mark all as read',
+    empty: 'No notifications yet.',
+    emptyText: 'You will be notified here when your listings are reviewed or you get an order.',
+    emptyUnread: 'You have no unread notifications.',
+    types: {
+      listingApproved: 'Your listing is live: "{{title}}"',
+      listingRejected: 'Your listing was rejected: "{{title}}"',
+      orderReceived: 'You received an order for "{{title}}"',
+      orderApproved: 'The order for "{{title}}" was approved',
+      orderCancelled: 'The order for "{{title}}" was cancelled',
+    },
   },
   adminNav: {
     label: 'Admin menu',
@@ -351,6 +372,7 @@ export const en = {
     listingDeleted: 'Listing deleted.',
     orderPlaced: 'Your order was placed.',
     orderCancelled: 'Order cancelled.',
+    allNotificationsRead: 'All notifications marked as read.',
   },
   validation: {
     required: 'This field is required.',

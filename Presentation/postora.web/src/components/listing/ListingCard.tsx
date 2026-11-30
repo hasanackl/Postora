@@ -4,7 +4,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCamera, faLocationDot } from '@fortawesome/free-solid-svg-icons'
 import type { ListingView } from '../../types/listing'
 import { formatPrice } from '../../utils/formatPrice'
-import { getDaysAgo } from '../../utils/date'
+import { formatRelativeDay, getDaysAgo } from '../../utils/date'
 import FavoriteButton from './FavoriteButton'
 import { CATEGORY_ICONS, DEFAULT_CATEGORY_ICON } from '../../constants/categoryIcons'
 
@@ -15,12 +15,10 @@ type ListingCardProps = {
 function ListingCard({ listing }: ListingCardProps) {
   const { t, i18n } = useTranslation()
   const isTr = i18n.language === 'tr'
-  const daysAgo = getDaysAgo(listing.createdDate)
   const coverPhoto = listing.photos[0]
 
-  let dateLabel = t('listing.daysAgo', { count: daysAgo })
-  if (daysAgo === 0) dateLabel = t('listing.today')
-  if (daysAgo === 1) dateLabel = t('listing.yesterday')
+  const dateLabel = formatRelativeDay(listing.createdDate, t)
+  const isNew = getDaysAgo(listing.createdDate) === 0
 
   return (
     <div className="relative flex flex-col overflow-hidden rounded-[18px] border border-line bg-white transition hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-18px_rgba(10,51,40,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
@@ -32,7 +30,7 @@ function ListingCard({ listing }: ListingCardProps) {
             <FontAwesomeIcon icon={CATEGORY_ICONS[listing.categoryIcon] ?? DEFAULT_CATEGORY_ICON} />
           )}
 
-          {daysAgo === 0 && (
+          {isNew && (
             <span className="absolute left-3 top-3 px-2.5 py-1 rounded-full bg-accent text-white text-xs font-medium">
               {t('listing.new')}
             </span>

@@ -15,3 +15,8 @@ export type AppNotification = {
   isRead: boolean
   createdDate: string
 }
+
+export type NotificationView = AppNotification & {
+  listingTitle: string
+  link: string
+}

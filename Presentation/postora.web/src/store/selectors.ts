@@ -4,6 +4,9 @@ import type { StoredUser, User } from '../types/user'
 import type { StatusCount, UserDashboard } from '../types/dashboard'
 import { LISTING_STATUSES } from '../constants/listingStatus'
 import type { Order, OrderRole, OrderView } from '../types/order'
+import type { NotificationView } from '../types/notification'
+import { canEditListing } from '../utils/listingStatus'
+
 
 export function toPublicUser(user: StoredUser): User {
   return {
@@ -120,9 +123,7 @@ export function selectUserDashboard(data: AppData, userId: number): UserDashboar
     statusCounts,
     favoriteCount: data.favorites.filter((item) => item.userId === userId).length,
     orderCount: data.orders.filter((order) => order.buyerId === userId).length,
-    unreadNotificationCount: data.notifications.filter(
-      (item) => item.userId === userId && !item.isRead,
-    ).length,
+    unreadNotificationCount: selectUnreadNotificationCount(data, userId),
   }
 }
 
@@ -154,4 +155,34 @@ export function selectPendingOrder(data: AppData, listingId: number, buyerId: nu
   return data.orders.find(
     (order) => order.listingId === listingId && order.buyerId === buyerId && order.status === 'pending',
   )
+}
+
+export function selectUnreadNotificationCount(data: AppData, userId: number): number {
+  return data.notifications.filter((item) => item.userId === userId && !item.isRead).length
+}
+
+export function selectNotifications(data: AppData, userId: number): NotificationView[] {
+  return data.notifications
+    .filter((item) => item.userId === userId)
+    .sort((a, b) => b.createdDate.localeCompare(a.createdDate))
+    .map((notification) => {
+      const listing = data.listings.find((item) => item.id === notification.listingId)
+      const order = data.orders.find((item) => item.id === notification.orderId)
+
+      let link: string
+
+      if (notification.type === 'listingApproved') {
+        link = `/listings/${notification.listingId}`
+      } else if (notification.type === 'listingRejected') {
+        link = listing && canEditListing(listing) ? `/my-listings/${listing.id}/edit` : '/my-listings'
+      } else {
+        link = order && order.sellerId === userId ? '/orders?tab=sales' : '/orders'
+      }
+
+      return {
+        ...notification,
+        listingTitle: listing?.title ?? '',
+        link,
+      }
+    })
 }
