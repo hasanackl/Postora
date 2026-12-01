@@ -3,15 +3,20 @@ import CategoriesSection from '../../components/home/CategoriesSection'
 import FeaturedListingsSection from '../../components/home/FeaturedListingsSection'
 import LatestListingsSection from '../../components/home/LatestListingsSection'
 import SellCtaSection from '../../components/home/SellCtaSection'
+import Reveal from '../../components/common/Reveal'
 
 function HomePage() {
   return (
     <>
       <HeroSection />
-      <CategoriesSection />
+      <Reveal>
+        <CategoriesSection />
+      </Reveal>
       <FeaturedListingsSection />
       <LatestListingsSection />
-      <SellCtaSection />
+      <Reveal>
+        <SellCtaSection />
+      </Reveal>
     </>
   )
 }

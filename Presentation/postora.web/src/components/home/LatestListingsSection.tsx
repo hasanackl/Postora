@@ -5,6 +5,7 @@ import { faArrowRight } from '@fortawesome/free-solid-svg-icons'
 import { useAppData } from '../../hooks/useAppData'
 import { selectApprovedListings } from '../../store/selectors'
 import ListingCard from '../listing/ListingCard'
+import Reveal from '../common/Reveal'
 
 const LATEST_COUNT = 8
 
@@ -32,8 +33,10 @@ function LatestListingsSection() {
       </div>
 
       <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4">
-        {listings.map((listing) => (
-          <ListingCard key={listing.id} listing={listing} />
+        {listings.map((listing, index) => (
+          <Reveal key={listing.id} delay={index * 60}>
+            <ListingCard listing={listing} />
+          </Reveal>
         ))}
       </div>
     </section>

@@ -2,7 +2,7 @@ export type ButtonVariant = 'primary' | 'secondary' | 'accent' | 'danger' | 'gho
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
 const baseClass =
-  'inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-colors disabled:opacity-50 disabled:pointer-events-none'
+  'inline-flex items-center justify-center gap-2 rounded-xl font-medium transition active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none'
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary: 'bg-primary text-page hover:bg-primary-dark',

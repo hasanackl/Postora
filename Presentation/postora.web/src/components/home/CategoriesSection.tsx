@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { useAppData } from '../../hooks/useAppData'
-import { CATEGORY_ICONS, DEFAULT_CATEGORY_ICON } from '../../constants/categoryIcons'
+import { CATEGORY_ICONS, DEFAULT_CATEGORY_ICON, getCategoryColors } from '../../constants/categoryIcons'
 
 function CategoriesSection() {
   const { t, i18n } = useTranslation()
@@ -17,18 +17,24 @@ function CategoriesSection() {
       </h2>
 
       <div className="grid grid-cols-[repeat(auto-fill,minmax(130px,1fr))] gap-3">
-        {categories.map((category) => (
-          <Link
-            key={category.id}
-            to={`/listings?category=${category.slug}`}
-            className="flex flex-col items-center gap-2.5 px-2 py-[18px] rounded-2xl border border-line bg-white text-sm font-medium hover:border-primary"
-          >
-            <span className="w-[46px] h-[46px] flex items-center justify-center rounded-[14px] bg-mint text-primary text-xl">
-              <FontAwesomeIcon icon={CATEGORY_ICONS[category.icon] ?? DEFAULT_CATEGORY_ICON} />
-            </span>
-            {isTr ? category.nameTr : category.nameEn}
-          </Link>
-        ))}
+        {categories.map((category) => {
+          const colors = getCategoryColors(category.icon)
+
+          return (
+            <Link
+              key={category.id}
+              to={`/listings?category=${category.slug}`}
+              className={`group flex flex-col items-center gap-2.5 px-2 py-[18px] rounded-2xl border border-line bg-white text-sm font-medium transition hover:-translate-y-1 hover:shadow-md ${colors.borderClass}`}
+            >
+              <span
+                className={`w-[46px] h-[46px] flex items-center justify-center rounded-[14px] text-xl transition-transform group-hover:scale-110 group-hover:-rotate-6 ${colors.softClass} ${colors.textClass}`}
+              >
+                <FontAwesomeIcon icon={CATEGORY_ICONS[category.icon] ?? DEFAULT_CATEGORY_ICON} />
+              </span>
+              {isTr ? category.nameTr : category.nameEn}
+            </Link>
+          )
+        })}
       </div>
     </section>
   )

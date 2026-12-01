@@ -29,6 +29,7 @@ function FavoriteButton({ listingId, variant = 'icon' }: FavoriteButtonProps) {
   const active = isFavorite(listingId)
   const label = active ? t('favorites.remove') : t('favorites.add')
   const icon = active ? faHeartSolid : faHeart
+  const iconAnimation = active ? 'animate-heart-pop' : ''
 
   function handleClick() {
     if (!user) {
@@ -45,9 +46,9 @@ function FavoriteButton({ listingId, variant = 'icon' }: FavoriteButtonProps) {
       <button
         type="button"
         onClick={handleClick}
-        className="h-12 flex items-center justify-center gap-2 rounded-xl border border-primary text-primary font-medium"
+        className="h-12 flex items-center justify-center gap-2 rounded-xl border border-primary text-primary font-medium transition hover:bg-mint active:scale-[0.97]"
       >
-        <FontAwesomeIcon icon={icon} />
+        <FontAwesomeIcon key={String(active)} icon={icon} className={iconAnimation} />
         {label}
       </button>
     )
@@ -59,9 +60,9 @@ function FavoriteButton({ listingId, variant = 'icon' }: FavoriteButtonProps) {
       onClick={handleClick}
       aria-label={label}
       title={label}
-      className={`w-9 h-9 grid place-items-center rounded-full bg-white/90 shadow-sm ${active ? 'text-accent' : 'text-primary-dark'}`}
+      className={`w-9 h-9 grid place-items-center rounded-full bg-white/90 shadow-sm transition hover:scale-110 active:scale-95 ${active ? 'text-accent' : 'text-primary-dark'}`}
     >
-      <FontAwesomeIcon icon={icon} />
+      <FontAwesomeIcon key={String(active)} icon={icon} className={iconAnimation} />
     </button>
   )
 }
