@@ -87,6 +87,12 @@
 
 body {
     @apply bg-page font-sans text-ink;
+    background-image: 
+        radial-gradient(circle at 0% 0%, rgb(227 240 234 / 0.9), transparent 40%), 
+        radial-gradient(circle at 100% 0%, rgb(246 235 221 / 0.8), transparent 35%), 
+        radial-gradient(rgb(14 77 60 / 0.07) 1px, transparent 1px);
+    background-size: auto, auto, 22px 22px;
+    background-attachment: fixed;
 }
 
 @layer base {

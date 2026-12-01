@@ -24,7 +24,7 @@ function TextArea({ label, error, hint, id, rows = 5, className = '', ...rest }:
         rows={rows}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
-        className={`py-2.5 resize-y ${controlClass} ${error ? controlErrorClass : controlNormalClass} ${className}`}
+        className={`px-3.5 py-2.5 resize-y ${controlClass} ${error ? controlErrorClass : controlNormalClass} ${className}`}
         {...rest}
       />
     </FormField>

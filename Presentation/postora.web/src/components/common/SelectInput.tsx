@@ -24,7 +24,7 @@ function SelectInput({ label, error, hint, placeholder, id, className = '', chil
         id={selectId}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
-        className={`h-11 ${controlClass} ${error ? controlErrorClass : controlNormalClass} ${className}`}
+        className={`h-11 px-3.5 ${controlClass} ${error ? controlErrorClass : controlNormalClass} ${className}`}
         {...rest}
       >
         {placeholder && <option value="">{placeholder}</option>}
