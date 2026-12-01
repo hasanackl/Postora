@@ -207,6 +207,21 @@ export const tr: typeof en = {
     auditLog: 'İşlem geçmişi',
     settings: 'Ayarlar',
   },
+  adminDashboard: {
+    title: 'Yönetim paneli',
+    greeting: 'Hoş geldin {{name}}',
+    subtitle: 'Sitenin genel durumu ve bekleyen işler.',
+    stats: {
+      pendingListings: 'Onay bekleyen ilan',
+      approvedListings: 'Yayındaki ilan',
+      activeUsers: 'Aktif üye',
+      pendingOrders: 'Bekleyen sipariş',
+    },
+    pendingTitle: 'Onay bekleyen ilanlar',
+    reviewAll: 'Tümünü incele',
+    noPending: 'Onay bekleyen ilan yok. Her şey güncel!',
+    statusTitle: 'İlan durumları',
+  },
   home: {
     hero: {
       badge: 'Sahibinden, aracısız',

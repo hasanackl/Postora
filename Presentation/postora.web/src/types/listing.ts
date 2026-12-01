@@ -36,3 +36,7 @@ export type ListingDetail = ListingView & {
   sellerMemberSince: number
   sellerListingCount: number
 }
+
+export type ModerationListing = ListingView & {
+  ownerName: string
+}

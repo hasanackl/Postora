@@ -1,7 +1,7 @@
 import type { AppData } from '../types/appData'
-import type { Listing, ListingDetail, ListingView } from '../types/listing'
+import type { Listing, ListingDetail, ListingView, ModerationListing } from '../types/listing'
 import type { StoredUser, User } from '../types/user'
-import type { StatusCount, UserDashboard } from '../types/dashboard'
+import type { StatusCount, UserDashboard, AdminDashboard } from '../types/dashboard'
 import { LISTING_STATUSES } from '../constants/listingStatus'
 import type { Order, OrderRole, OrderView } from '../types/order'
 import type { NotificationView } from '../types/notification'
@@ -185,4 +185,29 @@ export function selectNotifications(data: AppData, userId: number): Notification
         link,
       }
     })
+}
+
+export function toModerationListing(data: AppData, listing: Listing): ModerationListing {
+  const owner = data.users.find((user) => user.id === listing.ownerId)
+
+  return {
+    ...toListingView(data, listing),
+    ownerName: owner?.fullName ?? '',
+  }
+}
+
+export function selectAdminDashboard(data: AppData, pendingPreviewCount: number): AdminDashboard {
+  const pendingListings = data.listings.filter((listing) => listing.status === 'pending')
+
+  return {
+    pendingListingCount: pendingListings.length,
+    approvedListingCount: data.listings.filter(isApproved).length,
+    activeUserCount: data.users.filter((user) => user.role === 'user' && user.isActive).length,
+    pendingOrderCount: data.orders.filter((order) => order.status === 'pending').length,
+    statusCounts: countListingsByStatus(data.listings),
+    pendingListings: pendingListings
+      .sort((a, b) => a.updatedDate.localeCompare(b.updatedDate))
+      .slice(0, pendingPreviewCount)
+      .map((listing) => toModerationListing(data, listing)),
+  }
 }

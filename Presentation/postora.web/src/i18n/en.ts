@@ -205,6 +205,21 @@ export const en = {
     auditLog: 'Audit log',
     settings: 'Settings',
   },
+  adminDashboard: {
+    title: 'Admin panel',
+    greeting: 'Welcome, {{name}}',
+    subtitle: 'Site overview and pending tasks.',
+    stats: {
+      pendingListings: 'Listings awaiting approval',
+      approvedListings: 'Live listings',
+      activeUsers: 'Active members',
+      pendingOrders: 'Pending orders',
+    },
+    pendingTitle: 'Listings awaiting approval',
+    reviewAll: 'Review all',
+    noPending: 'No listings awaiting approval. All caught up!',
+    statusTitle: 'Listings by status',
+  },
   home: {
     hero: {
       badge: 'Direct from owners',

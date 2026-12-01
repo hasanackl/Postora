@@ -1,4 +1,4 @@
-import type { ListingStatus } from './listing'
+import type { ListingStatus, ModerationListing } from './listing'
 
 export type StatusCount = {
   status: ListingStatus
@@ -11,4 +11,13 @@ export type UserDashboard = {
   favoriteCount: number
   orderCount: number
   unreadNotificationCount: number
+}
+
+export type AdminDashboard = {
+  pendingListingCount: number
+  approvedListingCount: number
+  activeUserCount: number
+  pendingOrderCount: number
+  statusCounts: StatusCount[]
+  pendingListings: ModerationListing[]
 }
