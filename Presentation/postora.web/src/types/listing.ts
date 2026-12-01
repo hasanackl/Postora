@@ -40,3 +40,5 @@ export type ListingDetail = ListingView & {
 export type ModerationListing = ListingView & {
   ownerName: string
 }
+
+export type ModerationFilter = ListingStatus | 'all'

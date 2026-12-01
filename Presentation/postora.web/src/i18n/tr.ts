@@ -222,6 +222,25 @@ export const tr: typeof en = {
     noPending: 'Onay bekleyen ilan yok. Her şey güncel!',
     statusTitle: 'İlan durumları',
   },
+  adminListings: {
+    title: 'İlan moderasyonu',
+    subtitle: 'İlanları incele, onayla ya da reddet.',
+    owner: 'İlan sahibi: {{name}}',
+    showDescription: 'Açıklamayı göster',
+    view: 'İlanı görüntüle',
+    approve: 'Onayla',
+    reject: 'Reddet',
+    unpublish: 'Yayından kaldır',
+    empty: 'Bu durumda ilan yok.',
+    emptyPending: 'Onay bekleyen ilan yok. Her şey güncel!',
+  },
+  rejectDialog: {
+    title: 'İlanı reddet',
+    text: '"{{title}}" reddedilecek. Gerekçe ilan sahibine bildirim olarak gönderilecek.',
+    reason: 'Ret gerekçesi',
+    reasonHint: 'En az 5 karakter. Örnek: Fotoğraflar ürünle uyuşmuyor.',
+    submit: 'Reddet',
+  },
   home: {
     hero: {
       badge: 'Sahibinden, aracısız',
@@ -405,6 +424,8 @@ export const tr: typeof en = {
     allNotificationsRead: 'Bütün bildirimler okundu olarak işaretlendi.',
     profileUpdated: 'Bilgilerin güncellendi.',
     passwordChanged: 'Şifren değiştirildi.',
+    listingApproved: 'İlan yayına alındı.',
+    listingRejected: 'İlan reddedildi.',
   },
   validation: {
     required: 'Bu alan zorunlu.',
@@ -424,5 +445,7 @@ export const tr: typeof en = {
     note: 'Not en fazla 200 karakter olabilir.',
     wrongPassword: 'Mevcut şifre hatalı.',
     samePassword: 'Yeni şifre mevcut şifrenden farklı olmalı.',
+    rejectReason: 'Ret gerekçesi en az 5 karakter olmalı.',
+    rejectReasonMax: 'Ret gerekçesi en fazla 300 karakter olabilir.',
   },
 }

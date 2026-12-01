@@ -16,3 +16,11 @@ export function canArchiveListing(listing: Listing) {
 export function canDeleteListing(listing: Listing) {
   return listing.status !== 'approved'
 }
+
+export function canApproveListing(listing: Listing) {
+  return listing.status === 'pending'
+}
+
+export function canRejectListing(listing: Listing) {
+  return listing.status === 'pending' || listing.status === 'approved'
+}

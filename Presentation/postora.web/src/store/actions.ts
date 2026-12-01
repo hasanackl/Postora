@@ -16,3 +16,5 @@ export type AppAction =
   | { type: 'order/cancelled'; orderId: number; date: string }
   | { type: 'notification/read'; notificationId: number }
   | { type: 'notification/allRead'; userId: number }
+  | { type: 'listing/approved'; listingId: number; adminId: number; date: string }
+  | { type: 'listing/rejected'; listingId: number; adminId: number; reason: string; date: string }

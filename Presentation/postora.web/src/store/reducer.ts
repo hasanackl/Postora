@@ -4,6 +4,16 @@ import type { Listing } from '../types/listing'
 import type { Order } from '../types/order'
 import type { AppNotification } from '../types/notification'
 import { nextId } from '../utils/nextId'
+import type { AuditLog } from '../types/auditLog'
+import { canApproveListing, canRejectListing } from '../utils/listingStatus'
+
+function addNotification(state: AppData, notification: Omit<AppNotification, 'id'>): AppNotification[] {
+  return [...state.notifications, { id: nextId(state.notifications), ...notification }]
+}
+
+function addAuditLog(state: AppData, log: Omit<AuditLog, 'id'>): AuditLog[] {
+  return [...state.auditLogs, { id: nextId(state.auditLogs), ...log }]
+}
 
 export function appReducer(state: AppData, action: AppAction): AppData {
   switch (action.type) {
@@ -126,6 +136,64 @@ export function appReducer(state: AppData, action: AppAction): AppData {
           item.userId === action.userId ? { ...item, isRead: true } : item,
         ),
       }
+
+    case 'listing/approved': {
+      const listing = state.listings.find((item) => item.id === action.listingId)
+      if (!listing || !canApproveListing(listing)) return state
+
+      return {
+        ...state,
+        listings: state.listings.map((item): Listing =>
+          item.id === listing.id
+            ? { ...item, status: 'approved', rejectReason: undefined, updatedDate: action.date }
+            : item,
+        ),
+        notifications: addNotification(state, {
+          userId: listing.ownerId,
+          type: 'listingApproved',
+          listingId: listing.id,
+          isRead: false,
+          createdDate: action.date,
+        }),
+        auditLogs: addAuditLog(state, {
+          actorId: action.adminId,
+          action: 'listingApproved',
+          targetType: 'listing',
+          targetId: listing.id,
+          createdDate: action.date,
+        }),
+      }
+    }
+
+    case 'listing/rejected': {
+      const listing = state.listings.find((item) => item.id === action.listingId)
+      if (!listing || !canRejectListing(listing)) return state
+
+      return {
+        ...state,
+        listings: state.listings.map((item): Listing =>
+          item.id === listing.id
+            ? { ...item, status: 'rejected', rejectReason: action.reason, updatedDate: action.date }
+            : item,
+        ),
+        notifications: addNotification(state, {
+          userId: listing.ownerId,
+          type: 'listingRejected',
+          listingId: listing.id,
+          note: action.reason,
+          isRead: false,
+          createdDate: action.date,
+        }),
+        auditLogs: addAuditLog(state, {
+          actorId: action.adminId,
+          action: 'listingRejected',
+          targetType: 'listing',
+          targetId: listing.id,
+          note: action.reason,
+          createdDate: action.date,
+        }),
+      }
+    }
 
     case 'favorite/added': {
       const exists = state.favorites.some(

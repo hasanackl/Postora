@@ -220,6 +220,25 @@ export const en = {
     noPending: 'No listings awaiting approval. All caught up!',
     statusTitle: 'Listings by status',
   },
+  adminListings: {
+    title: 'Listing moderation',
+    subtitle: 'Review listings and approve or reject them.',
+    owner: 'Owner: {{name}}',
+    showDescription: 'Show description',
+    view: 'View listing',
+    approve: 'Approve',
+    reject: 'Reject',
+    unpublish: 'Unpublish',
+    empty: 'No listings with this status.',
+    emptyPending: 'No listings awaiting approval. All caught up!',
+  },
+  rejectDialog: {
+    title: 'Reject listing',
+    text: '"{{title}}" will be rejected. The reason will be sent to the owner as a notification.',
+    reason: 'Reason for rejection',
+    reasonHint: 'At least 5 characters. Example: Photos do not match the item.',
+    submit: 'Reject',
+  },
   home: {
     hero: {
       badge: 'Direct from owners',
@@ -403,6 +422,8 @@ export const en = {
     allNotificationsRead: 'All notifications marked as read.',
     profileUpdated: 'Your profile was updated.',
     passwordChanged: 'Your password was changed.',
+    listingApproved: 'Listing is now live.',
+    listingRejected: 'Listing rejected.',
   },
   validation: {
     required: 'This field is required.',
@@ -422,5 +443,7 @@ export const en = {
     note: 'Note can be at most 200 characters.',
     wrongPassword: 'Current password is incorrect.',
     samePassword: 'New password must be different from the current one.',
+    rejectReason: 'Reason must be at least 5 characters.',
+    rejectReasonMax: 'Reason can be at most 300 characters.',
   },
 }

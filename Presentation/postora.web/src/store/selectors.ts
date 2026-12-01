@@ -1,5 +1,5 @@
 import type { AppData } from '../types/appData'
-import type { Listing, ListingDetail, ListingView, ModerationListing } from '../types/listing'
+import type { Listing, ListingDetail, ListingView, ModerationListing, ModerationFilter } from '../types/listing'
 import type { StoredUser, User } from '../types/user'
 import type { StatusCount, UserDashboard, AdminDashboard } from '../types/dashboard'
 import { LISTING_STATUSES } from '../constants/listingStatus'
@@ -210,4 +210,16 @@ export function selectAdminDashboard(data: AppData, pendingPreviewCount: number)
       .slice(0, pendingPreviewCount)
       .map((listing) => toModerationListing(data, listing)),
   }
+}
+
+export function selectModerationListings(data: AppData, filter: ModerationFilter): ModerationListing[] {
+  const listings =
+    filter === 'all' ? [...data.listings] : data.listings.filter((listing) => listing.status === filter)
+  const oldestFirst = filter === 'pending'
+
+  return listings
+    .sort((a, b) =>
+      oldestFirst ? a.updatedDate.localeCompare(b.updatedDate) : b.updatedDate.localeCompare(a.updatedDate),
+    )
+    .map((listing) => toModerationListing(data, listing))
 }
