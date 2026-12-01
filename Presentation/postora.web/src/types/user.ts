@@ -29,3 +29,17 @@ export type ProfileInput = {
   phone: string
   cityId: number
 }
+
+export type UserRoleFilter = UserRole | 'all'
+export type UserStatusFilter = 'active' | 'inactive' | 'all'
+
+export type UserFilters = {
+  query: string
+  role: UserRoleFilter
+  status: UserStatusFilter
+}
+
+export type AdminUserView = User & {
+  cityName: string
+  listingCount: number
+}

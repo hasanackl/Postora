@@ -18,3 +18,4 @@ export type AppAction =
   | { type: 'notification/allRead'; userId: number }
   | { type: 'listing/approved'; listingId: number; adminId: number; date: string }
   | { type: 'listing/rejected'; listingId: number; adminId: number; reason: string; date: string }
+  | { type: 'user/statusChanged'; userId: number; adminId: number; isActive: boolean; date: string }

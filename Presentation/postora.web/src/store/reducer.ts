@@ -6,6 +6,7 @@ import type { AppNotification } from '../types/notification'
 import { nextId } from '../utils/nextId'
 import type { AuditLog } from '../types/auditLog'
 import { canApproveListing, canRejectListing } from '../utils/listingStatus'
+import { canChangeUserStatus } from '../utils/userRules'
 
 function addNotification(state: AppData, notification: Omit<AppNotification, 'id'>): AppNotification[] {
   return [...state.notifications, { id: nextId(state.notifications), ...notification }]
@@ -35,6 +36,25 @@ export function appReducer(state: AppData, action: AppAction): AppData {
           item.id === action.userId ? { ...item, password: action.password } : item,
         ),
       }
+
+    case 'user/statusChanged': {
+      const target = state.users.find((item) => item.id === action.userId)
+      if (!target || !canChangeUserStatus(target) || target.isActive === action.isActive) return state
+
+      return {
+        ...state,
+        users: state.users.map((item) =>
+          item.id === target.id ? { ...item, isActive: action.isActive } : item,
+        ),
+        auditLogs: addAuditLog(state, {
+          actorId: action.adminId,
+          action: action.isActive ? 'userActivated' : 'userDeactivated',
+          targetType: 'user',
+          targetId: target.id,
+          createdDate: action.date,
+        }),
+      }
+    }
 
     case 'listing/created':
       return { ...state, listings: [...state.listings, action.listing] }

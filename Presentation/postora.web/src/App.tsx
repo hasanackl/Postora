@@ -22,6 +22,7 @@ import NotificationsPage from './pages/user/NotificationsPage'
 import ProfilePage from './pages/user/ProfilePage'
 import AdminDashboardPage from './pages/admin/AdminDashboardPage'
 import AdminListingsPage from './pages/admin/AdminListingsPage'
+import AdminUsersPage from './pages/admin/AdminUsersPage'
 
 function App() {
   return (
@@ -58,7 +59,9 @@ function App() {
               <Route element={<PermissionRoute permission="listing:moderate" />}>
                 <Route path="/admin/listings" element={<AdminListingsPage />} />
               </Route>
-              <Route path="/admin/users" element={<NotFoundPage />} />
+              <Route element={<PermissionRoute permission="user:manage" />}>
+                <Route path="/admin/users" element={<AdminUsersPage />} />
+              </Route>
               <Route path="/admin/orders" element={<NotFoundPage />} />
               <Route path="/admin/reports" element={<NotFoundPage />} />
               <Route path="/admin/audit-log" element={<NotFoundPage />} />

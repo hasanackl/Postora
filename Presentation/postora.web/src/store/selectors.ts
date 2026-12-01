@@ -1,6 +1,6 @@
 import type { AppData } from '../types/appData'
 import type { Listing, ListingDetail, ListingView, ModerationListing, ModerationFilter } from '../types/listing'
-import type { StoredUser, User } from '../types/user'
+import type { StoredUser, User, AdminUserView, UserFilters } from '../types/user'
 import type { StatusCount, UserDashboard, AdminDashboard } from '../types/dashboard'
 import { LISTING_STATUSES } from '../constants/listingStatus'
 import type { Order, OrderRole, OrderView } from '../types/order'
@@ -222,4 +222,28 @@ export function selectModerationListings(data: AppData, filter: ModerationFilter
       oldestFirst ? a.updatedDate.localeCompare(b.updatedDate) : b.updatedDate.localeCompare(a.updatedDate),
     )
     .map((listing) => toModerationListing(data, listing))
+}
+
+export function selectAdminUsers(data: AppData, filters: UserFilters): AdminUserView[] {
+  const query = filters.query.trim().toLocaleLowerCase('tr')
+
+  return data.users
+    .filter((user) => {
+      if (filters.role !== 'all' && user.role !== filters.role) return false
+      if (filters.status === 'active' && !user.isActive) return false
+      if (filters.status === 'inactive' && user.isActive) return false
+
+      if (query) {
+        const searchable = [user.fullName, user.email, user.phone].join(' ').toLocaleLowerCase('tr')
+        if (!searchable.includes(query)) return false
+      }
+
+      return true
+    })
+    .sort((a, b) => b.createdDate.localeCompare(a.createdDate))
+    .map((user) => ({
+      ...toPublicUser(user),
+      cityName: data.cities.find((city) => city.id === user.cityId)?.name ?? '',
+      listingCount: data.listings.filter((listing) => listing.ownerId === user.id).length,
+    }))
 }
