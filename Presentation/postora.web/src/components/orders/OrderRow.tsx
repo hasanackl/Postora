@@ -73,6 +73,12 @@ function OrderRow({ order, role, onCancel }: OrderRowProps) {
           </p>
         )
       )}
+
+      {order.cancelReason && (
+        <p className="p-3 rounded-xl bg-accent/10 text-sm text-accent">
+          <strong>{t('orders.cancelReason')}</strong> {order.cancelReason}
+        </p>
+      )}
     </li>
   )
 }

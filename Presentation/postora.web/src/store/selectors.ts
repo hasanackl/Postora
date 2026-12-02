@@ -3,10 +3,9 @@ import type { Listing, ListingDetail, ListingView, ModerationListing, Moderation
 import type { StoredUser, User, AdminUserView, UserFilters } from '../types/user'
 import type { StatusCount, UserDashboard, AdminDashboard } from '../types/dashboard'
 import { LISTING_STATUSES } from '../constants/listingStatus'
-import type { Order, OrderRole, OrderView } from '../types/order'
+import type { Order, OrderRole, OrderView, OrderFilter, AdminOrderView } from '../types/order'
 import type { NotificationView } from '../types/notification'
 import { canEditListing } from '../utils/listingStatus'
-
 
 export function toPublicUser(user: StoredUser): User {
   return {
@@ -127,26 +126,35 @@ export function selectUserDashboard(data: AppData, userId: number): UserDashboar
   }
 }
 
+function getOrderListingInfo(
+  data: AppData,
+  order: Order,
+): Pick<OrderView, 'listingTitle' | 'listingPhoto' | 'categoryIcon' | 'deliveryLocation'> {
+  const listing = data.listings.find((item) => item.id === order.listingId)
+  const category = data.categories.find((item) => item.id === listing?.categoryId)
+  const deliveryCity = data.cities.find((item) => item.id === order.delivery.cityId)
+  const deliveryDistrict = data.districts.find((item) => item.id === order.delivery.districtId)
+
+  return {
+    listingTitle: listing?.title ?? '',
+    listingPhoto: listing?.photos[0] ?? null,
+    categoryIcon: category?.icon ?? '',
+    deliveryLocation: deliveryCity && deliveryDistrict ? `${deliveryDistrict.name}, ${deliveryCity.name}` : '',
+  }
+}
+
 export function selectOrders(data: AppData, userId: number, role: OrderRole): OrderView[] {
   return data.orders
     .filter((order) => (role === 'buyer' ? order.buyerId : order.sellerId) === userId)
     .sort((a, b) => b.createdDate.localeCompare(a.createdDate))
     .map((order) => {
-      const listing = data.listings.find((item) => item.id === order.listingId)
-      const category = data.categories.find((item) => item.id === listing?.categoryId)
       const otherPartyId = role === 'buyer' ? order.sellerId : order.buyerId
       const otherParty = data.users.find((user) => user.id === otherPartyId)
-      const deliveryCity = data.cities.find((item) => item.id === order.delivery.cityId)
-      const deliveryDistrict = data.districts.find((item) => item.id === order.delivery.districtId)
 
       return {
         ...order,
-        listingTitle: listing?.title ?? '',
-        listingPhoto: listing?.photos[0] ?? null,
-        categoryIcon: category?.icon ?? '',
+        ...getOrderListingInfo(data, order),
         otherPartyName: otherParty?.fullName ?? '',
-        deliveryLocation:
-          deliveryCity && deliveryDistrict ? `${deliveryDistrict.name}, ${deliveryCity.name}` : '',
       }
     })
 }
@@ -245,5 +253,21 @@ export function selectAdminUsers(data: AppData, filters: UserFilters): AdminUser
       ...toPublicUser(user),
       cityName: data.cities.find((city) => city.id === user.cityId)?.name ?? '',
       listingCount: data.listings.filter((listing) => listing.ownerId === user.id).length,
+    }))
+}
+
+export function selectAdminOrders(data: AppData, filter: OrderFilter): AdminOrderView[] {
+  const orders = filter === 'all' ? [...data.orders] : data.orders.filter((order) => order.status === filter)
+  const oldestFirst = filter === 'pending'
+
+  return orders
+    .sort((a, b) =>
+      oldestFirst ? a.createdDate.localeCompare(b.createdDate) : b.createdDate.localeCompare(a.createdDate),
+    )
+    .map((order) => ({
+      ...order,
+      ...getOrderListingInfo(data, order),
+      buyerName: data.users.find((user) => user.id === order.buyerId)?.fullName ?? '',
+      sellerName: data.users.find((user) => user.id === order.sellerId)?.fullName ?? '',
     }))
 }

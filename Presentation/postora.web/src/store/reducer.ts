@@ -7,9 +7,13 @@ import { nextId } from '../utils/nextId'
 import type { AuditLog } from '../types/auditLog'
 import { canApproveListing, canRejectListing } from '../utils/listingStatus'
 import { canChangeUserStatus } from '../utils/userRules'
+import { canApproveOrder, canCancelOrder } from '../utils/orderRules'
 
-function addNotification(state: AppData, notification: Omit<AppNotification, 'id'>): AppNotification[] {
-  return [...state.notifications, { id: nextId(state.notifications), ...notification }]
+function addNotification(
+  notifications: AppNotification[],
+  notification: Omit<AppNotification, 'id'>,
+): AppNotification[] {
+  return [...notifications, { id: nextId(notifications), ...notification }]
 }
 
 function addAuditLog(state: AppData, log: Omit<AuditLog, 'id'>): AuditLog[] {
@@ -157,6 +161,72 @@ export function appReducer(state: AppData, action: AppAction): AppData {
         ),
       }
 
+    case 'order/approved': {
+      const order = state.orders.find((item) => item.id === action.orderId)
+      if (!order || !canApproveOrder(order)) return state
+
+      const notification: Omit<AppNotification, 'id' | 'userId'> = {
+        type: 'orderApproved',
+        listingId: order.listingId,
+        orderId: order.id,
+        isRead: false,
+        createdDate: action.date,
+      }
+
+      return {
+        ...state,
+        orders: state.orders.map((item): Order =>
+          item.id === order.id ? { ...item, status: 'approved', updatedDate: action.date } : item,
+        ),
+        notifications: addNotification(
+          addNotification(state.notifications, { ...notification, userId: order.buyerId }),
+          { ...notification, userId: order.sellerId },
+        ),
+        auditLogs: addAuditLog(state, {
+          actorId: action.adminId,
+          action: 'orderApproved',
+          targetType: 'order',
+          targetId: order.id,
+          createdDate: action.date,
+        }),
+      }
+    }
+
+    case 'order/cancelledByAdmin': {
+      const order = state.orders.find((item) => item.id === action.orderId)
+      if (!order || !canCancelOrder(order)) return state
+
+      const notification: Omit<AppNotification, 'id' | 'userId'> = {
+        type: 'orderCancelled',
+        listingId: order.listingId,
+        orderId: order.id,
+        note: action.reason,
+        isRead: false,
+        createdDate: action.date,
+      }
+
+      return {
+        ...state,
+        orders: state.orders.map((item): Order =>
+          item.id === order.id
+            ? { ...item, status: 'cancelled', cancelReason: action.reason, updatedDate: action.date }
+            : item,
+        ),
+        notifications: addNotification(
+          addNotification(state.notifications, { ...notification, userId: order.buyerId }),
+          { ...notification, userId: order.sellerId },
+        ),
+        auditLogs: addAuditLog(state, {
+          actorId: action.adminId,
+          action: 'orderCancelled',
+          targetType: 'order',
+          targetId: order.id,
+          note: action.reason,
+          createdDate: action.date,
+        }),
+      }
+    }
+
     case 'listing/approved': {
       const listing = state.listings.find((item) => item.id === action.listingId)
       if (!listing || !canApproveListing(listing)) return state
@@ -168,7 +238,7 @@ export function appReducer(state: AppData, action: AppAction): AppData {
             ? { ...item, status: 'approved', rejectReason: undefined, updatedDate: action.date }
             : item,
         ),
-        notifications: addNotification(state, {
+        notifications: addNotification(state.notifications, {
           userId: listing.ownerId,
           type: 'listingApproved',
           listingId: listing.id,
@@ -196,7 +266,7 @@ export function appReducer(state: AppData, action: AppAction): AppData {
             ? { ...item, status: 'rejected', rejectReason: action.reason, updatedDate: action.date }
             : item,
         ),
-        notifications: addNotification(state, {
+        notifications: addNotification(state.notifications, {
           userId: listing.ownerId,
           type: 'listingRejected',
           listingId: listing.id,

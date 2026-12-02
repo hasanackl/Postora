@@ -138,6 +138,7 @@ export const en = {
     emptySales: 'No orders for your listings yet.',
     browse: 'Browse listings',
     deliveryHidden: "The buyer's delivery details will be visible once the order is approved.",
+    cancelReason: 'Cancellation reason:',
   },
   orderStatus: {
     pending: 'Pending',
@@ -260,6 +261,21 @@ export const en = {
     deactivateText: '{{name}} will be signed out and will not be able to sign in again until activated.',
     empty: 'No users found',
     emptyText: 'Try a different search or clear the filters.',
+  },
+  adminOrders: {
+    title: 'Orders',
+    subtitle: 'Review orders and approve or cancel them.',
+    filterLabel: 'Order status',
+    all: 'All',
+    approve: 'Approve',
+    cancel: 'Cancel order',
+    cancelReason: 'Cancellation reason:',
+    cancelTitle: 'Cancel order',
+    cancelText: 'The order for "{{title}}" will be cancelled. The buyer and the seller will be notified with the reason.',
+    cancelReasonLabel: 'Reason for cancellation',
+    cancelReasonHint: 'At least 5 characters. Example: Delivery address is incomplete.',
+    empty: 'No orders with this status.',
+    emptyPending: 'No orders awaiting approval. All caught up!',
   },
   home: {
     hero: {
@@ -448,6 +464,7 @@ export const en = {
     listingRejected: 'Listing rejected.',
     userActivated: 'User activated.',
     userDeactivated: 'User deactivated.',
+    orderApproved: 'Order approved.',
   },
   validation: {
     required: 'This field is required.',

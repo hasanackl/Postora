@@ -22,6 +22,7 @@ export type Order = {
   delivery: OrderDelivery
   createdDate: string
   updatedDate: string
+  cancelReason?: string
 }
 
 export type OrderRole = 'buyer' | 'seller'
@@ -32,4 +33,11 @@ export type OrderView = Order & {
   categoryIcon: string
   otherPartyName: string
   deliveryLocation: string
+}
+
+export type OrderFilter = OrderStatus | 'all'
+
+export type AdminOrderView = Omit<OrderView, 'otherPartyName'> & {
+  buyerName: string
+  sellerName: string
 }

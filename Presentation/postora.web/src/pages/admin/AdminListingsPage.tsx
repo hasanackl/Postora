@@ -10,7 +10,7 @@ import { isListingStatus } from '../../utils/listingStatus'
 import type { ListingStatus, ModerationFilter, ModerationListing } from '../../types/listing'
 import StatusTabs from '../../components/my-listings/StatusTabs'
 import ModerationCard from '../../components/admin/ModerationCard'
-import RejectDialog from '../../components/admin/RejectDialog'
+import ReasonDialog from '../../components/common/ReasonDialog'
 import EmptyState from '../../components/common/EmptyState'
 
 function AdminListingsPage() {
@@ -93,9 +93,13 @@ function AdminListingsPage() {
       )}
 
       {rejectTarget && (
-        <RejectDialog
+        <ReasonDialog
           key={rejectTarget.id}
-          listingTitle={rejectTarget.title}
+          title={t('rejectDialog.title')}
+          message={t('rejectDialog.text', { title: rejectTarget.title })}
+          label={t('rejectDialog.reason')}
+          hint={t('rejectDialog.reasonHint')}
+          submitLabel={t('rejectDialog.submit')}
           onSubmit={rejectListing}
           onClose={() => setRejectTarget(null)}
         />

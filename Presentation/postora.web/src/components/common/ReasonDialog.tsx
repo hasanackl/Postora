@@ -2,18 +2,22 @@ import { useEffect, useId, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { rejectSchema } from '../../schemas/moderationSchemas'
-import type { RejectFormValues } from '../../schemas/moderationSchemas'
-import TextArea from '../common/TextArea'
-import Button from '../common/Button'
+import { reasonSchema } from '../../schemas/moderationSchemas'
+import type { ReasonFormValues } from '../../schemas/moderationSchemas'
+import TextArea from './TextArea'
+import Button from './Button'
 
-type RejectDialogProps = {
-  listingTitle: string
+type ReasonDialogProps = {
+  title: string
+  message: string
+  label: string
+  hint: string
+  submitLabel: string
   onSubmit: (reason: string) => void
   onClose: () => void
 }
 
-function RejectDialog({ listingTitle, onSubmit, onClose }: RejectDialogProps) {
+function ReasonDialog({ title, message, label, hint, submitLabel, onSubmit, onClose }: ReasonDialogProps) {
   const { t } = useTranslation()
   const dialogRef = useRef<HTMLDialogElement>(null)
   const titleId = useId()
@@ -22,8 +26,8 @@ function RejectDialog({ listingTitle, onSubmit, onClose }: RejectDialogProps) {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<RejectFormValues>({
-    resolver: zodResolver(rejectSchema),
+  } = useForm<ReasonFormValues>({
+    resolver: zodResolver(reasonSchema),
     defaultValues: { reason: '' },
   })
 
@@ -45,14 +49,14 @@ function RejectDialog({ listingTitle, onSubmit, onClose }: RejectDialogProps) {
       <form noValidate onSubmit={handleSubmit((values) => onSubmit(values.reason))} className="flex flex-col gap-4">
         <div>
           <h2 id={titleId} className="font-heading text-xl font-bold">
-            {t('rejectDialog.title')}
+            {title}
           </h2>
-          <p className="mt-1 text-sm text-muted">{t('rejectDialog.text', { title: listingTitle })}</p>
+          <p className="mt-1 text-sm text-muted">{message}</p>
         </div>
 
         <TextArea
-          label={t('rejectDialog.reason')}
-          hint={t('rejectDialog.reasonHint')}
+          label={label}
+          hint={hint}
           rows={4}
           maxLength={300}
           autoFocus
@@ -65,7 +69,7 @@ function RejectDialog({ listingTitle, onSubmit, onClose }: RejectDialogProps) {
             {t('common.cancel')}
           </Button>
           <Button type="submit" variant="danger">
-            {t('rejectDialog.submit')}
+            {submitLabel}
           </Button>
         </div>
       </form>
@@ -73,4 +77,4 @@ function RejectDialog({ listingTitle, onSubmit, onClose }: RejectDialogProps) {
   )
 }
 
-export default RejectDialog
+export default ReasonDialog

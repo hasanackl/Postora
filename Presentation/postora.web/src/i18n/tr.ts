@@ -140,6 +140,7 @@ export const tr: typeof en = {
     emptySales: 'İlanlarına henüz sipariş gelmedi.',
     browse: 'İlanlara göz at',
     deliveryHidden: 'Alıcının teslimat bilgileri sipariş onaylanınca görünecek.',
+    cancelReason: 'İptal gerekçesi:',
   },
   orderStatus: {
     pending: 'Onay bekliyor',
@@ -262,6 +263,21 @@ export const tr: typeof en = {
     deactivateText: '{{name}} oturumu kapatılacak ve tekrar aktif edilene kadar giriş yapamayacak.',
     empty: 'Kullanıcı bulunamadı',
     emptyText: 'Farklı bir arama dene ya da filtreleri temizle.',
+  },
+  adminOrders: {
+    title: 'Siparişler',
+    subtitle: 'Siparişleri incele, onayla ya da iptal et.',
+    filterLabel: 'Sipariş durumu',
+    all: 'Tümü',
+    approve: 'Onayla',
+    cancel: 'Siparişi iptal et',
+    cancelReason: 'İptal gerekçesi:',
+    cancelTitle: 'Siparişi iptal et',
+    cancelText: '"{{title}}" siparişi iptal edilecek. Alıcıya ve satıcıya gerekçeyle birlikte bildirim gidecek.',
+    cancelReasonLabel: 'İptal gerekçesi',
+    cancelReasonHint: 'En az 5 karakter. Örnek: Teslimat adresi eksik.',
+    empty: 'Bu durumda sipariş yok.',
+    emptyPending: 'Onay bekleyen sipariş yok. Her şey güncel!',
   },
   home: {
     hero: {
@@ -450,6 +466,7 @@ export const tr: typeof en = {
     listingRejected: 'İlan reddedildi.',
     userActivated: 'Kullanıcı aktif edildi.',
     userDeactivated: 'Kullanıcı pasife alındı.',
+    orderApproved: 'Sipariş onaylandı.',
   },
   validation: {
     required: 'Bu alan zorunlu.',
@@ -469,7 +486,7 @@ export const tr: typeof en = {
     note: 'Not en fazla 200 karakter olabilir.',
     wrongPassword: 'Mevcut şifre hatalı.',
     samePassword: 'Yeni şifre mevcut şifrenden farklı olmalı.',
-    rejectReason: 'Ret gerekçesi en az 5 karakter olmalı.',
-    rejectReasonMax: 'Ret gerekçesi en fazla 300 karakter olabilir.',
+    rejectReason: 'Gerekçe en az 5 karakter olmalı.',
+    rejectReasonMax: 'Gerekçe en fazla 300 karakter olabilir.',
   },
 }
