@@ -3,9 +3,10 @@ import type { Listing, ListingDetail, ListingView, ModerationListing, Moderation
 import type { StoredUser, User, AdminUserView, UserFilters } from '../types/user'
 import type { StatusCount, UserDashboard, AdminDashboard } from '../types/dashboard'
 import { LISTING_STATUSES } from '../constants/listingStatus'
-import type { Order, OrderRole, OrderView, OrderFilter, AdminOrderView } from '../types/order'
+import type { Order, OrderRole, OrderView, OrderFilter, OrderStatus, AdminOrderView } from '../types/order'
 import type { NotificationView } from '../types/notification'
 import { canEditListing } from '../utils/listingStatus'
+import type { AdminReport } from '../types/report'
 
 export function toPublicUser(user: StoredUser): User {
   return {
@@ -270,4 +271,48 @@ export function selectAdminOrders(data: AppData, filter: OrderFilter): AdminOrde
       buyerName: data.users.find((user) => user.id === order.buyerId)?.fullName ?? '',
       sellerName: data.users.find((user) => user.id === order.sellerId)?.fullName ?? '',
     }))
+}
+
+const ORDER_STATUS_ORDER: OrderStatus[] = ['pending', 'approved', 'cancelled']
+const TOP_CITY_COUNT = 8
+
+export function selectAdminReport(data: AppData): AdminReport {
+  const approved = data.listings.filter(isApproved)
+
+  const countByCategory = approved.reduce<Record<number, number>>((counts, listing) => {
+    counts[listing.categoryId] = (counts[listing.categoryId] ?? 0) + 1
+    return counts
+  }, {})
+
+  const countByCity = approved.reduce<Record<number, number>>((counts, listing) => {
+    counts[listing.cityId] = (counts[listing.cityId] ?? 0) + 1
+    return counts
+  }, {})
+
+  return {
+    totals: {
+      listings: data.listings.length,
+      users: data.users.length,
+      orders: data.orders.length,
+      favorites: data.favorites.length,
+    },
+    categories: data.categories
+      .map((category) => ({
+        id: category.id,
+        nameTr: category.nameTr,
+        nameEn: category.nameEn,
+        count: countByCategory[category.id] ?? 0,
+      }))
+      .sort((a, b) => b.count - a.count),
+    cities: data.cities
+      .filter((city) => countByCity[city.id])
+      .map((city) => ({ id: city.id, name: city.name, count: countByCity[city.id] }))
+      .sort((a, b) => b.count - a.count)
+      .slice(0, TOP_CITY_COUNT),
+    listingStatuses: countListingsByStatus(data.listings),
+    orderStatuses: ORDER_STATUS_ORDER.map((status) => ({
+      status,
+      count: data.orders.filter((order) => order.status === status).length,
+    })),
+  }
 }

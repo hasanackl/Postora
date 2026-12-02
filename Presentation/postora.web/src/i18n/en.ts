@@ -277,6 +277,25 @@ export const en = {
     empty: 'No orders with this status.',
     emptyPending: 'No orders awaiting approval. All caught up!',
   },
+  adminReports: {
+    title: 'Reports',
+    subtitle: 'An overview of listings, members and orders.',
+    totals: {
+      listings: 'Total listings',
+      users: 'Total members',
+      orders: 'Total orders',
+      favorites: 'Total favorites',
+    },
+    byCategory: 'Live listings by category',
+    byCity: 'Live listings by city (top 8)',
+    listingStatus: 'Listings by status',
+    orderStatus: 'Orders by status',
+    listings: 'Listings',
+    orders: 'Orders',
+    name: 'Name',
+    showTable: 'Show as table',
+    noData: 'No data yet.',
+  },
   home: {
     hero: {
       badge: 'Direct from owners',

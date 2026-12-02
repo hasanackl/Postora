@@ -279,6 +279,25 @@ export const tr: typeof en = {
     empty: 'Bu durumda sipariş yok.',
     emptyPending: 'Onay bekleyen sipariş yok. Her şey güncel!',
   },
+  adminReports: {
+    title: 'Raporlar',
+    subtitle: 'İlanların, üyelerin ve siparişlerin genel görünümü.',
+    totals: {
+      listings: 'Toplam ilan',
+      users: 'Toplam üye',
+      orders: 'Toplam sipariş',
+      favorites: 'Toplam favori',
+    },
+    byCategory: 'Kategoriye göre yayındaki ilanlar',
+    byCity: 'Şehre göre yayındaki ilanlar (ilk 8)',
+    listingStatus: 'Durumlarına göre ilanlar',
+    orderStatus: 'Durumlarına göre siparişler',
+    listings: 'İlan',
+    orders: 'Sipariş',
+    name: 'Ad',
+    showTable: 'Tablo olarak göster',
+    noData: 'Henüz veri yok.',
+  },
   home: {
     hero: {
       badge: 'Sahibinden, aracısız',
