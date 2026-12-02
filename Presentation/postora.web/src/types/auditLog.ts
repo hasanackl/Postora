@@ -24,3 +24,12 @@ export type AuditLog = {
   note?: string
   createdDate: string
 }
+
+export type AuditTargetFilter = AuditTarget | 'all'
+export type AuditSort = 'newest' | 'oldest'
+
+export type AuditLogView = AuditLog & {
+  actorName: string
+  targetName: string | null
+  targetLink: string | null
+}

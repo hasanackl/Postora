@@ -7,6 +7,7 @@ import type { Order, OrderRole, OrderView, OrderFilter, OrderStatus, AdminOrderV
 import type { NotificationView } from '../types/notification'
 import { canEditListing } from '../utils/listingStatus'
 import type { AdminReport } from '../types/report'
+import type { AuditLog, AuditLogView, AuditSort, AuditTargetFilter } from '../types/auditLog'
 
 export function toPublicUser(user: StoredUser): User {
   return {
@@ -315,4 +316,43 @@ export function selectAdminReport(data: AppData): AdminReport {
       count: data.orders.filter((order) => order.status === status).length,
     })),
   }
+}
+
+function getAuditTarget(data: AppData, log: AuditLog): Pick<AuditLogView, 'targetName' | 'targetLink'> {
+  if (log.targetType === 'listing') {
+    const listing = data.listings.find((item) => item.id === log.targetId)
+    if (!listing) return { targetName: null, targetLink: null }
+
+    return {
+      targetName: listing.title,
+      targetLink: isApproved(listing) ? `/listings/${listing.id}` : `/admin/listings?status=${listing.status}`,
+    }
+  }
+
+  if (log.targetType === 'user') {
+    const user = data.users.find((item) => item.id === log.targetId)
+    if (!user) return { targetName: null, targetLink: null }
+
+    return { targetName: user.fullName, targetLink: `/admin/users?q=${encodeURIComponent(user.email)}` }
+  }
+
+  const order = data.orders.find((item) => item.id === log.targetId)
+  if (!order) return { targetName: null, targetLink: null }
+
+  const listing = data.listings.find((item) => item.id === order.listingId)
+  return { targetName: listing?.title ?? '', targetLink: `/admin/orders?status=${order.status}` }
+}
+
+export function selectAuditLogs(data: AppData, target: AuditTargetFilter, sort: AuditSort): AuditLogView[] {
+  const logs = target === 'all' ? [...data.auditLogs] : data.auditLogs.filter((log) => log.targetType === target)
+
+  return logs
+    .sort((a, b) =>
+      sort === 'newest' ? b.createdDate.localeCompare(a.createdDate) : a.createdDate.localeCompare(b.createdDate),
+    )
+    .map((log) => ({
+      ...log,
+      actorName: data.users.find((user) => user.id === log.actorId)?.fullName ?? '',
+      ...getAuditTarget(data, log),
+    }))
 }

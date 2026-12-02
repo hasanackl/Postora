@@ -24,3 +24,15 @@ export function formatRelativeDay(date: string, t: TFunction): string {
   if (days === 1) return t('listing.yesterday')
   return t('listing.daysAgo', { count: days })
 }
+
+export function formatDateTime(date: string, language: string): string {
+  const locale = language === 'tr' ? 'tr-TR' : 'en-US'
+
+  return new Date(date).toLocaleString(locale, {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
+}

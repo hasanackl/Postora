@@ -25,6 +25,7 @@ import AdminListingsPage from './pages/admin/AdminListingsPage'
 import AdminUsersPage from './pages/admin/AdminUsersPage'
 import AdminOrdersPage from './pages/admin/AdminOrdersPage'
 import AdminReportsPage from './pages/admin/AdminReportsPage'
+import AdminAuditLogPage from './pages/admin/AdminAuditLogPage'
 
 function App() {
   return (
@@ -70,7 +71,7 @@ function App() {
               <Route element={<PermissionRoute permission="report:view" />}>
                 <Route path="/admin/reports" element={<AdminReportsPage />} />
               </Route>
-              <Route path="/admin/audit-log" element={<NotFoundPage />} />
+              <Route path="/admin/audit-log" element={<AdminAuditLogPage />} />
               <Route path="/admin/settings" element={<NotFoundPage />} />
             </Route>
           </Route>
