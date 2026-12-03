@@ -13,6 +13,7 @@ import Button from '../common/Button'
 import type { OrderFormValues } from '../../schemas/orderSchemas'
 import { getOrderFormDefaults, toOrderDelivery } from '../../utils/orderForm'
 import OrderDialog from '../orders/OrderDialog'
+import { getOrderPrice } from '../../store/conversations'
 
 type OrderButtonProps = {
   listing: ListingView
@@ -98,6 +99,7 @@ function OrderButton({ listing }: OrderButtonProps) {
         <OrderDialog
           open={isConfirmOpen}
           listing={listing}
+          price={getOrderPrice(data, listing, user.id)}
           defaultValues={getOrderFormDefaults(user)}
           onSubmit={placeOrder}
           onClose={() => setIsConfirmOpen(false)}

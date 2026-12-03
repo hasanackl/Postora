@@ -4,9 +4,19 @@ import { nextId } from '../utils/nextId'
 import { canAnswerOffer, canSendOffer, isValidOfferPrice } from '../utils/offerRules'
 import type { NotificationType } from '../types/notification'
 import { formatPrice } from '../utils/formatPrice'
+import type { Listing } from '../types/listing'
 
 export function findConversation(data: AppData, listingId: number, buyerId: number) {
   return data.conversations.find((item) => item.listingId === listingId && item.buyerId === buyerId)
+}
+
+export function getOrderPrice(data: AppData, listing: Listing, buyerId: number) {
+  const conversation = findConversation(data, listing.id, buyerId)
+  const accepted = data.messages.find(
+    (item) => item.conversationId === conversation?.id && item.offer?.status === 'accepted',
+  )
+
+  return Math.min(accepted?.offer?.price ?? listing.price, listing.price)
 }
 
 function setOfferStatus(message: Message, status: OfferStatus): Message {

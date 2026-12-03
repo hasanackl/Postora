@@ -185,6 +185,7 @@ export const en = {
     accept: 'Accept',
     reject: 'Reject',
     counterOffer: 'Counter offer',
+    agreedPrice: 'Agreed price: {{price}}',
     offer: 'Offer: {{price}}',
     offerStatus: {
       pending: 'Waiting for an answer',

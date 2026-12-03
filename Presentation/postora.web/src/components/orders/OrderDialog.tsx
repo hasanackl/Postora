@@ -19,12 +19,13 @@ import Button from '../common/Button'
 type OrderDialogProps = {
   open: boolean
   listing: ListingView
+  price: number
   defaultValues: OrderFormValues
   onSubmit: (values: OrderFormValues) => void
   onClose: () => void
 }
 
-function OrderDialog({ open, listing, defaultValues, onSubmit, onClose }: OrderDialogProps) {
+function OrderDialog({ open, listing, price, defaultValues, onSubmit, onClose }: OrderDialogProps) {
   const { t } = useTranslation()
   const { data } = useAppData()
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -69,7 +70,7 @@ function OrderDialog({ open, listing, defaultValues, onSubmit, onClose }: OrderD
             {t('orderForm.title')}
           </h2>
           <p className="mt-1 text-sm text-muted">
-            {listing.title} · <strong className="text-primary">{formatPrice(listing.price)}</strong>
+            {listing.title} · <strong className="text-primary">{formatPrice(price)}</strong>
           </p>
         </div>
 

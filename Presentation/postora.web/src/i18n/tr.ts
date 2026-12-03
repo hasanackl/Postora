@@ -187,6 +187,7 @@ export const tr: typeof en = {
     accept: 'Kabul et',
     reject: 'Reddet',
     counterOffer: 'Karşı teklif',
+    agreedPrice: 'Anlaştığınız fiyat: {{price}}',
     offer: 'Teklif: {{price}}',
     offerStatus: {
       pending: 'Cevap bekliyor',

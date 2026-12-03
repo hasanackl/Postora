@@ -20,6 +20,7 @@ import StatusBadge from '../../components/common/StatusBadge'
 import OrderButton from '../../components/listing/OrderButton'
 import ContactSellerButton from '../../components/listing/ContactSellerButton'
 import MessageSellerButton from '../../components/listing/MessageSellerButton'
+import { getOrderPrice } from '../../store/conversations'
 
 const SIMILAR_COUNT = 4
 
@@ -61,6 +62,7 @@ function ListingDetailPage() {
     )
   }
 
+  const agreedPrice = user ? getOrderPrice(data, listing, user.id) : listing.price
   const isTr = i18n.language === 'tr'
   const categoryName = isTr ? listing.categoryNameTr : listing.categoryNameEn
   const subcategoryName = isTr ? listing.subcategoryNameTr : listing.subcategoryNameEn 
@@ -113,6 +115,10 @@ function ListingDetailPage() {
             <h1 className="font-heading text-[28px] font-bold leading-[1.15] tracking-[-0.5px] text-balance">
               {listing.title}
             </h1>
+
+            {agreedPrice < listing.price && (
+              <p className="font-medium text-primary">{t('messages.agreedPrice', { price: formatPrice(agreedPrice) })}</p>
+            )}
 
             <p className="font-heading text-4xl font-bold text-primary tabular-nums">
               {formatPrice(listing.price)}

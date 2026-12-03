@@ -9,7 +9,7 @@ import { canApproveListing, canRejectListing } from '../utils/listingStatus'
 import { canChangeUserStatus } from '../utils/userRules'
 import { canApproveOrder, canCancelOrder } from '../utils/orderRules'
 import { seedData } from '../data/seed'
-import { answerOffer, markConversationRead, sendMessage, sendOffer } from './conversations'
+import { answerOffer, markConversationRead, sendMessage, sendOffer, getOrderPrice } from './conversations'
 
 function addNotification(
   notifications: AppNotification[],
@@ -101,7 +101,7 @@ export function appReducer(state: AppData, action: AppAction): AppData {
         buyerId: action.buyerId,
         sellerId: listing.ownerId,
         delivery: action.delivery,
-        price: listing.price,
+        price: getOrderPrice(state, listing, action.buyerId),
         status: 'pending',
         createdDate: action.date,
         updatedDate: action.date,
