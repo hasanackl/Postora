@@ -178,6 +178,13 @@ export const en = {
     start: 'Write the first message.',
     placeholder: 'Write a message',
     send: 'Send',
+    makeOffer: 'Make an offer',
+    listingPrice: 'Listing price: {{price}}',
+    offerPrice: 'Your offer (TL)',
+    sendOffer: 'Send offer',
+    accept: 'Accept',
+    reject: 'Reject',
+    counterOffer: 'Counter offer',
     offer: 'Offer: {{price}}',
     offerStatus: {
       pending: 'Waiting for an answer',
@@ -202,6 +209,9 @@ export const en = {
       orderReceived: 'You received an order for "{{title}}"',
       orderApproved: 'The order for "{{title}}" was approved',
       orderCancelled: 'The order for "{{title}}" was cancelled',
+      offerReceived: 'New offer for "{{title}}"',
+      offerAccepted: 'Your offer was accepted: "{{title}}"',
+      offerRejected: 'Your offer was rejected: "{{title}}"',
     },
   },
   profile: {
@@ -542,6 +552,9 @@ export const en = {
     text: "You don't have permission to view this page.",
   },
   toast: {
+    offerSent: 'Your offer was sent.',
+    offerAccepted: 'You accepted the offer.',
+    offerRejected: 'You rejected the offer.',
     close: 'Close notification',
     loggedIn: 'You are logged in.',
     favoriteAdded: 'Added to favorites.',
@@ -566,6 +579,7 @@ export const en = {
     dataReset: 'Data was reset to the demo data.',
   },
   validation: {
+    offerPrice: 'The offer must be lower than the listing price, and at least half of it.',
     required: 'This field is required.',
     fullName: 'Full name must be at least 3 characters.',
     email: 'Enter a valid email address.',

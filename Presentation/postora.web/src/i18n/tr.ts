@@ -180,6 +180,13 @@ export const tr: typeof en = {
     start: 'İlk mesajı sen yaz.',
     placeholder: 'Mesaj yaz',
     send: 'Gönder',
+    makeOffer: 'Teklif ver',
+    listingPrice: 'İlan fiyatı: {{price}}',
+    offerPrice: 'Teklifin (TL)',
+    sendOffer: 'Teklifi gönder',
+    accept: 'Kabul et',
+    reject: 'Reddet',
+    counterOffer: 'Karşı teklif',
     offer: 'Teklif: {{price}}',
     offerStatus: {
       pending: 'Cevap bekliyor',
@@ -204,6 +211,9 @@ export const tr: typeof en = {
       orderReceived: 'İlanına sipariş geldi: "{{title}}"',
       orderApproved: '"{{title}}" siparişi onaylandı',
       orderCancelled: '"{{title}}" siparişi iptal edildi',
+      offerReceived: 'Yeni teklif geldi: "{{title}}"',
+      offerAccepted: 'Teklifin kabul edildi: "{{title}}"',
+      offerRejected: 'Teklifin reddedildi: "{{title}}"',
     },
   },
   profile: {
@@ -544,6 +554,9 @@ export const tr: typeof en = {
     text: 'Bu sayfayı görüntülemek için gerekli yetkiye sahip değilsin.',
   },
   toast: {
+    offerSent: 'Teklifin gönderildi.',
+    offerAccepted: 'Teklifi kabul ettin.',
+    offerRejected: 'Teklifi reddettin.',
     close: 'Bildirimi kapat',
     loggedIn: 'Giriş yapıldı.',
     favoriteAdded: 'Favorilere eklendi.',
@@ -568,6 +581,7 @@ export const tr: typeof en = {
     dataReset: 'Veriler demo verisine sıfırlandı.',
   },
   validation: {
+    offerPrice: 'Teklif, ilan fiyatından düşük olmalı ve yarısının altına inmemeli.',
     required: 'Bu alan zorunlu.',
     fullName: 'Ad soyad en az 3 karakter olmalı.',
     email: 'Geçerli bir e-posta adresi gir.',

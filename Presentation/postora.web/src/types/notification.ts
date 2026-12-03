@@ -4,6 +4,9 @@ export type NotificationType =
   | 'orderReceived'
   | 'orderApproved'
   | 'orderCancelled'
+  | 'offerReceived'
+  | 'offerAccepted'
+  | 'offerRejected'
 
 export type AppNotification = {
   id: number
@@ -11,6 +14,7 @@ export type AppNotification = {
   type: NotificationType
   listingId: number
   orderId?: number
+  buyerId?: number
   note?: string
   isRead: boolean
   createdDate: string

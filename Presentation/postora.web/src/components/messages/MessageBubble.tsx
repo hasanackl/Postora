@@ -2,13 +2,15 @@ import { useTranslation } from 'react-i18next'
 import type { Message } from '../../types/conversation'
 import { formatPrice } from '../../utils/formatPrice'
 import { formatDateTime } from '../../utils/date'
+import type { ReactNode } from 'react'
 
 type MessageBubbleProps = {
   message: Message
   isMine: boolean
+  children?: ReactNode
 }
 
-function MessageBubble({ message, isMine }: MessageBubbleProps) {
+function MessageBubble({ message, isMine, children }: MessageBubbleProps) {
   const { t, i18n } = useTranslation()
   const { offer } = message
 
@@ -18,6 +20,7 @@ function MessageBubble({ message, isMine }: MessageBubbleProps) {
         <div className="px-4 py-3 rounded-2xl border border-line bg-sand text-primary-dark">
           <p className="font-heading text-lg font-bold">{t('messages.offer', { price: formatPrice(offer.price) })}</p>
           <p className="text-sm">{t(`messages.offerStatus.${offer.status}`)}</p>
+          {children}
         </div>
       ) : (
         <p

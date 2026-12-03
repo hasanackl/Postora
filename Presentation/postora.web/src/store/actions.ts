@@ -25,6 +25,6 @@ export type AppAction =
   | { type: 'category/orderToggled'; categoryId: number; allowsOrder: boolean }
   | { type: 'message/sent'; message: NewMessage }
   | { type: 'offer/sent'; message: NewMessage; price: number }
-  | { type: 'offer/answered'; messageId: number; userId: number; status: 'accepted' | 'rejected' }
+  | { type: 'offer/answered'; messageId: number; userId: number; status: 'accepted' | 'rejected'; date: string }
   | { type: 'conversation/read'; conversationId: number; userId: number }
   | { type: 'data/reset' }

@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faComments } from '@fortawesome/free-regular-svg-icons'
+import { faTag } from '@fortawesome/free-solid-svg-icons'
 import { useAuth } from '../../hooks/useAuth'
 import { useCan } from '../../hooks/useCan'
 import type { Listing } from '../../types/listing'
@@ -25,15 +26,24 @@ function MessageSellerButton({ listing }: MessageSellerButtonProps) {
     return null
   }
 
+  const link = user ? `/messages/${listing.id}/${user.id}` : '/login'
+  const loginState = { from: location.pathname }
+
   return (
-    <Link
-      to={user ? `/messages/${listing.id}/${user.id}` : '/login'}
-      state={user ? undefined : { from: location.pathname }}
-      className={getButtonClass('secondary', 'lg', true)}
-    >
-      <FontAwesomeIcon icon={faComments} />
-      {t('listingDetail.messageSeller')}
-    </Link>
+    <>
+      <Link
+        to={link}
+        state={user ? { openOffer: true } : loginState}
+        className={getButtonClass('secondary', 'lg', true)}
+      >
+        <FontAwesomeIcon icon={faTag} />
+        {t('messages.makeOffer')}
+      </Link>
+      <Link to={link} state={user ? undefined : loginState} className={getButtonClass('secondary', 'lg', true)}>
+        <FontAwesomeIcon icon={faComments} />
+        {t('listingDetail.messageSeller')}
+      </Link>
+    </>
   )
 }
 

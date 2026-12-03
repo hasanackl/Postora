@@ -302,8 +302,8 @@ export function appReducer(state: AppData, action: AppAction): AppData {
       return sendOffer(state, action.message, action.price)
 
     case 'offer/answered':
-      return answerOffer(state, action.messageId, action.userId, action.status)
-
+      return answerOffer(state, action.messageId, action.userId, action.status, action.date)
+    
     case 'conversation/read':
       return markConversationRead(state, action.conversationId, action.userId)
 

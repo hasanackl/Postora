@@ -185,6 +185,8 @@ export function selectNotifications(data: AppData, userId: number): Notification
         link = `/listings/${notification.listingId}`
       } else if (notification.type === 'listingRejected') {
         link = listing && canEditListing(listing) ? `/my-listings/${listing.id}/edit` : '/my-listings'
+      } else if (notification.buyerId) {
+        link = `/messages/${notification.listingId}/${notification.buyerId}`
       } else {
         link = order && order.sellerId === userId ? '/orders?tab=sales' : '/orders'
       }

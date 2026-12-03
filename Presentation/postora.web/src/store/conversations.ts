@@ -2,6 +2,8 @@ import type { AppData } from '../types/appData'
 import type { Conversation, Message, NewMessage, Offer, OfferStatus } from '../types/conversation'
 import { nextId } from '../utils/nextId'
 import { canAnswerOffer, canSendOffer, isValidOfferPrice } from '../utils/offerRules'
+import type { NotificationType } from '../types/notification'
+import { formatPrice } from '../utils/formatPrice'
 
 export function findConversation(data: AppData, listingId: number, buyerId: number) {
   return data.conversations.find((item) => item.listingId === listingId && item.buyerId === buyerId)
@@ -9,6 +11,34 @@ export function findConversation(data: AppData, listingId: number, buyerId: numb
 
 function setOfferStatus(message: Message, status: OfferStatus): Message {
   return message.offer ? { ...message, offer: { ...message.offer, status } } : message
+}
+
+function notifyOffer(
+  state: AppData,
+  type: NotificationType,
+  conversation: Conversation,
+  senderId: number,
+  price: number,
+  date: string,
+): AppData {
+  const { listingId, buyerId, sellerId } = conversation
+
+  return {
+    ...state,
+    notifications: [
+      ...state.notifications,
+      {
+        id: nextId(state.notifications),
+        userId: senderId === buyerId ? sellerId : buyerId,
+        type,
+        listingId,
+        buyerId,
+        note: formatPrice(price),
+        isRead: false,
+        createdDate: date,
+      },
+    ],
+  }
 }
 
 export function sendMessage(state: AppData, newMessage: NewMessage, offer?: Offer): AppData {
@@ -45,7 +75,7 @@ export function sendMessage(state: AppData, newMessage: NewMessage, offer?: Offe
 }
 
 export function sendOffer(state: AppData, newMessage: NewMessage, price: number): AppData {
-  const { listingId, buyerId, senderId } = newMessage
+  const { listingId, buyerId, senderId, date } = newMessage
   const listing = state.listings.find((item) => item.id === listingId)
   const conversation = findConversation(state, listingId, buyerId)
   const messages = state.messages.filter((item) => item.conversationId === conversation?.id)
@@ -53,16 +83,20 @@ export function sendOffer(state: AppData, newMessage: NewMessage, price: number)
   if (listing?.status !== 'approved' || !isValidOfferPrice(price, listing.price)) return state
   if (!canSendOffer(messages, senderId)) return state
 
-  const nextState = sendMessage(state, newMessage, { price, status: 'pending' })
+  const sentState = sendMessage(state, newMessage, { price, status: 'pending' })
+  const sentConversation = findConversation(sentState, listingId, buyerId)
+  if (!sentConversation) return state
 
-  return {
-    ...nextState,
-    messages: nextState.messages.map((item) =>
-      item.conversationId === conversation?.id && canAnswerOffer(item, senderId)
+  const nextState = {
+    ...sentState,
+    messages: sentState.messages.map((item) =>
+      item.conversationId === sentConversation.id && canAnswerOffer(item, senderId)
         ? setOfferStatus(item, 'countered')
         : item,
     ),
   }
+
+  return notifyOffer(nextState, 'offerReceived', sentConversation, senderId, price, date)
 }
 
 export function answerOffer(
@@ -70,14 +104,22 @@ export function answerOffer(
   messageId: number,
   userId: number,
   status: 'accepted' | 'rejected',
+  date: string,
 ): AppData {
   const message = state.messages.find((item) => item.id === messageId)
-  if (!message || !canAnswerOffer(message, userId)) return state
+  const conversation = state.conversations.find((item) => item.id === message?.conversationId)
+  const listing = state.listings.find((item) => item.id === conversation?.listingId)
 
-  return {
+  if (!message?.offer || !conversation || listing?.status !== 'approved') return state
+  if (!canAnswerOffer(message, userId)) return state
+
+  const nextState = {
     ...state,
     messages: state.messages.map((item) => (item.id === messageId ? setOfferStatus(item, status) : item)),
   }
+  const type = status === 'accepted' ? 'offerAccepted' : 'offerRejected'
+
+  return notifyOffer(nextState, type, conversation, userId, message.offer.price, date)
 }
 
 export function markConversationRead(state: AppData, conversationId: number, userId: number): AppData {

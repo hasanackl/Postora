@@ -5,7 +5,7 @@ export function getMinOfferPrice(listingPrice: number) {
 }
 
 export function isValidOfferPrice(price: number, listingPrice: number) {
-  return price >= getMinOfferPrice(listingPrice) && price < listingPrice
+  return Number.isInteger(price) && price >= getMinOfferPrice(listingPrice) && price < listingPrice
 }
 
 export function canSendOffer(messages: Message[], userId: number) {
