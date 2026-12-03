@@ -3,7 +3,7 @@ import type { UserRole } from '../types/user'
 
 export const ROLE_PERMISSIONS: Record<UserRole, Permission[]> = {
   user: ['userPanel:access', 'listing:create', 'favorite:manage', 'order:create'],
-  admin: ['adminPanel:access', 'listing:moderate', 'user:manage', 'order:manage', 'report:view'],
+  admin: ['adminPanel:access', 'listing:moderate', 'user:manage', 'order:manage', 'report:view', 'settings:manage'],
 }
 
 export const ROLE_HOME_PATH: Record<UserRole, string> = {

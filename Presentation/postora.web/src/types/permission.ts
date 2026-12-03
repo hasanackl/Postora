@@ -8,3 +8,4 @@ export type Permission =
   | 'user:manage'
   | 'order:manage'
   | 'report:view'
+  | 'settings:manage'

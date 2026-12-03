@@ -8,6 +8,7 @@ import type { AuditLog } from '../types/auditLog'
 import { canApproveListing, canRejectListing } from '../utils/listingStatus'
 import { canChangeUserStatus } from '../utils/userRules'
 import { canApproveOrder, canCancelOrder } from '../utils/orderRules'
+import { seedData } from '../data/seed'
 
 function addNotification(
   notifications: AppNotification[],
@@ -284,6 +285,17 @@ export function appReducer(state: AppData, action: AppAction): AppData {
         }),
       }
     }
+
+    case 'category/orderToggled':
+      return {
+        ...state,
+        categories: state.categories.map((category) =>
+          category.id === action.categoryId ? { ...category, allowsOrder: action.allowsOrder } : category,
+        ),
+      }
+
+    case 'data/reset':
+      return structuredClone(seedData)
 
     case 'favorite/added': {
       const exists = state.favorites.some(

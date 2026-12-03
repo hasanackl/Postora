@@ -21,3 +21,5 @@ export type AppAction =
   | { type: 'user/statusChanged'; userId: number; adminId: number; isActive: boolean; date: string }
   | { type: 'order/approved'; orderId: number; adminId: number; date: string }
   | { type: 'order/cancelledByAdmin'; orderId: number; adminId: number; reason: string; date: string }
+  | { type: 'category/orderToggled'; categoryId: number; allowsOrder: boolean }
+  | { type: 'data/reset' }
