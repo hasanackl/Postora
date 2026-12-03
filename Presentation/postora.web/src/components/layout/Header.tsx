@@ -2,13 +2,14 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faBars, faPlus, faRightFromBracket } from '@fortawesome/free-solid-svg-icons'
-import { faHeart, faUser, faBell } from '@fortawesome/free-regular-svg-icons'
+import { faHeart, faUser, faBell, faComments } from '@fortawesome/free-regular-svg-icons'
 import { useAuth } from '../../hooks/useAuth'
 import HeaderSearch from './HeaderSearch'
 import { useCan } from '../../hooks/useCan'
 import { ROLE_LABEL_KEYS } from '../../constants/access'
 import { useAppData } from '../../hooks/useAppData'
 import { selectUnreadNotificationCount } from '../../store/selectors'
+import { selectUnreadMessageCount } from '../../store/conversationSelectors'
 
 type HeaderProps = {
   onMenuClick: () => void
@@ -27,6 +28,7 @@ function Header({ onMenuClick }: HeaderProps) {
   const { data } = useAppData()
   const showNotifications = user !== null && can('userPanel:access')
   const unreadCount = user ? selectUnreadNotificationCount(data, user.id) : 0
+  const unreadMessageCount = user ? selectUnreadMessageCount(data, user.id) : 0
 
   return (
     <header className="bg-white border-b border-line">
@@ -35,9 +37,12 @@ function Header({ onMenuClick }: HeaderProps) {
         <button
           onClick={onMenuClick}
           aria-label={t('header.openMenu')}
-          className="order-1 w-11 h-11 flex items-center justify-center rounded-xl border border-line text-lg text-primary-dark"
+          className="relative order-1 w-11 h-11 flex items-center justify-center rounded-xl border border-line text-lg text-primary-dark"
         >
           <FontAwesomeIcon icon={faBars} />
+          {unreadMessageCount > 0 && (
+            <span aria-hidden="true" className="sm:hidden absolute -top-1 -right-1 w-3 h-3 rounded-full bg-accent" />
+          )}
         </button>
 
         <Link to="/" className="order-2 flex items-center gap-2.5">
@@ -64,6 +69,24 @@ function Header({ onMenuClick }: HeaderProps) {
               EN
             </button>
           </div>
+
+          {showNotifications && (
+            <Link
+              to="/messages"
+              aria-label={t('header.messages', { count: unreadMessageCount })}
+              className="relative w-11 h-11 hidden sm:flex items-center justify-center rounded-xl text-lg text-primary-dark"
+            >
+              <FontAwesomeIcon icon={faComments} />
+              {unreadMessageCount > 0 && (
+                <span
+                  aria-hidden="true"
+                  className="absolute top-1 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-accent text-white text-[11px] font-bold grid place-items-center"
+                >
+                  {unreadMessageCount > 9 ? '9+' : unreadMessageCount}
+                </span>
+              )}
+            </Link>
+          )}
 
           {showNotifications && (
             <Link
@@ -95,7 +118,7 @@ function Header({ onMenuClick }: HeaderProps) {
 
           {user ? (
             <>
-              <div className="hidden md:flex flex-col items-end leading-tight">
+              <div className="hidden lg:flex flex-col items-end leading-tight">
                 <span className="font-medium">{user.fullName}</span>
                 <span className="text-xs text-muted">{t(ROLE_LABEL_KEYS[user.role])}</span>
               </div>              

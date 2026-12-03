@@ -1,0 +1,40 @@
+import { Link, useLocation } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faComments } from '@fortawesome/free-regular-svg-icons'
+import { useAuth } from '../../hooks/useAuth'
+import { useCan } from '../../hooks/useCan'
+import type { Listing } from '../../types/listing'
+import { getButtonClass } from '../../constants/buttonStyles'
+
+type MessageSellerButtonProps = {
+  listing: Listing
+}
+
+function MessageSellerButton({ listing }: MessageSellerButtonProps) {
+  const { t } = useTranslation()
+  const { user } = useAuth()
+  const can = useCan()
+  const location = useLocation()
+
+  if (listing.status !== 'approved' || listing.ownerId === user?.id) {
+    return null
+  }
+
+  if (user && !can('userPanel:access')) {
+    return null
+  }
+
+  return (
+    <Link
+      to={user ? `/messages/${listing.id}/${user.id}` : '/login'}
+      state={user ? undefined : { from: location.pathname }}
+      className={getButtonClass('secondary', 'lg', true)}
+    >
+      <FontAwesomeIcon icon={faComments} />
+      {t('listingDetail.messageSeller')}
+    </Link>
+  )
+}
+
+export default MessageSellerButton

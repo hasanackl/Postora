@@ -1,3 +1,5 @@
+import type { Listing } from './listing'
+
 export type Conversation = {
   id: number
   listingId: number
@@ -29,4 +31,12 @@ export type NewMessage = {
   senderId: number
   text: string
   date: string
+}
+
+export type ConversationView = Conversation & {
+  listing?: Listing
+  categoryIcon: string
+  otherPartyName: string
+  messages: Message[]
+  unreadCount: number
 }

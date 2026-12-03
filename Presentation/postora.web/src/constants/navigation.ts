@@ -10,7 +10,7 @@ import {
   faClockRotateLeft,
   faGear,
 } from '@fortawesome/free-solid-svg-icons'
-import { faHeart, faBell, faUser } from '@fortawesome/free-regular-svg-icons'
+import { faHeart, faBell, faUser, faComments } from '@fortawesome/free-regular-svg-icons'
 
 export type NavItem = {
   to: string
@@ -25,6 +25,7 @@ export const USER_NAV_ITEMS: NavItem[] = [
   { to: '/my-listings', labelKey: 'userNav.myListings', icon: faList, end: true },
   { to: '/favorites', labelKey: 'userNav.favorites', icon: faHeart },
   { to: '/orders', labelKey: 'userNav.orders', icon: faBoxOpen },
+  { to: '/messages', labelKey: 'userNav.messages', icon: faComments },
   { to: '/notifications', labelKey: 'userNav.notifications', icon: faBell },
   { to: '/profile', labelKey: 'userNav.profile', icon: faUser },
 ]

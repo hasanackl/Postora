@@ -27,6 +27,8 @@ import AdminOrdersPage from './pages/admin/AdminOrdersPage'
 import AdminReportsPage from './pages/admin/AdminReportsPage'
 import AdminAuditLogPage from './pages/admin/AdminAuditLogPage'
 import AdminSettingsPage from './pages/admin/AdminSettingsPage'
+import MessagesPage from './pages/user/MessagesPage'
+import ConversationPage from './pages/user/ConversationPage'
 
 function App() {
   return (
@@ -52,6 +54,8 @@ function App() {
               <Route path="/my-listings" element={<MyListingsPage />} />
               <Route path="/favorites" element={<FavoritesPage />} />
               <Route path="/orders" element={<OrdersPage />} />
+              <Route path="/messages" element={<MessagesPage />} />
+              <Route path="/messages/:listingId/:buyerId" element={<ConversationPage />} />
               <Route path="/notifications" element={<NotificationsPage />} />
               <Route path="/profile" element={<ProfilePage />} />
             </Route>

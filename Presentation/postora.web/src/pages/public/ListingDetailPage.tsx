@@ -19,6 +19,7 @@ import { useAuth } from '../../hooks/useAuth'
 import StatusBadge from '../../components/common/StatusBadge'
 import OrderButton from '../../components/listing/OrderButton'
 import ContactSellerButton from '../../components/listing/ContactSellerButton'
+import MessageSellerButton from '../../components/listing/MessageSellerButton'
 
 const SIMILAR_COUNT = 4
 
@@ -141,6 +142,7 @@ function ListingDetailPage() {
             ) : (
               <ContactSellerButton ownerId={listing.ownerId} phone={listing.sellerPhone} />
             )}
+            <MessageSellerButton listing={listing} />
             <FavoriteButton listingId={listing.id} variant="full" />
           </div>
 

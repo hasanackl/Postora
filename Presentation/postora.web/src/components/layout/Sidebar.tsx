@@ -15,6 +15,8 @@ import { getInitials } from '../../utils/getInitials'
 import { useCan } from '../../hooks/useCan'
 import { ROLE_LABEL_KEYS } from '../../constants/access'
 import { ADMIN_NAV_ITEMS, USER_NAV_ITEMS, type NavItem } from '../../constants/navigation'
+import { useAppData } from '../../hooks/useAppData'
+import { selectUnreadMessageCount } from '../../store/conversationSelectors'
 
 type SidebarProps = {
   isOpen: boolean
@@ -33,6 +35,8 @@ function Sidebar({ isOpen, onClose }: SidebarProps) {
   const { user, logout } = useAuth()
   const can = useCan()
   const showUserLinks = !user || can('userPanel:access')
+  const { data } = useAppData()
+  const unreadMessageCount = user ? selectUnreadMessageCount(data, user.id) : 0
 
   function handleLogout() {
     logout()
@@ -50,6 +54,11 @@ function Sidebar({ isOpen, onClose }: SidebarProps) {
       >
         <FontAwesomeIcon icon={item.icon} className={iconClass} />
         {t(item.labelKey)}
+        {item.to === '/messages' && unreadMessageCount > 0 && (
+          <span className="ml-auto min-w-5 h-5 px-1.5 rounded-full bg-accent text-white text-xs font-bold grid place-items-center">
+            {unreadMessageCount}
+          </span>
+        )}
       </NavLink>
     ))
   }

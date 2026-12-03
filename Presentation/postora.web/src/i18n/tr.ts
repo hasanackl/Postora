@@ -14,6 +14,7 @@ export const tr: typeof en = {
     notifications_zero: 'Bildirimler',
     notifications_one: 'Bildirimler, {{count}} okunmamış',
     notifications_other: 'Bildirimler, {{count}} okunmamış',
+    messages: 'Mesajlar, {{count}} okunmamış',
   },
   sidebar: {
     mainMenu: 'Ana menü',
@@ -48,6 +49,7 @@ export const tr: typeof en = {
     orders: 'Siparişlerim',
     notifications: 'Bildirimler',
     profile: 'Profil',
+    messages: 'Mesajlarım',
   },
   dashboard: {
     title: 'Genel bakış',
@@ -166,6 +168,25 @@ export const tr: typeof en = {
   delivery: {
     shipping: 'Kargo',
     pickup: 'Elden teslim',
+  },
+  messages: {
+    title: 'Mesajlarım',
+    subtitle: 'Alıcı ve satıcılarla konuşmaların.',
+    empty: 'Henüz mesajın yok.',
+    emptyText: 'Bir ilanda "Mesaj gönder" butonuna basarak satıcıyla konuşabilirsin.',
+    notFound: 'Bu konuşma bulunamadı.',
+    deletedListing: 'Bu ilan silinmiş.',
+    history: 'Mesaj geçmişi',
+    start: 'İlk mesajı sen yaz.',
+    placeholder: 'Mesaj yaz',
+    send: 'Gönder',
+    offer: 'Teklif: {{price}}',
+    offerStatus: {
+      pending: 'Cevap bekliyor',
+      accepted: 'Kabul edildi',
+      rejected: 'Reddedildi',
+      countered: 'Karşı teklif verildi',
+    },
   },
   notifications: {
     title: 'Bildirimler',
@@ -409,6 +430,7 @@ export const tr: typeof en = {
     callSeller: 'Satıcıyı ara',
     loginToSeePhone: 'Telefon numarasını görmek için giriş yap.',
     yourListing: 'Bu senin ilanın.',
+    messageSeller: 'Mesaj gönder',
   },
   gallery: {
     label: 'Fotoğraf galerisi',

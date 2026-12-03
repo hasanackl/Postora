@@ -12,6 +12,7 @@ export const en = {
     notifications_zero: 'Notifications',
     notifications_one: 'Notifications, {{count}} unread',
     notifications_other: 'Notifications, {{count}} unread',
+    messages: 'Messages, {{count}} unread',
   },
   sidebar: {
     mainMenu: 'Main menu',
@@ -46,6 +47,7 @@ export const en = {
     orders: 'My orders',
     notifications: 'Notifications',
     profile: 'Profile',
+    messages: 'My messages',
   },
   dashboard: {
     title: 'Overview',
@@ -164,6 +166,25 @@ export const en = {
   delivery: {
     shipping: 'Shipping',
     pickup: 'Hand delivery',
+  },
+  messages: {
+    title: 'My messages',
+    subtitle: 'Your conversations with buyers and sellers.',
+    empty: 'You have no messages yet.',
+    emptyText: 'Use the "Send message" button on a listing to talk to the seller.',
+    notFound: 'This conversation was not found.',
+    deletedListing: 'This listing was deleted.',
+    history: 'Message history',
+    start: 'Write the first message.',
+    placeholder: 'Write a message',
+    send: 'Send',
+    offer: 'Offer: {{price}}',
+    offerStatus: {
+      pending: 'Waiting for an answer',
+      accepted: 'Accepted',
+      rejected: 'Rejected',
+      countered: 'Counter offer made',
+    },
   },
   notifications: {
     title: 'Notifications',
@@ -407,6 +428,7 @@ export const en = {
     callSeller: 'Call the seller',
     loginToSeePhone: 'Log in to see the phone number.',
     yourListing: 'This is your listing.',
+    messageSeller: 'Send message',
   },
   gallery: {
     label: 'Photo gallery',
