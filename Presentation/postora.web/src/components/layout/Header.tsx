@@ -44,7 +44,7 @@ function Header({ onMenuClick }: HeaderProps) {
           <span className="w-[38px] h-[38px] flex items-center justify-center rounded-[11px] bg-primary text-sand font-heading text-[22px] font-bold outline-2 outline-dashed outline-primary outline-offset-3">
             p
           </span>
-          <span className="hidden sm:inline font-heading text-2xl font-bold text-primary-dark">postora</span>
+          <span className="hidden min-[360px]:inline font-heading text-2xl font-bold text-primary-dark">postora</span>
         </Link>
 
         <HeaderSearch key={currentQuery} initialQuery={currentQuery} />
@@ -64,14 +64,6 @@ function Header({ onMenuClick }: HeaderProps) {
               EN
             </button>
           </div>
-
-          <button
-            onClick={() => i18n.changeLanguage(isTr ? 'en' : 'tr')}
-            aria-label={t('header.switchLanguage')}
-            className="md:hidden w-11 h-11 flex items-center justify-center rounded-xl border border-line text-[13px] font-medium text-primary-dark"
-          >
-            {isTr ? 'EN' : 'TR'}
-          </button>
 
           {showNotifications && (
             <Link
@@ -112,7 +104,7 @@ function Header({ onMenuClick }: HeaderProps) {
                 onClick={logout}
                 aria-label={t('header.logout')}
                 title={t('header.logout')}
-                className="w-11 h-11 hidden sm:flex items-center justify-center rounded-xl border border-line text-lg text-primary-dark"
+                className={`w-11 h-11 ${showNotifications ? 'hidden sm:flex' : 'flex'} items-center justify-center rounded-xl border border-line text-lg text-primary-dark`}
               >
                 <FontAwesomeIcon icon={faRightFromBracket} />
               </button>

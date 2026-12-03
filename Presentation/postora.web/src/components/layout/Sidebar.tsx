@@ -1,25 +1,20 @@
-import { Link } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
   faXmark,
   faHouse,
   faTableCellsLarge,
-  faPlus,
-  faList,
-  faBoxOpen,
-  faShieldHalved,
   faCircleQuestion,
   faEnvelope,
   faGlobe,
   faRightFromBracket,
-  faGauge,
 } from '@fortawesome/free-solid-svg-icons'
-import { faHeart, faBell, faUser } from '@fortawesome/free-regular-svg-icons'
 import { useAuth } from '../../hooks/useAuth'
 import { getInitials } from '../../utils/getInitials'
 import { useCan } from '../../hooks/useCan'
 import { ROLE_LABEL_KEYS } from '../../constants/access'
+import { ADMIN_NAV_ITEMS, USER_NAV_ITEMS, type NavItem } from '../../constants/navigation'
 
 type SidebarProps = {
   isOpen: boolean
@@ -42,6 +37,21 @@ function Sidebar({ isOpen, onClose }: SidebarProps) {
   function handleLogout() {
     logout()
     onClose()
+  }
+
+  function renderNavItems(items: NavItem[]) {
+    return items.map((item) => (
+      <NavLink
+        key={item.to}
+        to={item.to}
+        end={item.end}
+        onClick={onClose}
+        className={({ isActive }) => `${linkClass} ${isActive ? 'bg-mint text-primary-dark' : ''}`}
+      >
+        <FontAwesomeIcon icon={item.icon} className={iconClass} />
+        {t(item.labelKey)}
+      </NavLink>
+    ))
   }
 
   return (
@@ -124,44 +134,15 @@ function Sidebar({ isOpen, onClose }: SidebarProps) {
           {showUserLinks && (
             <>
               <p className={labelClass}>{t('sidebar.account')}</p>
-              <Link to="/dashboard" onClick={onClose} className={linkClass}>
-                <FontAwesomeIcon icon={faGauge} className={iconClass} />
-                {t('userNav.dashboard')}
-              </Link>
-              {(!user || can('listing:create')) && (
-                <Link to="/my-listings/new" onClick={onClose} className={linkClass}>
-                  <FontAwesomeIcon icon={faPlus} className={iconClass} />
-                  {t('sidebar.postListing')}
-                </Link>
-              )}
-              <Link to="/my-listings" onClick={onClose} className={linkClass}>
-                <FontAwesomeIcon icon={faList} className={iconClass} />
-                {t('sidebar.myListings')}
-              </Link>
-              <Link to="/favorites" onClick={onClose} className={linkClass}>
-                <FontAwesomeIcon icon={faHeart} className={iconClass} />
-                {t('sidebar.favorites')}
-              </Link>
-              <Link to="/orders" onClick={onClose} className={linkClass}>
-                <FontAwesomeIcon icon={faBoxOpen} className={iconClass} />
-                {t('sidebar.orders')}
-              </Link>
-              <Link to="/notifications" onClick={onClose} className={linkClass}>
-                <FontAwesomeIcon icon={faBell} className={iconClass} />
-                {t('userNav.notifications')}
-              </Link>
-              <Link to="/profile" onClick={onClose} className={linkClass}>
-                <FontAwesomeIcon icon={faUser} className={iconClass} />
-                {t('userNav.profile')}
-              </Link>
+              {renderNavItems(USER_NAV_ITEMS)}
             </>
           )}
 
           {can('adminPanel:access') && (
-            <Link to="/admin" onClick={onClose} className={linkClass}>
-              <FontAwesomeIcon icon={faShieldHalved} className={iconClass} />
-              {t('sidebar.adminPanel')}
-            </Link>
+            <>
+              <p className={labelClass}>{t('sidebar.adminPanel')}</p>
+              {renderNavItems(ADMIN_NAV_ITEMS)}
+            </>
           )}
 
           <p className={labelClass}>{t('sidebar.support')}</p>

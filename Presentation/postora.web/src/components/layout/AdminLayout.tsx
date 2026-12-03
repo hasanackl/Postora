@@ -8,7 +8,7 @@ function AdminLayout() {
 
   return (
     <div className="page-container pt-7 pb-14 flex flex-col lg:flex-row gap-6">
-      <aside className="lg:w-60 shrink-0">
+      <aside className="hidden lg:block w-60 shrink-0">
         <div className="bg-white border border-line rounded-2xl p-2 lg:sticky lg:top-4">
           <PanelNav items={ADMIN_NAV_ITEMS} label={t('adminNav.label')} />
         </div>
