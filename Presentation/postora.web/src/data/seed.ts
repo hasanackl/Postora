@@ -122,4 +122,18 @@ export const seedData: AppData = {
     { id: 6, actorId: 2, action: 'orderApproved', targetType: 'order', targetId: 2, createdDate: daysAgo(1) },
     { id: 7, actorId: 2, action: 'userDeactivated', targetType: 'user', targetId: 4, createdDate: daysAgo(3) },
   ],
+
+    conversations: [
+    { id: 1, listingId: 5, buyerId: 1, sellerId: 3, createdDate: daysAgo(2) },
+    { id: 2, listingId: 17, buyerId: 3, sellerId: 1, createdDate: daysAgo(1) },
+  ],
+
+  messages: [
+    { id: 1, conversationId: 1, senderId: 1, text: 'Merhaba, bisiklet hâlâ satılık mı?', isRead: true, createdDate: daysAgo(2) },
+    { id: 2, conversationId: 1, senderId: 3, text: 'Merhaba, evet satılık.', isRead: true, createdDate: daysAgo(1.9) },
+    { id: 3, conversationId: 1, senderId: 1, text: '', offer: { price: 16000, status: 'countered' }, isRead: true, createdDate: daysAgo(1.8) },
+    { id: 4, conversationId: 1, senderId: 3, text: '', offer: { price: 17500, status: 'pending' }, isRead: false, createdDate: daysAgo(1.7) },
+    { id: 5, conversationId: 2, senderId: 3, text: 'Kargo ile gönderiyor musunuz?', isRead: false, createdDate: daysAgo(1) },
+    { id: 6, conversationId: 2, senderId: 3, text: '', offer: { price: 19000, status: 'pending' }, isRead: false, createdDate: daysAgo(0.9) },
+  ],
 }

@@ -1,0 +1,32 @@
+export type Conversation = {
+  id: number
+  listingId: number
+  buyerId: number
+  sellerId: number
+  createdDate: string
+}
+
+export type OfferStatus = 'pending' | 'accepted' | 'rejected' | 'countered'
+
+export type Offer = {
+  price: number
+  status: OfferStatus
+}
+
+export type Message = {
+  id: number
+  conversationId: number
+  senderId: number
+  text: string
+  offer?: Offer
+  isRead: boolean
+  createdDate: string
+}
+
+export type NewMessage = {
+  listingId: number
+  buyerId: number
+  senderId: number
+  text: string
+  date: string
+}

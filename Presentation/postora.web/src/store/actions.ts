@@ -1,6 +1,7 @@
 import type { StoredUser, ProfileInput } from '../types/user'
 import type { Listing } from '../types/listing'
 import type { OrderDelivery } from '../types/order'
+import type { NewMessage } from '../types/conversation'
 
 export type AppAction =
   | { type: 'user/registered'; user: StoredUser }
@@ -22,4 +23,8 @@ export type AppAction =
   | { type: 'order/approved'; orderId: number; adminId: number; date: string }
   | { type: 'order/cancelledByAdmin'; orderId: number; adminId: number; reason: string; date: string }
   | { type: 'category/orderToggled'; categoryId: number; allowsOrder: boolean }
+  | { type: 'message/sent'; message: NewMessage }
+  | { type: 'offer/sent'; message: NewMessage; price: number }
+  | { type: 'offer/answered'; messageId: number; userId: number; status: 'accepted' | 'rejected' }
+  | { type: 'conversation/read'; conversationId: number; userId: number }
   | { type: 'data/reset' }

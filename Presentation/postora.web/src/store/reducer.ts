@@ -9,6 +9,7 @@ import { canApproveListing, canRejectListing } from '../utils/listingStatus'
 import { canChangeUserStatus } from '../utils/userRules'
 import { canApproveOrder, canCancelOrder } from '../utils/orderRules'
 import { seedData } from '../data/seed'
+import { answerOffer, markConversationRead, sendMessage, sendOffer } from './conversations'
 
 function addNotification(
   notifications: AppNotification[],
@@ -293,6 +294,18 @@ export function appReducer(state: AppData, action: AppAction): AppData {
           category.id === action.categoryId ? { ...category, allowsOrder: action.allowsOrder } : category,
         ),
       }
+
+    case 'message/sent':
+      return sendMessage(state, action.message)
+
+    case 'offer/sent':
+      return sendOffer(state, action.message, action.price)
+
+    case 'offer/answered':
+      return answerOffer(state, action.messageId, action.userId, action.status)
+
+    case 'conversation/read':
+      return markConversationRead(state, action.conversationId, action.userId)
 
     case 'data/reset':
       return structuredClone(seedData)

@@ -8,6 +8,7 @@ import type { AppNotification } from './notification'
 import type { AuditLog } from './auditLog'
 import type { District } from './district'
 import type { Subcategory } from './subcategory'
+import type { Conversation, Message } from './conversation'
 
 export type AppData = {
   users: StoredUser[]
@@ -20,4 +21,6 @@ export type AppData = {
   orders: Order[]
   notifications: AppNotification[]
   auditLogs: AuditLog[]
+  conversations: Conversation[]
+  messages: Message[]
 }
