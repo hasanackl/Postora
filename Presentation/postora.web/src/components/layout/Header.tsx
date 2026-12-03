@@ -95,7 +95,7 @@ function Header({ onMenuClick }: HeaderProps) {
             <Link
               to="/favorites"
               aria-label={t('header.favorites')}
-              className="w-11 h-11 flex items-center justify-center rounded-xl text-lg text-primary-dark"
+              className="w-11 h-11 hidden sm:flex items-center justify-center rounded-xl text-lg text-primary-dark"
             >
               <FontAwesomeIcon icon={faHeart} />
             </Link>
@@ -103,7 +103,7 @@ function Header({ onMenuClick }: HeaderProps) {
 
           {user ? (
             <>
-              <div className="hidden sm:flex flex-col items-end leading-tight">
+              <div className="hidden md:flex flex-col items-end leading-tight">
                 <span className="font-medium">{user.fullName}</span>
                 <span className="text-xs text-muted">{t(ROLE_LABEL_KEYS[user.role])}</span>
               </div>              
@@ -112,7 +112,7 @@ function Header({ onMenuClick }: HeaderProps) {
                 onClick={logout}
                 aria-label={t('header.logout')}
                 title={t('header.logout')}
-                className="w-11 h-11 flex items-center justify-center rounded-xl border border-line text-lg text-primary-dark"
+                className="w-11 h-11 hidden sm:flex items-center justify-center rounded-xl border border-line text-lg text-primary-dark"
               >
                 <FontAwesomeIcon icon={faRightFromBracket} />
               </button>

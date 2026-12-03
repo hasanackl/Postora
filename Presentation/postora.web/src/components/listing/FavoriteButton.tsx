@@ -60,7 +60,7 @@ function FavoriteButton({ listingId, variant = 'icon' }: FavoriteButtonProps) {
       onClick={handleClick}
       aria-label={label}
       title={label}
-      className={`w-9 h-9 grid place-items-center rounded-full bg-white/90 shadow-sm transition hover:scale-110 active:scale-95 ${active ? 'text-accent' : 'text-primary-dark'}`}
+      className={`w-9 h-9 pointer-coarse:w-11 pointer-coarse:h-11 grid place-items-center rounded-full bg-white/90 shadow-sm transition hover:scale-110 active:scale-95 ${active ? 'text-accent' : 'text-primary-dark'}`}
     >
       <FontAwesomeIcon key={String(active)} icon={icon} className={iconAnimation} />
     </button>

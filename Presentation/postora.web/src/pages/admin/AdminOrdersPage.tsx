@@ -14,7 +14,7 @@ import EmptyState from '../../components/common/EmptyState'
 
 const FILTERS: OrderFilter[] = ['pending', 'approved', 'cancelled', 'all']
 
-const tabClass = 'shrink-0 h-9 px-3.5 rounded-full text-sm font-medium whitespace-nowrap inline-flex items-center gap-2'
+const tabClass = 'shrink-0 h-9 pointer-coarse:h-11 px-3.5 rounded-full text-sm font-medium whitespace-nowrap inline-flex items-center gap-2'
 const activeClass = 'bg-primary text-white'
 const passiveClass = 'bg-white border border-line text-primary-dark hover:bg-mint'
 
@@ -75,7 +75,7 @@ function AdminOrdersPage() {
         <p className="mt-1 text-sm text-muted">{t('adminOrders.subtitle')}</p>
       </div>
 
-      <div role="group" aria-label={t('adminOrders.filterLabel')} className="flex gap-2 overflow-x-auto pb-1">
+      <div role="group" aria-label={t('adminOrders.filterLabel')} className="flex gap-2 overflow-x-auto no-scrollbar">
         {FILTERS.map((item) => {
           const isActive = item === filter
 

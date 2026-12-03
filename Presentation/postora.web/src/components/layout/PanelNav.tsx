@@ -1,4 +1,5 @@
-import { NavLink } from 'react-router-dom'
+import { useEffect, useRef } from 'react'
+import { NavLink, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import type { NavItem } from '../../constants/navigation'
@@ -14,9 +15,19 @@ const passiveClass = 'text-primary-dark hover:bg-mint'
 
 function PanelNav({ items, label }: PanelNavProps) {
   const { t } = useTranslation()
+  const { pathname } = useLocation()
+  const navRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const nav = navRef.current
+    const active = nav?.querySelector<HTMLElement>('[aria-current="page"]')
+    if (!nav || !active) return
+
+    nav.scrollLeft = active.offsetLeft - (nav.clientWidth - active.clientWidth) / 2
+  }, [pathname])
 
   return (
-    <nav aria-label={label} className="flex lg:flex-col gap-1 overflow-x-auto">
+    <nav ref={navRef} aria-label={label} className="relative flex lg:flex-col gap-1 overflow-x-auto no-scrollbar">
       {items.map((item) => (
         <NavLink
           key={item.to}

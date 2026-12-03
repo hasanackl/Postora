@@ -9,7 +9,7 @@ type StatCardProps = {
   to?: string
 }
 
-const cardClass = 'flex items-center gap-4 p-4 rounded-2xl bg-white border border-line'
+const cardClass = 'flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 p-4 rounded-2xl bg-white border border-line'
 
 function StatCard({ icon, label, value, to }: StatCardProps) {
   const content = (
@@ -18,7 +18,7 @@ function StatCard({ icon, label, value, to }: StatCardProps) {
         <FontAwesomeIcon icon={icon} />
       </span>
       <div className="min-w-0">
-        <p className="text-sm text-muted truncate">{label}</p>
+        <p className="text-sm text-muted sm:truncate">{label}</p>
         <p className="font-heading text-2xl font-bold">{value}</p>
       </div>
     </>

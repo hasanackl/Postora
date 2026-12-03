@@ -41,7 +41,7 @@ function AdminOrderCard({ order, onApprove, onCancel }: AdminOrderCardProps) {
                 {t('orders.orderNo', { id: order.id })} · {formatDate(order.createdDate, i18n.language)}
               </span>
             </div>
-            <Link to={`/listings/${order.listingId}`} className="font-medium truncate hover:underline">
+            <Link to={`/listings/${order.listingId}`} className="font-medium line-clamp-2 hover:underline">
               {order.listingTitle}
             </Link>
             <p className="flex flex-wrap items-center gap-x-2 text-sm text-muted">

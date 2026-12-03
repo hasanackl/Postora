@@ -37,7 +37,7 @@ function AdminReportsPage() {
         <p className="mt-1 text-sm text-muted">{t('adminReports.subtitle')}</p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
         <StatCard icon={faList} label={t('adminReports.totals.listings')} value={report.totals.listings} />
         <StatCard icon={faUsers} label={t('adminReports.totals.users')} value={report.totals.users} />
         <StatCard icon={faBoxOpen} label={t('adminReports.totals.orders')} value={report.totals.orders} />

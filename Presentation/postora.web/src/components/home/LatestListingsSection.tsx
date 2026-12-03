@@ -32,7 +32,7 @@ function LatestListingsSection() {
         </Link>
       </div>
 
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4">
+      <div className="listing-grid">
         {listings.map((listing, index) => (
           <Reveal key={listing.id} delay={index * 60}>
             <ListingCard listing={listing} />

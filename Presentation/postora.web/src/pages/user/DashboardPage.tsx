@@ -39,7 +39,7 @@ function DashboardPage() {
         </Link>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
         <StatCard icon={faList} label={t('dashboard.stats.listings')} value={dashboard.listingCount} to="/my-listings" />
         <StatCard icon={faHeart} label={t('dashboard.stats.favorites')} value={dashboard.favoriteCount} to="/favorites" />
         <StatCard icon={faBoxOpen} label={t('dashboard.stats.orders')} value={dashboard.orderCount} to="/orders" />

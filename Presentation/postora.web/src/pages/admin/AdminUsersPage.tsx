@@ -66,14 +66,16 @@ function AdminUsersPage() {
         <p className="mt-1 text-sm text-muted">{t('adminUsers.subtitle')}</p>
       </div>
 
-      <div className="p-4 rounded-2xl bg-white border border-line grid gap-3 sm:grid-cols-[1fr_180px_180px]">
-        <TextInput
-          type="search"
-          label={t('adminUsers.search')}
-          placeholder={t('adminUsers.searchPlaceholder')}
-          value={filters.query}
-          onChange={(e) => updateFilter('q', e.target.value)}
-        />
+      <div className="p-4 rounded-2xl bg-white border border-line grid gap-3 grid-cols-2 sm:grid-cols-[1fr_180px_180px]">
+        <div className="col-span-2 sm:col-span-1">
+          <TextInput
+            type="search"
+            label={t('adminUsers.search')}
+            placeholder={t('adminUsers.searchPlaceholder')}
+            value={filters.query}
+            onChange={(e) => updateFilter('q', e.target.value)}
+          />
+        </div>
         <SelectInput
           label={t('adminUsers.role')}
           value={filters.role}

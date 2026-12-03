@@ -53,7 +53,7 @@ function AdminAuditLogPage() {
         <p className="mt-1 text-sm text-muted">{t('auditLog.subtitle')}</p>
       </div>
 
-      <div className="p-4 rounded-2xl bg-white border border-line grid gap-3 sm:grid-cols-2">
+      <div className="p-4 rounded-2xl bg-white border border-line grid gap-3 grid-cols-2">
         <SelectInput
           label={t('auditLog.type')}
           value={target}

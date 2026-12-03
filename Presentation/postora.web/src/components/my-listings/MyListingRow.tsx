@@ -46,7 +46,7 @@ function MyListingRow({ listing, onArchive, onDelete }: MyListingRowProps) {
               {t('myListings.updated', { date: formatDate(listing.updatedDate, i18n.language) })}
             </span>
           </div>
-          <h2 className="font-medium leading-snug truncate">{listing.title}</h2>
+          <h2 className="font-medium leading-snug line-clamp-2">{listing.title}</h2>
           <p className="text-sm text-muted">
             {listing.districtName}, {listing.cityName}
           </p>

@@ -94,22 +94,15 @@ function ListingDetailPage() {
         </p>
       )}
 
-      <div className="flex flex-wrap items-start gap-6">
-        <div className="flex-[999_1_560px] min-w-0 flex flex-col gap-5">
-          <ListingGallery
-            key={listing.id}
-            photos={listing.photos}
-            title={listing.title}
-            placeholderIcon={categoryIcon}
-          />
+      <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_300px] lg:grid-cols-[minmax(0,1fr)_360px] md:grid-rows-[auto_1fr] items-start gap-5">
+        <ListingGallery
+          key={listing.id}
+          photos={listing.photos}
+          title={listing.title}
+          placeholderIcon={categoryIcon}
+        />
 
-          <div className={boxClass}>
-            <h2 className="font-heading text-[22px] font-bold">{t('listingDetail.description')}</h2>
-            <p className="mt-2.5 max-w-[68ch] leading-[1.7]">{listing.description}</p>
-          </div>
-        </div>
-
-        <aside className="flex-[1_1_340px] min-w-0 flex flex-col gap-4">
+        <aside className="md:row-span-2 flex flex-col gap-4">
           <div className={`${boxClass} flex flex-col gap-3.5`}>
             <div className="flex flex-wrap gap-2">
               <Badge tone="mint">{t('listingDetail.published')}</Badge>
@@ -171,6 +164,11 @@ function ListingDetailPage() {
             <p>{t('listingDetail.safety')}</p>
           </div>
         </aside>
+
+        <div className={boxClass}>
+          <h2 className="font-heading text-[22px] font-bold">{t('listingDetail.description')}</h2>
+          <p className="mt-2.5 max-w-[68ch] leading-[1.7]">{listing.description}</p>
+        </div>
       </div>
 
       <SimilarListingsSection listings={similarListings} categorySlug={listing.categorySlug} />

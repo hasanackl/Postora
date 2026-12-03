@@ -37,9 +37,9 @@ function FilterPanel({ initialValues, onApply, onClear }: FilterPanelProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex flex-col gap-4 p-5 rounded-[18px] border border-line bg-white lg:sticky lg:top-4"
+      className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 p-5 rounded-[18px] border border-line bg-white lg:sticky lg:top-4"
     >
-      <h2 className="font-heading text-lg font-bold">{t('catalog.filters')}</h2>
+      <h2 className="sm:col-span-2 lg:col-span-1 font-heading text-lg font-bold">{t('catalog.filters')}</h2>
 
       <SelectInput
         label={t('catalog.category')}
@@ -99,7 +99,7 @@ function FilterPanel({ initialValues, onApply, onClear }: FilterPanelProps) {
         />
       </div>
 
-      <div className="flex flex-col gap-2">
+      <div className="sm:col-span-2 lg:col-span-1 flex flex-col gap-2">
         <Button type="submit" fullWidth>
           {t('catalog.apply')}
         </Button>

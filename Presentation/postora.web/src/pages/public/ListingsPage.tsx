@@ -1,7 +1,8 @@
-import { useDeferredValue, useMemo } from 'react'
+import { useDeferredValue, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faMagnifyingGlass, faSliders } from '@fortawesome/free-solid-svg-icons'
 import { useAppData } from '../../hooks/useAppData'
 import { selectApprovedListings } from '../../store/selectors'
 import {
@@ -27,6 +28,7 @@ function ListingsPage() {
   const { t } = useTranslation()
   const { data } = useAppData()
   const [searchParams, setSearchParams] = useSearchParams()
+  const [isFilterOpen, setIsFilterOpen] = useState(false)
 
   const allListings = useMemo(() => selectApprovedListings(data), [data])
   const filters = useMemo(
@@ -65,6 +67,7 @@ function ListingsPage() {
       setParam(params, 'maxPrice', values.maxPrice)
       params.delete('page')
     })
+    setIsFilterOpen(false)
   }
 
   function removeFilter(key: string) {
@@ -91,6 +94,7 @@ function ListingsPage() {
 
   function clearFilters() {
     setSearchParams({})
+    setIsFilterOpen(false)
   }
 
   return (
@@ -121,13 +125,26 @@ function ListingsPage() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[260px_1fr] items-start">
-        <aside>
-          <FilterPanel
-            key={searchParams.toString()}
-            initialValues={getFilterDraft(searchParams)}
-            onApply={applyFilters}
-            onClear={clearFilters}
-          />
+        <aside className="flex flex-col gap-3">
+          <Button
+            variant="secondary"
+            fullWidth
+            aria-expanded={isFilterOpen}
+            onClick={() => setIsFilterOpen(!isFilterOpen)}
+            className="lg:hidden"
+          >
+            <FontAwesomeIcon icon={faSliders} />
+            {t('catalog.filters')}
+          </Button>
+
+          <div className={isFilterOpen ? '' : 'hidden lg:block'}>
+            <FilterPanel
+              key={searchParams.toString()}
+              initialValues={getFilterDraft(searchParams)}
+              onApply={applyFilters}
+              onClear={clearFilters}
+            />
+          </div>
         </aside>
 
         <div className="flex flex-col gap-4">
@@ -146,7 +163,7 @@ function ListingsPage() {
             />
           ) : (
             <div
-              className={`grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4 transition-opacity ${isUpdating ? 'opacity-60' : ''}`}
+              className={`listing-grid transition-opacity ${isUpdating ? 'opacity-60' : ''}`}
             >
               {pageListings.map((listing) => (
                 <ListingCard key={listing.id} listing={listing} />

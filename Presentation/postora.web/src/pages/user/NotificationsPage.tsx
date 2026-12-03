@@ -12,7 +12,7 @@ import NotificationItem from '../../components/notifications/NotificationItem'
 import EmptyState from '../../components/common/EmptyState'
 import Button from '../../components/common/Button'
 
-const tabClass = 'h-9 px-4 rounded-full text-sm font-medium inline-flex items-center gap-2'
+const tabClass = 'h-9 pointer-coarse:h-11 px-4 rounded-full text-sm font-medium inline-flex items-center gap-2'
 const activeClass = 'bg-primary text-white'
 const passiveClass = 'bg-white border border-line text-primary-dark hover:bg-mint'
 

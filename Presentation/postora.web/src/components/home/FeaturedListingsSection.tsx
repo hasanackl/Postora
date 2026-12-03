@@ -27,7 +27,7 @@ function FeaturedListingsSection() {
         <p className="mt-1 text-sm text-muted">{t('home.featured.subtitle')}</p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {listings.map((listing, index) => (
           <Reveal key={listing.id} delay={index * 60}>
             <ListingCard listing={listing} />
