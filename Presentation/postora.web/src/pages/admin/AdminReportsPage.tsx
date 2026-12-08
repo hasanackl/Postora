@@ -50,7 +50,11 @@ function AdminReportsPage() {
           items={categoryItems}
           valueLabel={t('adminReports.listings')}
         />
-        <BarChartCard title={t('adminReports.byCity')} items={cityItems} valueLabel={t('adminReports.listings')} />
+        <BarChartCard
+          title={t('adminReports.byCity')}
+          items={cityItems}
+          valueLabel={t('adminReports.listings')}
+        />
         <BarChartCard
           title={t('adminReports.listingStatus')}
           items={listingStatusItems}

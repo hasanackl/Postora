@@ -91,9 +91,9 @@ export function appReducer(state: AppData, action: AppAction): AppData {
         notifications: state.notifications.filter((item) => item.listingId !== action.listingId),
       }
 
-        case 'order/placed': {
+    case 'order/placed': {
       const listing = state.listings.find((item) => item.id === action.listingId)
-      if (!listing) return state
+      if (listing?.status !== 'approved') return state
 
       const order: Order = {
         id: nextId(state.orders),
@@ -174,16 +174,35 @@ export function appReducer(state: AppData, action: AppAction): AppData {
         isRead: false,
         createdDate: action.date,
       }
+      const otherOrders = state.orders.filter(
+        (item) => item.listingId === order.listingId && item.id !== order.id && item.status === 'pending',
+      )
+
+      let notifications = addNotification(
+        addNotification(state.notifications, { ...notification, userId: order.buyerId }),
+        { ...notification, userId: order.sellerId },
+      )
+
+      otherOrders.forEach((item) => {
+        notifications = addNotification(notifications, {
+          ...notification,
+          type: 'orderCancelled',
+          orderId: item.id,
+          userId: item.buyerId,
+        })
+      })
 
       return {
         ...state,
-        orders: state.orders.map((item): Order =>
-          item.id === order.id ? { ...item, status: 'approved', updatedDate: action.date } : item,
+        listings: state.listings.map((item): Listing =>
+          item.id === order.listingId ? { ...item, status: 'sold', updatedDate: action.date } : item,
         ),
-        notifications: addNotification(
-          addNotification(state.notifications, { ...notification, userId: order.buyerId }),
-          { ...notification, userId: order.sellerId },
-        ),
+        orders: state.orders.map((item): Order => {
+          if (item.id === order.id) return { ...item, status: 'approved', updatedDate: action.date }
+          if (otherOrders.includes(item)) return { ...item, status: 'cancelled', updatedDate: action.date }
+          return item
+        }),
+        notifications,
         auditLogs: addAuditLog(state, {
           actorId: action.adminId,
           action: 'orderApproved',

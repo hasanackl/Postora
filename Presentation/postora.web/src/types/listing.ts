@@ -1,4 +1,4 @@
-export type ListingStatus = 'draft' | 'pending' | 'approved' | 'rejected' | 'archived'
+export type ListingStatus = 'draft' | 'pending' | 'approved' | 'rejected' | 'archived' | 'sold'
 
 export type Listing = {
   id: number

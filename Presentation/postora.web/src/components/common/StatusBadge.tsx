@@ -6,6 +6,7 @@ import {
   faCircleXmark,
   faClock,
   faPenToSquare,
+  faHandshake,
 } from '@fortawesome/free-solid-svg-icons'
 import type { ListingStatus } from '../../types/listing'
 import Badge from './Badge'
@@ -17,6 +18,7 @@ const STATUS_STYLES: Record<ListingStatus, { tone: BadgeTone; icon: IconDefiniti
   approved: { tone: 'mint', icon: faCircleCheck },
   rejected: { tone: 'accent', icon: faCircleXmark },
   archived: { tone: 'muted', icon: faBoxArchive },
+  sold: { tone: 'sand', icon: faHandshake },
 }
 
 type StatusBadgeProps = {

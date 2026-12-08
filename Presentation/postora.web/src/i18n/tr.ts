@@ -442,6 +442,7 @@ export const tr: typeof en = {
     loginToSeePhone: 'Telefon numarasını görmek için giriş yap.',
     yourListing: 'Bu senin ilanın.',
     messageSeller: 'Mesaj gönder',
+    soldNotice: 'Bu ilan satıldı ve yayından kalktı. Sadece sen görebilirsin.',
   },
   gallery: {
     label: 'Fotoğraf galerisi',
@@ -545,6 +546,7 @@ export const tr: typeof en = {
     approved: 'Yayında',
     rejected: 'Reddedildi',
     archived: 'Arşivlendi',
+    sold: 'Satıldı',
   },
   notFound: {
     title: 'Sayfa bulunamadı',

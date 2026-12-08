@@ -14,7 +14,7 @@ export function canArchiveListing(listing: Listing) {
 }
 
 export function canDeleteListing(listing: Listing) {
-  return listing.status !== 'approved'
+  return listing.status !== 'approved' && listing.status !== 'sold'
 }
 
 export function canApproveListing(listing: Listing) {

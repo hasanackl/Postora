@@ -26,6 +26,11 @@ function isApproved(listing: Listing) {
   return listing.status === 'approved'
 }
 
+function isPublished(data: AppData, listing: Listing) {
+  const owner = data.users.find((user) => user.id === listing.ownerId)
+  return isApproved(listing) && owner?.isActive === true
+}
+
 function byNewest(a: Listing, b: Listing) {
   return b.createdDate.localeCompare(a.createdDate)
 }
@@ -53,7 +58,7 @@ export function toListingView(data: AppData, listing: Listing): ListingView {
 
 export function selectApprovedListings(data: AppData): ListingView[] {
   return data.listings
-    .filter(isApproved)
+    .filter((listing) => isPublished(data, listing))
     .sort(byNewest)
     .map((listing) => toListingView(data, listing))
 }
@@ -70,7 +75,7 @@ export function selectFeaturedListings(data: AppData, count: number): ListingVie
 
 export function selectListingsByIds(data: AppData, ids: number[]): ListingView[] {
   return data.listings
-    .filter((listing) => ids.includes(listing.id) && isApproved(listing))
+    .filter((listing) => ids.includes(listing.id) && isPublished(data, listing))
     .map((listing) => toListingView(data, listing))
 }
 
@@ -82,7 +87,7 @@ export function selectSimilarListings(data: AppData, listing: Listing, count: nu
 
 export function selectListingDetail(data: AppData, id: number, viewerId: number | null): ListingDetail | null {
   const listing = data.listings.find(
-    (item) => item.id === id && (isApproved(item) || item.ownerId === viewerId),
+    (item) => item.id === id && (isPublished(data, item) || item.ownerId === viewerId),
   )
 
   if (!listing) return null

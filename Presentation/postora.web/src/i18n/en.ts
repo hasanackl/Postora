@@ -440,6 +440,7 @@ export const en = {
     loginToSeePhone: 'Log in to see the phone number.',
     yourListing: 'This is your listing.',
     messageSeller: 'Send message',
+    soldNotice: 'This listing was sold and is no longer public. Only you can see it.',
   },
   gallery: {
     label: 'Photo gallery',
@@ -543,6 +544,7 @@ export const en = {
     approved: 'Published',
     rejected: 'Rejected',
     archived: 'Archived',
+    sold: 'Sold',
   },
   notFound: {
     title: 'Page not found',

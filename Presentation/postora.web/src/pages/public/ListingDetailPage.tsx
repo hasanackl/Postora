@@ -93,7 +93,7 @@ function ListingDetailPage() {
       {listing.status !== 'approved' && (
         <p className="flex flex-wrap items-center gap-2 p-3 rounded-xl bg-sand text-sm">
           <StatusBadge status={listing.status} />
-          {t('listingDetail.previewNotice')}
+          {listing.status === 'sold' ? t('listingDetail.soldNotice') : t('listingDetail.previewNotice')}
         </p>
       )}
 
@@ -108,7 +108,7 @@ function ListingDetailPage() {
         <aside className="md:row-span-2 flex flex-col gap-4">
           <div className={`${boxClass} flex flex-col gap-3.5`}>
             <div className="flex flex-wrap gap-2">
-              <Badge tone="mint">{t('listingDetail.published')}</Badge>
+              {listing.status === 'approved' && <Badge tone="mint">{t('listingDetail.published')}</Badge>}
               <Badge tone="sand">{t('listingDetail.fromOwner')}</Badge>
             </div>
 
