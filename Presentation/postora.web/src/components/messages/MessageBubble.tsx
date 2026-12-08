@@ -4,16 +4,18 @@ import { faTag } from '@fortawesome/free-solid-svg-icons'
 import type { Message } from '../../types/conversation'
 import { formatPrice } from '../../utils/formatPrice'
 import { formatDateTime } from '../../utils/date'
+import { toPossessive } from '../../utils/possessive'
 import type { ReactNode } from 'react'
 
 type MessageBubbleProps = {
   message: Message
   isMine: boolean
-  isFromSeller: boolean
+  senderName: string
+  isCounter: boolean
   children?: ReactNode
 }
 
-function MessageBubble({ message, isMine, isFromSeller, children }: MessageBubbleProps) {
+function MessageBubble({ message, isMine, senderName, isCounter, children }: MessageBubbleProps) {
   const { t, i18n } = useTranslation()
   const { offer } = message
   const bubbleClass = isMine ? 'bg-primary text-white' : 'bg-page'
@@ -24,7 +26,10 @@ function MessageBubble({ message, isMine, isFromSeller, children }: MessageBubbl
         <div className={`px-4 py-2.5 rounded-2xl ${bubbleClass}`}>
           <p>
             <FontAwesomeIcon icon={faTag} className="mr-2" />
-            {t(isFromSeller ? 'messages.sellerOffer' : 'messages.buyerOffer', { price: formatPrice(offer.price) })}
+            {t(isCounter ? 'messages.counterOfferBy' : 'messages.offerBy', {
+              owner: toPossessive(senderName, i18n.language),
+              price: formatPrice(offer.price),
+            })}
           </p>
           <p className="text-sm opacity-80">{t(`messages.offerStatus.${offer.status}`)}</p>
         </div>

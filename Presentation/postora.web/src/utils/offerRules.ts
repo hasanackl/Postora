@@ -23,6 +23,11 @@ export function canAnswerOffer(message: Message, userId: number) {
   return message.offer?.status === 'pending' && message.senderId !== userId
 }
 
+export function isCounterOffer(messages: Message[], message: Message) {
+  const previousOffer = messages.findLast((item) => item.offer && item.id < message.id)
+  return previousOffer?.offer?.status === 'countered'
+}
+
 export function canConfirmOffer(message: Message, userId: number) {
   return message.offer?.status === 'sellerAccepted' && message.senderId === userId
 }

@@ -8,7 +8,7 @@ import { useAppData } from '../../hooks/useAppData'
 import { useToast } from '../../hooks/useToast'
 import type { ConversationView } from '../../types/conversation'
 import { controlClass, controlNormalClass } from '../../constants/formClasses'
-import { canAnswerOffer, canSendOffer, canConfirmOffer } from '../../utils/offerRules'
+import { canAnswerOffer, canSendOffer, canConfirmOffer, isCounterOffer } from '../../utils/offerRules'
 import Button from '../common/Button'
 import MessageBubble from './MessageBubble'
 import OfferActions from './OfferActions'
@@ -28,7 +28,7 @@ function ChatBox({ conversation, userId }: ChatBoxProps) {
   const [isOfferOpen, setIsOfferOpen] = useState(location.state?.openOffer === true)
   const [text, setText] = useState('')
   const listRef = useRef<HTMLUListElement>(null)
-  const { id, listing, listingId, buyerId, sellerId, messages, unreadCount } = conversation
+  const { id, listing, listingId, buyerId, sellerId, buyerName, sellerName, messages, unreadCount } = conversation
   const isOnSale = listing?.status === 'approved'
   const canOffer = isOnSale && canSendOffer(messages, userId)
 
@@ -94,7 +94,8 @@ function ChatBox({ conversation, userId }: ChatBoxProps) {
               key={message.id}
               message={message}
               isMine={message.senderId === userId}
-              isFromSeller={message.senderId === sellerId}
+              senderName={message.senderId === buyerId ? buyerName : sellerName}
+              isCounter={isCounterOffer(messages, message)}
             >
               {isOnSale && (isConfirm || canAnswerOffer(message, userId)) && (
                 <OfferActions

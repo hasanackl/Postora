@@ -7,6 +7,8 @@ function toConversationView(data: AppData, conversation: Conversation, userId: n
   const category = data.categories.find((item) => item.id === listing?.categoryId)
   const otherPartyId = conversation.buyerId === userId ? conversation.sellerId : conversation.buyerId
   const otherParty = data.users.find((item) => item.id === otherPartyId)
+  const buyer = data.users.find((item) => item.id === conversation.buyerId)
+  const seller = data.users.find((item) => item.id === conversation.sellerId)
   const messages = data.messages.filter((item) => item.conversationId === conversation.id)
 
   return {
@@ -14,6 +16,8 @@ function toConversationView(data: AppData, conversation: Conversation, userId: n
     listing,
     categoryIcon: category?.icon ?? '',
     otherPartyName: otherParty?.fullName ?? '',
+    buyerName: buyer?.fullName ?? '',
+    sellerName: seller?.fullName ?? '',
     messages,
     unreadCount: messages.filter((item) => item.senderId !== userId && !item.isRead).length,
   }

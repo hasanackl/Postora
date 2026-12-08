@@ -5,18 +5,22 @@ import type { ConversationView } from '../../types/conversation'
 import { CATEGORY_ICONS, DEFAULT_CATEGORY_ICON } from '../../constants/categoryIcons'
 import { formatPrice } from '../../utils/formatPrice'
 import { formatRelativeDay } from '../../utils/date'
+import { toPossessive } from '../../utils/possessive'
+import { isCounterOffer } from '../../utils/offerRules'
 
 type ConversationRowProps = {
   conversation: ConversationView
 }
 
 function ConversationRow({ conversation }: ConversationRowProps) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { listing, unreadCount } = conversation
   const lastMessage = conversation.messages.at(-1)
   const photo = listing?.photos[0]
+  const senderName = lastMessage?.senderId === conversation.buyerId ? conversation.buyerName : conversation.sellerName
   const preview = lastMessage?.offer
-    ? t(lastMessage.senderId === conversation.sellerId ? 'messages.sellerOffer' : 'messages.buyerOffer', {
+    ? t(isCounterOffer(conversation.messages, lastMessage) ? 'messages.counterOfferBy' : 'messages.offerBy', {
+        owner: toPossessive(senderName, i18n.language),
         price: formatPrice(lastMessage.offer.price),
       })
     : lastMessage?.text

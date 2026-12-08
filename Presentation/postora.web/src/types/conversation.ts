@@ -37,6 +37,8 @@ export type ConversationView = Conversation & {
   listing?: Listing
   categoryIcon: string
   otherPartyName: string
+  buyerName: string
+  sellerName: string
   messages: Message[]
   unreadCount: number
 }
