@@ -8,11 +8,12 @@ import { useAppData } from '../../hooks/useAppData'
 import { useToast } from '../../hooks/useToast'
 import type { ConversationView } from '../../types/conversation'
 import { controlClass, controlNormalClass } from '../../constants/formClasses'
-import { canAnswerOffer, canSendOffer } from '../../utils/offerRules'
+import { canAnswerOffer, canSendOffer, canConfirmOffer } from '../../utils/offerRules'
 import Button from '../common/Button'
 import MessageBubble from './MessageBubble'
 import OfferActions from './OfferActions'
 import OfferDialog from './OfferDialog'
+import QuickReplies from './QuickReplies'
 
 type ChatBoxProps = {
   conversation: ConversationView
@@ -27,7 +28,7 @@ function ChatBox({ conversation, userId }: ChatBoxProps) {
   const [isOfferOpen, setIsOfferOpen] = useState(location.state?.openOffer === true)
   const [text, setText] = useState('')
   const listRef = useRef<HTMLUListElement>(null)
-  const { id, listing, listingId, buyerId, messages, unreadCount } = conversation
+  const { id, listing, listingId, buyerId, sellerId, messages, unreadCount } = conversation
   const isOnSale = listing?.status === 'approved'
   const canOffer = isOnSale && canSendOffer(messages, userId)
 
@@ -41,15 +42,19 @@ function ChatBox({ conversation, userId }: ChatBoxProps) {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight })
   }, [messages.length])
 
+  function sendText(messageText: string) {
+    dispatch({
+      type: 'message/sent',
+      message: { listingId, buyerId, senderId: userId, text: messageText, date: new Date().toISOString() },
+    })
+  }
+
   function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
     const trimmed = text.trim()
     if (!trimmed) return
 
-    dispatch({
-      type: 'message/sent',
-      message: { listingId, buyerId, senderId: userId, text: trimmed, date: new Date().toISOString() },
-    })
+    sendText(trimmed)
     setText('')
   }
 
@@ -63,9 +68,14 @@ function ChatBox({ conversation, userId }: ChatBoxProps) {
     setIsOfferOpen(false)
   }
 
-  function answerOffer(messageId: number, status: 'accepted' | 'rejected') {
+  function answerOffer(messageId: number, status: 'accepted' | 'rejected', isConfirm: boolean) {
     dispatch({ type: 'offer/answered', messageId, userId, status, date: new Date().toISOString() })
-    toast.success(status === 'accepted' ? 'toast.offerAccepted' : 'toast.offerRejected')
+
+    if (status === 'rejected') {
+      toast.success('toast.offerRejected')
+    } else {
+      toast.success(isConfirm ? 'toast.offerConfirmed' : 'toast.offerAccepted')
+    }
   }
 
   return (
@@ -76,20 +86,32 @@ function ChatBox({ conversation, userId }: ChatBoxProps) {
         className="h-[50vh] min-h-64 p-4 flex flex-col gap-3 overflow-y-auto"
       >
         {messages.length === 0 && <li className="m-auto text-sm text-muted">{t('messages.start')}</li>}
-        {messages.map((message) => (
-          <MessageBubble key={message.id} message={message} isMine={message.senderId === userId}>
-            {isOnSale && canAnswerOffer(message, userId) && (
-              <OfferActions
-                onAnswer={(status) => answerOffer(message.id, status)}
-                onCounter={() => setIsOfferOpen(true)}
-              />
-            )}
-          </MessageBubble>
-        ))}
+        {messages.map((message) => {
+          const isConfirm = canConfirmOffer(message, userId)
+
+          return (
+            <MessageBubble
+              key={message.id}
+              message={message}
+              isMine={message.senderId === userId}
+              isFromSeller={message.senderId === sellerId}
+            >
+              {isOnSale && (isConfirm || canAnswerOffer(message, userId)) && (
+                <OfferActions
+                  isConfirm={isConfirm}
+                  onAnswer={(status) => answerOffer(message.id, status, isConfirm)}
+                  onCounter={() => setIsOfferOpen(true)}
+                />
+              )}
+            </MessageBubble>
+          )
+        })}
       </ul>
 
+      {listing && <QuickReplies isSeller={userId === sellerId} onPick={sendText} />}
+
       {listing && (
-        <form onSubmit={handleSubmit} className="p-3 flex gap-2 border-t border-line">
+        <form onSubmit={handleSubmit} className="p-3 flex gap-2">
           <input
             value={text}
             onChange={(e) => setText(e.target.value)}

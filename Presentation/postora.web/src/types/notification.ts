@@ -6,6 +6,7 @@ export type NotificationType =
   | 'orderCancelled'
   | 'offerReceived'
   | 'offerAccepted'
+  | 'offerConfirmed'
   | 'offerRejected'
 
 export type AppNotification = {

@@ -1,7 +1,7 @@
 import type { AppData } from '../types/appData'
 import type { Conversation, Message, NewMessage, Offer, OfferStatus } from '../types/conversation'
 import { nextId } from '../utils/nextId'
-import { canAnswerOffer, canSendOffer, isValidOfferPrice } from '../utils/offerRules'
+import { canAnswerOffer, canSendOffer, isValidOfferPrice, canConfirmOffer } from '../utils/offerRules'
 import type { NotificationType } from '../types/notification'
 import { formatPrice } from '../utils/formatPrice'
 import type { Listing } from '../types/listing'
@@ -121,13 +121,22 @@ export function answerOffer(
   const listing = state.listings.find((item) => item.id === conversation?.listingId)
 
   if (!message?.offer || !conversation || listing?.status !== 'approved') return state
-  if (!canAnswerOffer(message, userId)) return state
+
+  const isConfirm = canConfirmOffer(message, userId)
+  if (!isConfirm && !canAnswerOffer(message, userId)) return state
+
+  const isSeller = userId === conversation.sellerId
+  const newStatus = status === 'accepted' && isSeller ? 'sellerAccepted' : status
 
   const nextState = {
     ...state,
-    messages: state.messages.map((item) => (item.id === messageId ? setOfferStatus(item, status) : item)),
+    messages: state.messages.map((item) => (item.id === messageId ? setOfferStatus(item, newStatus) : item)),
   }
-  const type = status === 'accepted' ? 'offerAccepted' : 'offerRejected'
+
+  let type: NotificationType = 'offerRejected'
+  if (status === 'accepted') {
+    type = isConfirm ? 'offerConfirmed' : 'offerAccepted'
+  }
 
   return notifyOffer(nextState, type, conversation, userId, message.offer.price, date)
 }

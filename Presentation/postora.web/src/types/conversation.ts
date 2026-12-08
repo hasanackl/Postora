@@ -8,7 +8,7 @@ export type Conversation = {
   createdDate: string
 }
 
-export type OfferStatus = 'pending' | 'accepted' | 'rejected' | 'countered'
+export type OfferStatus = 'pending' | 'accepted' | 'rejected' | 'countered' | 'sellerAccepted'
 
 export type Offer = {
   price: number

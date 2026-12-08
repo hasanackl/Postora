@@ -9,7 +9,9 @@ export function isValidOfferPrice(price: number, listingPrice: number) {
 }
 
 export function canSendOffer(messages: Message[], userId: number) {
-  const hasAcceptedOffer = messages.some((message) => message.offer?.status === 'accepted')
+  const hasAcceptedOffer = messages.some(
+    (message) => message.offer?.status === 'accepted' || message.offer?.status === 'sellerAccepted',
+  )
   const isWaitingForAnswer = messages.some(
     (message) => message.offer?.status === 'pending' && message.senderId === userId,
   )
@@ -19,4 +21,8 @@ export function canSendOffer(messages: Message[], userId: number) {
 
 export function canAnswerOffer(message: Message, userId: number) {
   return message.offer?.status === 'pending' && message.senderId !== userId
+}
+
+export function canConfirmOffer(message: Message, userId: number) {
+  return message.offer?.status === 'sellerAccepted' && message.senderId === userId
 }

@@ -16,7 +16,9 @@ function ConversationRow({ conversation }: ConversationRowProps) {
   const lastMessage = conversation.messages.at(-1)
   const photo = listing?.photos[0]
   const preview = lastMessage?.offer
-    ? t('messages.offer', { price: formatPrice(lastMessage.offer.price) })
+    ? t(lastMessage.senderId === conversation.sellerId ? 'messages.sellerOffer' : 'messages.buyerOffer', {
+        price: formatPrice(lastMessage.offer.price),
+      })
     : lastMessage?.text
 
   return (

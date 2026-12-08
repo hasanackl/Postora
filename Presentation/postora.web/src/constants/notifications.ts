@@ -17,5 +17,6 @@ export const NOTIFICATION_STYLES: Record<NotificationType, { icon: IconDefinitio
   orderCancelled: { icon: faBan, className: 'bg-page text-muted' },
   offerReceived: { icon: faTag, className: 'bg-sand text-[#8a2e08]' },
   offerAccepted: { icon: faCircleCheck, className: 'bg-mint text-primary' },
+  offerConfirmed: { icon: faHandshake, className: 'bg-mint text-primary' },
   offerRejected: { icon: faCircleXmark, className: 'bg-accent/10 text-accent' },
 }

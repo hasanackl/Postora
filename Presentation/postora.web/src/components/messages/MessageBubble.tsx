@@ -1,4 +1,6 @@
 import { useTranslation } from 'react-i18next'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faTag } from '@fortawesome/free-solid-svg-icons'
 import type { Message } from '../../types/conversation'
 import { formatPrice } from '../../utils/formatPrice'
 import { formatDateTime } from '../../utils/date'
@@ -7,30 +9,29 @@ import type { ReactNode } from 'react'
 type MessageBubbleProps = {
   message: Message
   isMine: boolean
+  isFromSeller: boolean
   children?: ReactNode
 }
 
-function MessageBubble({ message, isMine, children }: MessageBubbleProps) {
+function MessageBubble({ message, isMine, isFromSeller, children }: MessageBubbleProps) {
   const { t, i18n } = useTranslation()
   const { offer } = message
+  const bubbleClass = isMine ? 'bg-primary text-white' : 'bg-page'
 
   return (
     <li className={`max-w-[80%] flex flex-col gap-1 ${isMine ? 'self-end items-end' : 'self-start items-start'}`}>
       {offer ? (
-        <div className="px-4 py-3 rounded-2xl border border-line bg-sand text-primary-dark">
-          <p className="font-heading text-lg font-bold">{t('messages.offer', { price: formatPrice(offer.price) })}</p>
-          <p className="text-sm">{t(`messages.offerStatus.${offer.status}`)}</p>
-          {children}
+        <div className={`px-4 py-2.5 rounded-2xl ${bubbleClass}`}>
+          <p>
+            <FontAwesomeIcon icon={faTag} className="mr-2" />
+            {t(isFromSeller ? 'messages.sellerOffer' : 'messages.buyerOffer', { price: formatPrice(offer.price) })}
+          </p>
+          <p className="text-sm opacity-80">{t(`messages.offerStatus.${offer.status}`)}</p>
         </div>
       ) : (
-        <p
-          className={`px-4 py-2.5 rounded-2xl whitespace-pre-wrap wrap-anywhere ${
-            isMine ? 'bg-primary text-white' : 'bg-page'
-          }`}
-        >
-          {message.text}
-        </p>
+        <p className={`px-4 py-2.5 rounded-2xl whitespace-pre-wrap wrap-anywhere ${bubbleClass}`}>{message.text}</p>
       )}
+      {children}
       <span className="text-xs text-muted">{formatDateTime(message.createdDate, i18n.language)}</span>
     </li>
   )
