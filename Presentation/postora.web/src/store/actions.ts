@@ -2,6 +2,7 @@ import type { StoredUser, ProfileInput } from '../types/user'
 import type { Listing } from '../types/listing'
 import type { OrderDelivery } from '../types/order'
 import type { NewMessage } from '../types/conversation'
+import type { AttendanceResult, Availability } from '../types/appointment'
 
 export type AppAction =
   | { type: 'user/registered'; user: StoredUser }
@@ -28,3 +29,8 @@ export type AppAction =
   | { type: 'offer/answered'; messageId: number; userId: number; status: 'accepted' | 'rejected'; date: string }
   | { type: 'conversation/read'; conversationId: number; userId: number }
   | { type: 'data/reset' }
+  | { type: 'appointment/availabilitySet'; conversationId: number; userId: number; availability: Availability; date: string }
+  | { type: 'appointment/booked'; conversationId: number; userId: number; appointmentDate: string; date: string }
+  | { type: 'appointment/cancelled'; appointmentId: number; userId: number; date: string }
+  | { type: 'appointment/reported'; appointmentId: number; userId: number; result: AttendanceResult; date: string }
+  | { type: 'appointment/remindersSent'; date: string }

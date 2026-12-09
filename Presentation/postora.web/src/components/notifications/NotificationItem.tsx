@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import type { NotificationView } from '../../types/notification'
-import { formatRelativeDay } from '../../utils/date'
+import { formatRelativeDay, formatDateTime } from '../../utils/date'
 import { NOTIFICATION_STYLES } from '../../constants/notifications'
 
 type NotificationItemProps = {
@@ -11,7 +11,7 @@ type NotificationItemProps = {
 }
 
 function NotificationItem({ notification, onOpen }: NotificationItemProps) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const style = NOTIFICATION_STYLES[notification.type]
 
   return (
@@ -32,6 +32,9 @@ function NotificationItem({ notification, onOpen }: NotificationItemProps) {
             {t(`notifications.types.${notification.type}`, { title: notification.listingTitle })}
           </p>
           {notification.note && <p className="text-sm text-muted">{notification.note}</p>}
+          {notification.appointmentDate && (
+            <p className="text-sm text-muted">{formatDateTime(notification.appointmentDate, i18n.language)}</p>
+          )}
           <p className="text-xs text-muted">{formatRelativeDay(notification.createdDate, t)}</p>
         </div>
 

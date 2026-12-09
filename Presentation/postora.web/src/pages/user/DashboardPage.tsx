@@ -9,11 +9,15 @@ import { selectUserDashboard } from '../../store/selectors'
 import StatCard from '../../components/common/StatCard'
 import StatusBadge from '../../components/common/StatusBadge'
 import { getButtonClass } from '../../constants/buttonStyles'
+import { useNow } from '../../hooks/useNow'
+import { selectUpcomingAppointments } from '../../store/appointmentSelectors'
+import UpcomingAppointments from '../../components/appointments/UpcomingAppointments'
 
 function DashboardPage() {
   const { t } = useTranslation()
   const { user } = useAuth()
   const { data } = useAppData()
+  const now = useNow()
 
   if (!user) {
     return null
@@ -50,6 +54,8 @@ function DashboardPage() {
           to="/notifications"
         />
       </div>
+
+      <UpcomingAppointments appointments={selectUpcomingAppointments(data, user.id, now)} />
 
       <section className="p-5 rounded-2xl bg-white border border-line">
         <h2 className="font-heading text-lg font-bold mb-4">{t('dashboard.statusTitle')}</h2>

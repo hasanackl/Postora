@@ -9,6 +9,7 @@ import type { AuditLog } from './auditLog'
 import type { District } from './district'
 import type { Subcategory } from './subcategory'
 import type { Conversation, Message } from './conversation'
+import type { Appointment } from './appointment'
 
 export type AppData = {
   users: StoredUser[]
@@ -23,4 +24,5 @@ export type AppData = {
   auditLogs: AuditLog[]
   conversations: Conversation[]
   messages: Message[]
+  appointments: Appointment[]
 }

@@ -28,6 +28,16 @@ function AppDataProvider({ children }: AppDataProviderProps) {
     writeStorage(STORAGE_KEYS.data, data)
   }, [data])
 
+  useEffect(() => {
+    function checkReminders() {
+      dispatch({ type: 'appointment/remindersSent', date: new Date().toISOString() })
+    }
+
+    checkReminders()
+    const timer = setInterval(checkReminders, 60 * 1000)
+    return () => clearInterval(timer)
+  }, [])
+
   return (
     <AppDataContext value={{ data, dispatch }}>
       {children}

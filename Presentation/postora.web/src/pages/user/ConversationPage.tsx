@@ -10,6 +10,7 @@ import { formatPrice } from '../../utils/formatPrice'
 import EmptyState from '../../components/common/EmptyState'
 import ChatBox from '../../components/messages/ChatBox'
 import DealBox from '../../components/messages/DealBox'
+import AppointmentBox from '../../components/appointments/AppointmentBox'
 
 function ConversationPage() {
   const { t } = useTranslation()
@@ -50,6 +51,7 @@ function ConversationPage() {
       </div>
 
       <DealBox listingId={conversation.listingId} userId={user.id} />
+      <AppointmentBox conversation={conversation} userId={user.id} />
       <ChatBox conversation={conversation} userId={user.id} />
     </div>
   )

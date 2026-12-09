@@ -10,6 +10,7 @@ import { canChangeUserStatus } from '../utils/userRules'
 import { canApproveOrder, canCancelOrder } from '../utils/orderRules'
 import { seedData } from '../data/seed'
 import { answerOffer, markConversationRead, sendMessage, sendOffer, getOrderPrice } from './conversations'
+import { bookAppointment, cancelAppointment, reportAttendance, sendReminders, setAvailability } from './appointments'
 
 function addNotification(
   notifications: AppNotification[],
@@ -348,6 +349,21 @@ export function appReducer(state: AppData, action: AppAction): AppData {
           (item) => !(item.userId === action.userId && item.listingId === action.listingId),
         ),
       }
+
+    case 'appointment/availabilitySet':
+      return setAvailability(state, action.conversationId, action.userId, action.availability, action.date)
+
+    case 'appointment/booked':
+      return bookAppointment(state, action.conversationId, action.userId, action.appointmentDate, action.date)
+
+    case 'appointment/cancelled':
+      return cancelAppointment(state, action.appointmentId, action.userId, action.date)
+
+    case 'appointment/reported':
+      return reportAttendance(state, action.appointmentId, action.userId, action.result, action.date)
+
+    case 'appointment/remindersSent':
+      return sendReminders(state, action.date)
 
     default:
       return state

@@ -8,6 +8,12 @@ export type NotificationType =
   | 'offerAccepted'
   | 'offerConfirmed'
   | 'offerRejected'
+  | 'availabilitySet'
+  | 'appointmentBooked'
+  | 'appointmentCancelled'
+  | 'appointmentReminder'
+  | 'appointmentNoShow'
+  | 'appointmentLate'
 
 export type AppNotification = {
   id: number
@@ -16,6 +22,7 @@ export type AppNotification = {
   listingId: number
   orderId?: number
   buyerId?: number
+  appointmentDate?: string
   note?: string
   isRead: boolean
   createdDate: string

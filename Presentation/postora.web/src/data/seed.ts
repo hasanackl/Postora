@@ -7,6 +7,19 @@ function daysAgo(days: number): string {
   return new Date(Date.now() - days * DAY).toISOString()
 }
 
+function dayFromNow(days: number): string {
+  const date = new Date(Date.now() + days * DAY)
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${date.getFullYear()}-${month}-${day}`
+}
+
+function atHour(days: number, hour: number): string {
+  const date = new Date(Date.now() + days * DAY)
+  date.setHours(hour, 0, 0, 0)
+  return date.toISOString()
+}
+
 const DESCRIPTION =
   'Temiz kullanıldı, bakımları düzenli yapıldı. Takas düşünmüyorum. Detaylı bilgi için mesaj atabilirsiniz.'
 
@@ -126,6 +139,14 @@ export const seedData: AppData = {
     conversations: [
     { id: 1, listingId: 5, buyerId: 1, sellerId: 3, createdDate: daysAgo(2) },
     { id: 2, listingId: 17, buyerId: 3, sellerId: 1, createdDate: daysAgo(1) },
+    {
+      id: 3,
+      listingId: 1,
+      buyerId: 1,
+      sellerId: 3,
+      availability: { startDate: dayFromNow(0), endDate: dayFromNow(5), startHour: 10, endHour: 18 },
+      createdDate: daysAgo(4),
+    },
   ],
 
   messages: [
@@ -135,5 +156,12 @@ export const seedData: AppData = {
     { id: 4, conversationId: 1, senderId: 3, text: '', offer: { price: 17500, status: 'pending' }, isRead: false, createdDate: daysAgo(1.7) },
     { id: 5, conversationId: 2, senderId: 3, text: 'Kargo ile gönderiyor musunuz?', isRead: false, createdDate: daysAgo(1) },
     { id: 6, conversationId: 2, senderId: 3, text: '', offer: { price: 19000, status: 'pending' }, isRead: false, createdDate: daysAgo(0.9) },
+    { id: 7, conversationId: 3, senderId: 1, text: 'Merhaba, arabayı görmeye gelebilir miyim?', isRead: true, createdDate: daysAgo(4) },
+    { id: 8, conversationId: 3, senderId: 3, text: 'Tabii, uygun olduğum tarihleri ekledim.', isRead: true, createdDate: daysAgo(3.9) },
+  ],
+
+  appointments: [
+    { id: 1, conversationId: 3, listingId: 1, buyerId: 1, sellerId: 3, date: atHour(-2, 11), status: 'scheduled', reminderSent: true, createdDate: daysAgo(4) },
+    { id: 2, conversationId: 3, listingId: 1, buyerId: 1, sellerId: 3, date: atHour(3, 14), status: 'scheduled', reminderSent: false, createdDate: daysAgo(1) },
   ],
 }

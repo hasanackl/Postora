@@ -1,10 +1,12 @@
 import type { Listing } from './listing'
+import type { Availability } from './appointment'
 
 export type Conversation = {
   id: number
   listingId: number
   buyerId: number
   sellerId: number
+  availability?: Availability
   createdDate: string
 }
 
