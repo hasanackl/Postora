@@ -3,7 +3,7 @@ import type { SubmitEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Availability } from '../../types/appointment'
 import { formatHour, getFreeHours, toAppointmentDate } from '../../utils/appointmentRules'
-import TextInput from '../common/TextInput'
+import Calendar from './Calendar'
 import SelectInput from '../common/SelectInput'
 import Button from '../common/Button'
 
@@ -52,14 +52,17 @@ function BookingDialog({ availability, takenDates, now, today, onSubmit, onClose
           {t('appointments.book')}
         </h2>
 
-        <TextInput
-          label={t('appointments.day')}
-          type="date"
-          min={firstDay}
-          max={availability.endDate}
-          value={day}
-          onChange={(e) => {
-            setDay(e.target.value)
+        <p className="text-sm text-muted">{t('appointments.bookHint')}</p>
+
+        <Calendar
+          initialDate={firstDay}
+          minDate={firstDay}
+          maxDate={availability.endDate}
+          rangeStart={firstDay}
+          rangeEnd={availability.endDate}
+          selectedDays={[day]}
+          onSelect={(newDay) => {
+            setDay(newDay)
             setHour('')
           }}
         />

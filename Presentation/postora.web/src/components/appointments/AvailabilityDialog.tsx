@@ -3,9 +3,10 @@ import type { SubmitEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Availability } from '../../types/appointment'
 import { formatHour, isValidAvailability } from '../../utils/appointmentRules'
-import TextInput from '../common/TextInput'
 import SelectInput from '../common/SelectInput'
 import Button from '../common/Button'
+import { formatDate } from '../../utils/date'
+import Calendar from './Calendar'
 
 const HOURS = Array.from({ length: 15 }, (_, index) => index + 8)
 
@@ -17,13 +18,14 @@ type AvailabilityDialogProps = {
 }
 
 function AvailabilityDialog({ today, initial, onSubmit, onClose }: AvailabilityDialogProps) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const dialogRef = useRef<HTMLDialogElement>(null)
   const titleId = useId()
   const [form, setForm] = useState<Availability>(
     initial ?? { startDate: today, endDate: today, startHour: 10, endHour: 18 },
   )
   const [hasError, setHasError] = useState(false)
+  const [isPickingEnd, setIsPickingEnd] = useState(false)
 
   useEffect(() => {
     const dialog = dialogRef.current
@@ -33,6 +35,16 @@ function AvailabilityDialog({ today, initial, onSubmit, onClose }: AvailabilityD
   function update(changes: Partial<Availability>) {
     setForm({ ...form, ...changes })
     setHasError(false)
+  }
+
+  function pickDay(day: string) {
+    if (isPickingEnd && day >= form.startDate) {
+      update({ endDate: day })
+      setIsPickingEnd(false)
+    } else {
+      update({ startDate: day, endDate: day })
+      setIsPickingEnd(true)
+    }
   }
 
   function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
@@ -63,21 +75,25 @@ function AvailabilityDialog({ today, initial, onSubmit, onClose }: AvailabilityD
           <p className="mt-1 text-sm text-muted">{t('appointments.availabilityHint')}</p>
         </div>
 
+        <div className="flex flex-col gap-2">
+          <p className="text-sm font-medium">{t('appointments.rangeHint')}</p>
+          <Calendar
+            initialDate={form.startDate}
+            minDate={today}
+            rangeStart={form.startDate}
+            rangeEnd={form.endDate}
+            selectedDays={[form.startDate, form.endDate]}
+            onSelect={pickDay}
+          />
+          <p className="text-sm text-muted">
+            {t('appointments.selectedRange', {
+              start: formatDate(`${form.startDate}T00:00`, i18n.language),
+              end: formatDate(`${form.endDate}T00:00`, i18n.language),
+            })}
+          </p>
+        </div>
+
         <div className="grid grid-cols-2 gap-3">
-          <TextInput
-            label={t('appointments.startDate')}
-            type="date"
-            min={today}
-            value={form.startDate}
-            onChange={(e) => update({ startDate: e.target.value })}
-          />
-          <TextInput
-            label={t('appointments.endDate')}
-            type="date"
-            min={form.startDate}
-            value={form.endDate}
-            onChange={(e) => update({ endDate: e.target.value })}
-          />
           <SelectInput
             label={t('appointments.startHour')}
             value={form.startHour}
