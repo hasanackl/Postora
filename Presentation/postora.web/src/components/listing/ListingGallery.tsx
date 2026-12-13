@@ -23,8 +23,11 @@ function ListingGallery({ photos, title, placeholderIcon }: ListingGalleryProps)
   if (photoCount === 0) {
     return (
       <div className={frameClass}>
-        <div className="h-72 sm:h-[440px] grid place-items-center rounded-[14px] bg-mint text-primary text-7xl">
-          <FontAwesomeIcon icon={placeholderIcon} />
+        <div className="relative h-72 sm:h-[440px] grid place-items-center rounded-[14px] bg-mint text-primary">
+          <div className="absolute inset-0 opacity-70 [background-image:radial-gradient(circle,rgba(255,255,255,0.9)_1.5px,transparent_1.5px)] [background-size:18px_18px]" />
+          <span className="relative w-36 h-36 grid place-items-center rounded-full bg-white/80 shadow-sm text-6xl">
+            <FontAwesomeIcon icon={placeholderIcon} />
+          </span>
         </div>
       </div>
     )
@@ -57,6 +60,7 @@ function ListingGallery({ photos, title, placeholderIcon }: ListingGalleryProps)
           alt={t('gallery.photoAlt', { title, index: selectedIndex + 1, total: photoCount })}
           className="w-full h-full object-cover"
         />
+        <div className="absolute inset-0 bg-linear-to-t from-ink/30 via-transparent to-transparent pointer-events-none" />
 
         {photoCount > 1 && (
           <>
@@ -69,13 +73,13 @@ function ListingGallery({ photos, title, placeholderIcon }: ListingGalleryProps)
           </>
         )}
 
-        <span className="absolute right-3.5 bottom-3.5 px-2.5 py-1 rounded-lg bg-ink/75 text-white text-[13px] tabular-nums">
+        <span className="absolute right-3.5 bottom-3.5 px-2.5 py-1 rounded-lg bg-ink/60 backdrop-blur-sm text-white text-[13px] tabular-nums">
           {selectedIndex + 1} / {photoCount}
         </span>
       </div>
 
       {photoCount > 1 && (
-        <div className="flex gap-2 overflow-x-auto">
+        <div className="flex gap-2.5 p-1 overflow-x-auto">
           {photos.map((photo, index) => (
             <button
               key={index}
@@ -83,8 +87,8 @@ function ListingGallery({ photos, title, placeholderIcon }: ListingGalleryProps)
               onClick={() => setSelectedIndex(index)}
               aria-label={t('gallery.showPhoto', { index: index + 1 })}
               aria-current={index === selectedIndex ? 'true' : undefined}
-              className={`shrink-0 w-20 h-16 overflow-hidden rounded-lg border-2 ${
-                index === selectedIndex ? 'border-primary' : 'border-transparent opacity-70 hover:opacity-100'
+              className={`shrink-0 w-20 h-16 overflow-hidden rounded-xl transition ${
+                index === selectedIndex ? 'ring-2 ring-primary ring-offset-2' : 'opacity-60 hover:opacity-100'
               }`}
             >
               <img src={photo} alt="" className="w-full h-full object-cover" />

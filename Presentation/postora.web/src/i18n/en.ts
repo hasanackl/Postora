@@ -504,6 +504,7 @@ export const en = {
     yourListing: 'This is your listing.',
     messageSeller: 'Send message',
     soldNotice: 'This listing was sold and is no longer public. Only you can see it.',
+    seller: 'Seller',
   },
   gallery: {
     label: 'Photo gallery',
@@ -648,6 +649,7 @@ export const en = {
     dataExported: 'Data exported.',
     dataReset: 'Data was reset to the demo data.',
     offerConfirmed: 'You confirmed the deal.',
+    phoneCopied: 'Phone number copied.',
   },
   validation: {
     availability: 'The start date cannot be in the past or after the end date. The end hour must be after the start hour.',

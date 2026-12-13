@@ -506,6 +506,7 @@ export const tr: typeof en = {
     yourListing: 'Bu senin ilanın.',
     messageSeller: 'Mesaj gönder',
     soldNotice: 'Bu ilan satıldı ve yayından kalktı. Sadece sen görebilirsin.',
+    seller: 'Satıcı',
   },
   gallery: {
     label: 'Fotoğraf galerisi',
@@ -650,6 +651,7 @@ export const tr: typeof en = {
     dataExported: 'Veriler dışa aktarıldı.',
     dataReset: 'Veriler demo verisine sıfırlandı.',
     offerConfirmed: 'Anlaşmayı onayladın.',
+    phoneCopied: 'Telefon numarası kopyalandı.',
   },
   validation: {
     availability: 'Başlangıç tarihi bugünden önce olamaz, bitiş tarihi de başlangıçtan önce olamaz. Bitiş saati başlangıç saatinden sonra olmalı.',
