@@ -8,9 +8,9 @@ type PanelNavProps = {
   label: string
 }
 
-const baseClass = 'flex items-center gap-3 h-11 px-3.5 rounded-xl text-sm font-medium'
-const activeClass = 'bg-primary text-white'
-const passiveClass = 'text-primary-dark hover:bg-mint'
+const baseClass = 'flex items-center gap-3 h-11 px-3.5 rounded-xl text-sm font-medium transition'
+const activeClass = 'bg-primary text-white shadow-md shadow-primary/25'
+const passiveClass = 'text-primary-dark hover:bg-mint hover:translate-x-1'
 
 function PanelNav({ items, label }: PanelNavProps) {
   const { t } = useTranslation()
