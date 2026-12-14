@@ -4,6 +4,8 @@ import FeaturedListingsSection from '../../components/home/FeaturedListingsSecti
 import LatestListingsSection from '../../components/home/LatestListingsSection'
 import SellCtaSection from '../../components/home/SellCtaSection'
 import Reveal from '../../components/common/Reveal'
+import RecentlyViewedSection from '../../components/home/RecentlyViewedSection'
+import CitiesSection from '../../components/home/CitiesSection'
 
 function HomePage() {
   return (
@@ -12,7 +14,11 @@ function HomePage() {
       <Reveal>
         <CategoriesSection />
       </Reveal>
+      <RecentlyViewedSection />
       <FeaturedListingsSection />
+      <Reveal>
+        <CitiesSection />
+      </Reveal>
       <LatestListingsSection />
       <Reveal>
         <SellCtaSection />

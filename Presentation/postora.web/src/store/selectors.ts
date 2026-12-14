@@ -73,6 +73,20 @@ export function selectFeaturedListings(data: AppData, count: number): ListingVie
     .slice(0, count)
 }
 
+export function selectTopCities(data: AppData, count: number) {
+  const listings = data.listings.filter((listing) => isPublished(data, listing))
+
+  return data.cities
+    .map((city) => ({
+      id: city.id,
+      name: city.name,
+      count: listings.filter((listing) => listing.cityId === city.id).length,
+    }))
+    .filter((city) => city.count > 0)
+    .sort((a, b) => b.count - a.count)
+    .slice(0, count)
+}
+
 export function selectListingsByIds(data: AppData, ids: number[]): ListingView[] {
   return data.listings
     .filter((listing) => ids.includes(listing.id) && isPublished(data, listing))

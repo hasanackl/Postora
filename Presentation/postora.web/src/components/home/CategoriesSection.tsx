@@ -3,11 +3,13 @@ import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { useAppData } from '../../hooks/useAppData'
 import { CATEGORY_ICONS, DEFAULT_CATEGORY_ICON, getCategoryColors } from '../../constants/categoryIcons'
+import { selectApprovedListings } from '../../store/selectors'
 
 function CategoriesSection() {
   const { t, i18n } = useTranslation()
   const { data } = useAppData()
   const categories = data.categories
+  const listings = selectApprovedListings(data)
   const isTr = i18n.language === 'tr'
 
   return (
@@ -18,8 +20,10 @@ function CategoriesSection() {
 
       <div className="grid grid-cols-[repeat(auto-fill,minmax(130px,1fr))] gap-3">
         {categories.map((category) => {
-          const colors = getCategoryColors(category.icon)
 
+          const colors = getCategoryColors(category.icon)
+          const count = listings.filter((listing) => listing.categoryId === category.id).length
+          
           return (
             <Link
               key={category.id}
@@ -31,7 +35,10 @@ function CategoriesSection() {
               >
                 <FontAwesomeIcon icon={CATEGORY_ICONS[category.icon] ?? DEFAULT_CATEGORY_ICON} />
               </span>
-              {isTr ? category.nameTr : category.nameEn}
+              <span className="text-center leading-tight">
+                {isTr ? category.nameTr : category.nameEn}
+                <span className="block mt-1 text-xs font-normal text-muted">{t('home.categories.count', { count })}</span>
+              </span>
             </Link>
           )
         })}

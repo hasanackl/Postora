@@ -176,6 +176,7 @@ export const tr: typeof en = {
     emptyText: 'Bir ilanda "Mesaj gönder" butonuna basarak satıcıyla konuşabilirsin.',
     notFound: 'Bu konuşma bulunamadı.',
     deletedListing: 'Bu ilan silinmiş.',
+    you: 'Sen: {{text}}',
     history: 'Mesaj geçmişi',
     start: 'İlk mesajı sen yaz.',
     placeholder: 'Mesaj yaz',
@@ -454,9 +455,12 @@ export const tr: typeof en = {
       text: 'Araba, ev, telefon ya da koltuk. İlanını dakikalar içinde ver, beğendiklerini favorine ekle, güvenle sipariş ver.',
       sampleFlat: 'Kiralık 2+1 daire',
       favorited: 'Favorilere eklendi',
+      popular: 'Popüler aramalar',
     },
     categories: {
       title: 'Kategoriler',
+      count_one: '{{count}} ilan',
+      count_other: '{{count}} ilan',
     },
     listings: {
       title: 'Son eklenen ilanlar',
@@ -466,6 +470,17 @@ export const tr: typeof en = {
     featured: {
       title: 'Öne çıkan ilanlar',
       subtitle: 'Şu an en çok favoriye eklenen ilanlar',
+    },
+    recent: {
+      title: 'Son baktıkların',
+      subtitle: 'İncelediğin ilanlara buradan geri dön',
+      clear: 'Temizle',
+    },
+    cities: {
+      title: 'Şehrine göre keşfet',
+      subtitle: 'En çok ilanın olduğu şehirler',
+      count_one: '{{count}} ilan',
+      count_other: '{{count}} ilan',
     },
     cta: {
       title: 'Satacak bir şeyin mi var?',

@@ -31,7 +31,7 @@ function MessagesPage() {
       ) : (
         <ul className="flex flex-col gap-2.5">
           {conversations.map((conversation) => (
-            <ConversationRow key={conversation.id} conversation={conversation} />
+            <ConversationRow key={conversation.id} conversation={conversation} userId={user.id} />
           ))}
         </ul>
       )}

@@ -174,6 +174,7 @@ export const en = {
     emptyText: 'Use the "Send message" button on a listing to talk to the seller.',
     notFound: 'This conversation was not found.',
     deletedListing: 'This listing was deleted.',
+    you: 'You: {{text}}',
     history: 'Message history',
     start: 'Write the first message.',
     placeholder: 'Write a message',
@@ -452,9 +453,12 @@ export const en = {
       text: 'A car, a home, a phone or a sofa. Post your listing in minutes, save what you like to favorites and order with confidence.',
       sampleFlat: '2+1 flat for rent',
       favorited: 'Added to favorites',
+      popular: 'Popular searches',
     },
       categories: {
         title: 'Categories',
+        count_one: '{{count}} listing',
+        count_other: '{{count}} listings',
     },
       listings: {
           title: 'Latest listings',
@@ -465,6 +469,17 @@ export const en = {
           title: 'Featured listings',
           subtitle: 'The most favorited listings right now',
     },
+      recent: {
+          title: 'Recently viewed',
+          subtitle: 'Jump back to the listings you checked',
+          clear: 'Clear',
+      },
+      cities: {
+          title: 'Explore by city',
+          subtitle: 'Cities with the most listings',
+          count_one: '{{count}} listing',
+          count_other: '{{count}} listings',
+      },
       cta: {
           title: 'Have something to sell?',
           text: 'Post your listing for free in a few minutes and reach buyers across Turkey.',

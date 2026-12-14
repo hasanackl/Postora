@@ -79,13 +79,15 @@ function ChatBox({ conversation, userId }: ChatBoxProps) {
   }
 
   return (
-    <div className="rounded-2xl bg-white border border-line">
+    <div className="overflow-hidden rounded-2xl bg-white border border-line shadow-sm">
       <ul
         ref={listRef}
         aria-label={t('messages.history')}
-        className="h-[50vh] min-h-64 p-4 flex flex-col gap-3 overflow-y-auto"
+        className="h-[55vh] min-h-72 p-4 sm:p-5 flex flex-col gap-3.5 overflow-y-auto bg-page [background-image:radial-gradient(rgb(14_77_60/0.06)_1px,transparent_1px)] [background-size:18px_18px]"
       >
-        {messages.length === 0 && <li className="m-auto text-sm text-muted">{t('messages.start')}</li>}
+        {messages.length === 0 && (
+          <li className="m-auto px-4 py-2 rounded-full bg-white text-sm text-muted shadow-sm">{t('messages.start')}</li>
+        )}
         {messages.map((message) => {
           const isConfirm = canConfirmOffer(message, userId)
 
@@ -112,22 +114,27 @@ function ChatBox({ conversation, userId }: ChatBoxProps) {
       {listing && <QuickReplies isSeller={userId === sellerId} onPick={sendText} />}
 
       {listing && (
-        <form onSubmit={handleSubmit} className="p-3 flex gap-2">
+        <form onSubmit={handleSubmit} className="p-3 flex gap-2 bg-white">
           <input
             value={text}
             onChange={(e) => setText(e.target.value)}
             maxLength={500}
             aria-label={t('messages.placeholder')}
             placeholder={t('messages.placeholder')}
-            className={`h-11 px-3.5 min-w-0 ${controlClass} ${controlNormalClass}`}
+            className={`h-11 px-4 min-w-0 rounded-full! ${controlClass} ${controlNormalClass}`}
           />
           {canOffer && (
-            <Button variant="secondary" onClick={() => setIsOfferOpen(true)} aria-label={t('messages.makeOffer')}>
+            <Button
+              variant="secondary"
+              onClick={() => setIsOfferOpen(true)}
+              aria-label={t('messages.makeOffer')}
+              className="shrink-0 whitespace-nowrap"
+            >
               <FontAwesomeIcon icon={faTag} />
               <span className="hidden sm:inline">{t('messages.makeOffer')}</span>
             </Button>
           )}
-          <Button type="submit" disabled={!text.trim()} aria-label={t('messages.send')}>
+          <Button type="submit" disabled={!text.trim()} aria-label={t('messages.send')} className="shrink-0">
             <FontAwesomeIcon icon={faPaperPlane} />
             <span className="hidden sm:inline">{t('messages.send')}</span>
           </Button>

@@ -1,9 +1,26 @@
+import { useState } from 'react'
+import type { SubmitEvent } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faCar, faHouse, faHeart } from '@fortawesome/free-solid-svg-icons'
+import { faCar, faHouse, faHeart, faMagnifyingGlass, faArrowTrendUp } from '@fortawesome/free-solid-svg-icons'
+
+const POPULAR_SEARCHES = ['iPhone', 'MacBook', 'PlayStation', 'Golf', '2+1']
 
 function HeroSection() {
   const { t } = useTranslation()
+  const navigate = useNavigate()
+  const [query, setQuery] = useState('')
+
+  function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
+    e.preventDefault()
+
+    const params = new URLSearchParams()
+    const trimmed = query.trim()
+    if (trimmed) params.set('q', trimmed)
+
+    navigate({ pathname: '/listings', search: params.toString() })
+  }
 
   return (
     <section className="relative isolate overflow-hidden bg-linear-to-br from-primary-dark via-primary to-[#17795c] text-page">
@@ -25,6 +42,46 @@ function HeroSection() {
           <p className="animate-fade-up [animation-delay:240ms] max-w-[520px] text-base lg:text-lg leading-relaxed text-sage">
             {t('home.hero.text')}
           </p>
+          <form
+            onSubmit={handleSubmit}
+            role="search"
+            className="animate-fade-up [animation-delay:360ms] max-w-[560px] mt-2 p-1.5 hidden sm:flex items-center rounded-2xl bg-white shadow-xl shadow-primary-dark/30"
+          >
+            <label htmlFor="hero-search" className="sr-only">
+              {t('header.searchLabel')}
+            </label>
+            <FontAwesomeIcon icon={faMagnifyingGlass} className="ml-3 text-muted" />
+            <input
+              id="hero-search"
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={t('header.searchPlaceholder')}
+              className="flex-1 min-w-0 h-12 px-3 text-ink outline-none"
+            />
+            <button
+              type="submit"
+              className="h-12 px-5 sm:px-7 rounded-xl bg-accent text-white font-semibold transition hover:brightness-110"
+            >
+              {t('header.search')}
+            </button>
+          </form>
+
+          <div className="animate-fade-up [animation-delay:480ms] flex flex-wrap items-center gap-2 text-sm">
+            <span className="flex items-center gap-1.5 text-sage">
+              <FontAwesomeIcon icon={faArrowTrendUp} />
+              {t('home.hero.popular')}
+            </span>
+            {POPULAR_SEARCHES.map((term) => (
+              <Link
+                key={term}
+                to={`/listings?q=${encodeURIComponent(term)}`}
+                className="px-3 py-1 rounded-full bg-white/10 border border-white/20 text-white transition hover:bg-white hover:text-primary"
+              >
+                {term}
+              </Link>
+            ))}
+          </div>
         </div>
 
         <div aria-hidden="true" className="hidden lg:block relative w-[400px] shrink-0 h-60">

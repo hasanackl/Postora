@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
@@ -32,6 +32,7 @@ import OrderButton from '../../components/listing/OrderButton'
 import ContactSellerButton from '../../components/listing/ContactSellerButton'
 import MessageSellerButton from '../../components/listing/MessageSellerButton'
 import { getOrderPrice } from '../../store/conversations'
+import { addRecentlyViewed } from '../../utils/recentlyViewed'
 
 const SIMILAR_COUNT = 4
 
@@ -74,6 +75,12 @@ function ListingDetailPage() {
     () => (listing ? selectSimilarListings(data, listing, SIMILAR_COUNT) : []),
     [data, listing],
   )
+
+  const hasListing = listing !== null
+
+  useEffect(() => {
+    if (hasListing) addRecentlyViewed(listingId)
+  }, [hasListing, listingId])
 
   if (!listing) {
     return (
