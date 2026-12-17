@@ -185,7 +185,10 @@ function ListingDetailPage() {
             <FavoriteButton listingId={listing.id} variant="full" />
           </div>
 
-          <div className={`${boxClass} flex items-center gap-3.5`}>
+          <Link
+            to={`/sellers/${listing.ownerId}`}
+            className={`${boxClass} group flex items-center gap-3.5 transition hover:border-sage hover:shadow-md`}
+          >
             <span className="w-[52px] h-[52px] shrink-0 flex items-center justify-center rounded-full bg-primary text-sand font-heading text-xl font-bold ring-4 ring-mint">
               {getInitials(listing.sellerName)}
             </span>
@@ -199,7 +202,11 @@ function ListingDetailPage() {
                 })}
               </p>
             </div>
-          </div>
+            <FontAwesomeIcon
+              icon={faChevronRight}
+              className="text-sm text-muted transition group-hover:translate-x-1 group-hover:text-primary"
+            />
+          </Link>
 
           <div className="flex items-start gap-3 px-[18px] py-4 rounded-[18px] bg-mint text-primary-dark text-sm leading-normal">
             <span className="w-9 h-9 shrink-0 grid place-items-center rounded-full bg-white text-primary">

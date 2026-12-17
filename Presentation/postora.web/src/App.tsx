@@ -7,6 +7,7 @@ import PermissionRoute from './components/routes/PermissionRoute'
 import HomePage from './pages/public/HomePage'
 import ListingsPage from './pages/public/ListingsPage'
 import ListingDetailPage from './pages/public/ListingDetailPage'
+import SellerPage from './pages/public/SellerPage'
 import LoginPage from './pages/public/LoginPage'
 import RegisterPage from './pages/public/RegisterPage'
 import UnauthorizedPage from './pages/public/UnauthorizedPage'
@@ -39,6 +40,7 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/listings" element={<ListingsPage />} />
           <Route path="/listings/:id" element={<ListingDetailPage />} />
+          <Route path="/sellers/:id" element={<SellerPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/admin/login" element={<AdminLoginPage />} />
