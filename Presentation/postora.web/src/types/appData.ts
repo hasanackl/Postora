@@ -10,6 +10,7 @@ import type { District } from './district'
 import type { Subcategory } from './subcategory'
 import type { Conversation, Message } from './conversation'
 import type { Appointment } from './appointment'
+import type { Review } from './review'
 
 export type AppData = {
   users: StoredUser[]
@@ -25,4 +26,5 @@ export type AppData = {
   conversations: Conversation[]
   messages: Message[]
   appointments: Appointment[]
+  reviews: Review[]
 }

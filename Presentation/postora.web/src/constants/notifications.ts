@@ -12,6 +12,7 @@ import {
   faBell,
   faUserXmark,
   faUserClock,
+  faStar,
 } from '@fortawesome/free-solid-svg-icons'
 import type { NotificationType } from '../types/notification'
 
@@ -31,4 +32,5 @@ export const NOTIFICATION_STYLES: Record<NotificationType, { icon: IconDefinitio
   appointmentReminder: { icon: faBell, className: 'bg-sand text-[#8a2e08]' },
   appointmentNoShow: { icon: faUserXmark, className: 'bg-accent/10 text-accent' },
   appointmentLate: { icon: faUserClock, className: 'bg-sand text-[#8a2e08]' },
+  reviewReceived: { icon: faStar, className: 'bg-sand text-[#8a2e08]' },
 }

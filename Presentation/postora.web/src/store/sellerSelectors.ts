@@ -1,6 +1,7 @@
 import type { AppData } from '../types/appData'
 import type { SellerProfile } from '../types/seller'
 import { selectApprovedListings } from './selectors'
+import { selectReviewSummary, selectSellerReviews } from './reviewSelectors'
 
 const HOUR = 60 * 60 * 1000
 
@@ -41,5 +42,7 @@ export function selectSellerProfile(data: AppData, sellerId: number): SellerProf
     soldCount: data.orders.filter((order) => order.sellerId === sellerId && order.status === 'approved').length,
     replyHours: getReplyHours(data, sellerId),
     listings: selectApprovedListings(data).filter((listing) => listing.ownerId === sellerId),
+    reviewSummary: selectReviewSummary(data, sellerId),
+    reviews: selectSellerReviews(data, sellerId),
   }
 }

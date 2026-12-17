@@ -105,6 +105,9 @@ export const seedData: AppData = {
     { id: 22, title: 'Spor ayakkabı, 42 numara, sıfır', description: DESCRIPTION, price: 1750, categoryId: 5, subcategoryId: 21, cityId: 26, districtId: 2046, ownerId: 1, photos: [], status: 'approved', createdDate: daysAgo(12), updatedDate: daysAgo(12) },
     { id: 23, title: 'Dört kişilik kamp çadırı', description: DESCRIPTION, price: 3600, categoryId: 6, subcategoryId: 24, cityId: 42, districtId: 1827, ownerId: 3, photos: [], status: 'approved', createdDate: daysAgo(13), updatedDate: daysAgo(13) },
     { id: 24, title: 'Akustik gitar, kılıfıyla', description: DESCRIPTION, price: 4900, categoryId: 6, subcategoryId: 25, cityId: 35, districtId: 1448, ownerId: 1, photos: [], status: 'approved', createdDate: daysAgo(14), updatedDate: daysAgo(14) },
+    { id: 25, title: 'Kablosuz kulaklık, kutusunda', description: DESCRIPTION, price: 2900, categoryId: 3, subcategoryId: 14, cityId: 35, districtId: 1448, ownerId: 3, photos: [], status: 'sold', createdDate: daysAgo(30), updatedDate: daysAgo(20) },
+    { id: 26, title: 'Ahşap kitaplık, beş raflı', description: DESCRIPTION, price: 1800, categoryId: 4, subcategoryId: 15, cityId: 35, districtId: 1448, ownerId: 3, photos: [], status: 'sold', createdDate: daysAgo(28), updatedDate: daysAgo(15) },
+    { id: 27, title: 'Koşu bandı, katlanabilir', description: DESCRIPTION, price: 8500, categoryId: 6, subcategoryId: 26, cityId: 35, districtId: 1448, ownerId: 3, photos: [], status: 'sold', createdDate: daysAgo(18), updatedDate: daysAgo(5) },
   ],
   
   favorites: [
@@ -116,6 +119,9 @@ export const seedData: AppData = {
     { id: 1, listingId: 3, buyerId: 1, sellerId: 3, price: 32000, status: 'pending', delivery: { method: 'shipping', fullName: 'Ahmet Yılmaz', phone: '05321234567', cityId: 34, districtId: 1421, address: 'Caferağa Mah. Moda Cad. No: 12 Daire: 4', note: '' }, createdDate: daysAgo(0), updatedDate: daysAgo(0) },
     { id: 2, listingId: 6, buyerId: 3, sellerId: 1, price: 41500, status: 'approved', delivery: { method: 'shipping', fullName: 'Mehmet Demir', phone: '05447654321', cityId: 35, districtId: 1448, address: 'Bostanlı Mah. Cemal Gürsel Cad. No: 210 Daire: 7', note: 'Akşam 18.00 sonrası teslim edilirse sevinirim.' }, createdDate: daysAgo(2), updatedDate: daysAgo(1) },
     { id: 3, listingId: 4, buyerId: 3, sellerId: 1, price: 14750, status: 'cancelled', delivery: { method: 'pickup', fullName: 'Mehmet Demir', phone: '05447654321', cityId: null, districtId: null, address: '', note: 'Hafta sonu gelip alabilirim.' }, createdDate: daysAgo(2), updatedDate: daysAgo(2) },
+    { id: 4, listingId: 25, buyerId: 1, sellerId: 3, price: 2900, status: 'approved', delivery: { method: 'pickup', fullName: 'Ahmet Yılmaz', phone: '05321234567', cityId: null, districtId: null, address: '', note: '' }, createdDate: daysAgo(21), updatedDate: daysAgo(20) },
+    { id: 5, listingId: 26, buyerId: 4, sellerId: 3, price: 1800, status: 'approved', delivery: { method: 'pickup', fullName: 'Zeynep Arslan', phone: '05059876543', cityId: null, districtId: null, address: '', note: '' }, createdDate: daysAgo(16), updatedDate: daysAgo(15) },
+    { id: 6, listingId: 27, buyerId: 1, sellerId: 3, price: 8500, status: 'approved', delivery: { method: 'pickup', fullName: 'Ahmet Yılmaz', phone: '05321234567', cityId: null, districtId: null, address: '', note: '' }, createdDate: daysAgo(6), updatedDate: daysAgo(5) },
   ],
 
   notifications: [
@@ -163,5 +169,10 @@ export const seedData: AppData = {
   appointments: [
     { id: 1, conversationId: 3, listingId: 1, buyerId: 1, sellerId: 3, date: atHour(-2, 11), status: 'scheduled', reminderSent: true, createdDate: daysAgo(4) },
     { id: 2, conversationId: 3, listingId: 1, buyerId: 1, sellerId: 3, date: atHour(3, 14), status: 'scheduled', reminderSent: false, createdDate: daysAgo(1) },
+  ],
+
+  reviews: [
+    { id: 1, orderId: 4, listingId: 25, reviewerId: 1, sellerId: 3, rating: 5, text: 'Ürün anlatıldığı gibiydi, teslimat da çok hızlı oldu. Teşekkürler.', createdDate: daysAgo(19) },
+    { id: 2, orderId: 5, listingId: 26, reviewerId: 4, sellerId: 3, rating: 4, text: 'Kitaplık sağlam, rafta küçük bir çizik vardı ama satıcı önceden söylemişti.', createdDate: daysAgo(14) },
   ],
 }

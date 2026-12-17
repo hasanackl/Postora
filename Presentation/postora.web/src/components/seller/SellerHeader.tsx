@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faBolt, faCalendarDays, faClock, faHandshake, faLocationDot, faTag } from '@fortawesome/free-solid-svg-icons'
+import { faBolt, faCalendarDays, faClock, faHandshake, faLocationDot, faStar, faTag } from '@fortawesome/free-solid-svg-icons'
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core'
 import type { SellerProfile } from '../../types/seller'
 import { getInitials } from '../../utils/getInitials'
+import { formatRating } from '../../utils/reviewRules'
 import { getButtonClass } from '../../constants/buttonStyles'
 import Badge from '../common/Badge'
 
@@ -36,8 +37,8 @@ type SellerHeaderProps = {
 }
 
 function SellerHeader({ seller, isOwn }: SellerHeaderProps) {
-  const { t } = useTranslation()
-  const { replyHours } = seller
+  const { t, i18n } = useTranslation()
+  const { replyHours, reviewSummary } = seller
   const isFast = replyHours !== null && replyHours <= FAST_REPLY_HOURS
 
   function getReplyText() {
@@ -71,10 +72,19 @@ function SellerHeader({ seller, isOwn }: SellerHeaderProps) {
                 </Badge>
               )}
             </div>
-            <p className="mt-1 flex items-center gap-1.5 text-sm text-muted">
-              <FontAwesomeIcon icon={faLocationDot} className="text-xs" />
-              {seller.cityName}
-            </p>
+            <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
+              {reviewSummary.average !== null && (
+                <p className="flex items-center gap-1.5">
+                  <FontAwesomeIcon icon={faStar} className="text-amber-500" />
+                  <strong className="text-ink">{formatRating(reviewSummary.average, i18n.language)}</strong>
+                  {t('reviews.count', { count: reviewSummary.count })}
+                </p>
+              )}
+              <p className="flex items-center gap-1.5">
+                <FontAwesomeIcon icon={faLocationDot} className="text-xs" />
+                {seller.cityName}
+              </p>
+            </div>
           </div>
 
           {isOwn && (

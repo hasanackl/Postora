@@ -1,4 +1,5 @@
 import type { ListingView } from './listing'
+import type { ReviewSummary, ReviewView } from './review'
 
 export type SellerProfile = {
   id: number
@@ -8,4 +9,6 @@ export type SellerProfile = {
   soldCount: number
   replyHours: number | null
   listings: ListingView[]
+  reviewSummary: ReviewSummary
+  reviews: ReviewView[]
 }

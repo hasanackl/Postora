@@ -1,3 +1,5 @@
+import type { ReviewSummary } from './review'
+
 export type ListingStatus = 'draft' | 'pending' | 'approved' | 'rejected' | 'archived' | 'sold'
 
 export type Listing = {
@@ -35,6 +37,7 @@ export type ListingDetail = ListingView & {
   sellerPhone: string
   sellerMemberSince: number
   sellerListingCount: number
+  sellerReviews: ReviewSummary
 }
 
 export type ModerationListing = ListingView & {

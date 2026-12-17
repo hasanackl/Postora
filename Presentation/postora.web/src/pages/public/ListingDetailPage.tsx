@@ -12,6 +12,7 @@ import {
   faLayerGroup,
   faLocationDot,
   faAlignLeft,
+  faStar,
 } from '@fortawesome/free-solid-svg-icons'
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core'
 import { useAppData } from '../../hooks/useAppData'
@@ -19,6 +20,7 @@ import { selectListingDetail, selectSimilarListings } from '../../store/selector
 import { formatPrice } from '../../utils/formatPrice'
 import { formatDate } from '../../utils/date'
 import { getInitials } from '../../utils/getInitials'
+import { formatRating } from '../../utils/reviewRules'
 import { CATEGORY_ICONS, DEFAULT_CATEGORY_ICON } from '../../constants/categoryIcons'
 import { getButtonClass } from '../../constants/buttonStyles'
 import FavoriteButton from '../../components/listing/FavoriteButton'
@@ -195,6 +197,13 @@ function ListingDetailPage() {
             <div className="flex-1 min-w-0">
               <p className="text-xs font-medium uppercase tracking-[0.8px] text-muted">{t('listingDetail.seller')}</p>
               <p className="font-heading text-lg font-bold">{listing.sellerName}</p>
+              {listing.sellerReviews.average !== null && (
+                <p className="flex items-center gap-1.5 text-[13px] text-muted">
+                  <FontAwesomeIcon icon={faStar} className="text-amber-500" />
+                  <strong className="text-ink">{formatRating(listing.sellerReviews.average, i18n.language)}</strong>
+                  {t('reviews.count', { count: listing.sellerReviews.count })}
+                </p>
+              )}
               <p className="text-[13px] text-muted">
                 {t('listingDetail.memberSince', {
                   year: listing.sellerMemberSince,

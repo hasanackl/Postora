@@ -9,6 +9,7 @@ import { selectOrders } from '../../store/selectors'
 import type { OrderRole, OrderView } from '../../types/order'
 import { getButtonClass } from '../../constants/buttonStyles'
 import OrderRow from '../../components/orders/OrderRow'
+import ReviewDialog from '../../components/orders/ReviewDialog'
 import EmptyState from '../../components/common/EmptyState'
 import ConfirmDialog from '../../components/common/ConfirmDialog'
 
@@ -28,11 +29,13 @@ function OrdersPage() {
   const toast = useToast()
   const [searchParams, setSearchParams] = useSearchParams()
   const [cancelTarget, setCancelTarget] = useState<OrderView | null>(null)
+  const [reviewTarget, setReviewTarget] = useState<OrderView | null>(null)
 
   if (!user) {
     return null
   }
 
+  const userId = user.id
   const role: OrderRole = searchParams.get('tab') === 'sales' ? 'seller' : 'buyer'
   const purchases = selectOrders(data, user.id, 'buyer')
   const sales = selectOrders(data, user.id, 'seller')
@@ -48,6 +51,14 @@ function OrdersPage() {
     dispatch({ type: 'order/cancelled', orderId: cancelTarget.id, date: new Date().toISOString() })
     toast.success('toast.orderCancelled')
     setCancelTarget(null)
+  }
+
+  function submitReview(rating: number, text: string) {
+    if (!reviewTarget) return
+
+    dispatch({ type: 'review/added', orderId: reviewTarget.id, userId, rating, text, date: new Date().toISOString() })
+    toast.success('toast.reviewAdded')
+    setReviewTarget(null)
   }
 
   return (
@@ -95,7 +106,7 @@ function OrdersPage() {
       ) : (
         <ul className="flex flex-col gap-3">
           {orders.map((order) => (
-            <OrderRow key={order.id} order={order} role={role} onCancel={setCancelTarget} />
+            <OrderRow key={order.id} order={order} role={role} onCancel={setCancelTarget} onReview={setReviewTarget} />
           ))}
         </ul>
       )}
@@ -109,6 +120,10 @@ function OrdersPage() {
         onConfirm={confirmCancel}
         onCancel={() => setCancelTarget(null)}
       />
+
+      {reviewTarget && (
+        <ReviewDialog order={reviewTarget} onSubmit={submitReview} onClose={() => setReviewTarget(null)} />
+      )}
     </div>
   )
 }

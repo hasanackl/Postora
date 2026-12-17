@@ -8,6 +8,7 @@ import type { NotificationView } from '../types/notification'
 import { canEditListing } from '../utils/listingStatus'
 import type { AdminReport } from '../types/report'
 import type { AuditLog, AuditLogView, AuditSort, AuditTargetFilter } from '../types/auditLog'
+import { selectReviewSummary } from './reviewSelectors'
 
 export function toPublicUser(user: StoredUser): User {
   return {
@@ -117,6 +118,7 @@ export function selectListingDetail(data: AppData, id: number, viewerId: number 
     sellerPhone: owner?.phone ?? '',
     sellerMemberSince: owner ? new Date(owner.createdDate).getFullYear() : 0,
     sellerListingCount: ownerListingCount,
+    sellerReviews: selectReviewSummary(data, listing.ownerId),
   }
 }
 
@@ -176,6 +178,7 @@ export function selectOrders(data: AppData, userId: number, role: OrderRole): Or
         ...order,
         ...getOrderListingInfo(data, order),
         otherPartyName: otherParty?.fullName ?? '',
+        review: data.reviews.find((item) => item.orderId === order.id),
       }
     })
 }
@@ -204,6 +207,8 @@ export function selectNotifications(data: AppData, userId: number): Notification
         link = `/listings/${notification.listingId}`
       } else if (notification.type === 'listingRejected') {
         link = listing && canEditListing(listing) ? `/my-listings/${listing.id}/edit` : '/my-listings'
+      } else if (notification.type === 'reviewReceived') {
+        link = `/sellers/${userId}`
       } else if (notification.buyerId) {
         link = `/messages/${notification.listingId}/${notification.buyerId}`
       } else {

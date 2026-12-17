@@ -1,3 +1,5 @@
+import type { Review } from './review'
+
 export type DeliveryMethod = 'shipping' | 'pickup'
 
 export type OrderDelivery = {
@@ -33,6 +35,7 @@ export type OrderView = Order & {
   categoryIcon: string
   otherPartyName: string
   deliveryLocation: string
+  review?: Review
 }
 
 export type OrderFilter = OrderStatus | 'all'

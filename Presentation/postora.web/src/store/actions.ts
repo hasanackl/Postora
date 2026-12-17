@@ -34,3 +34,4 @@ export type AppAction =
   | { type: 'appointment/cancelled'; appointmentId: number; userId: number; date: string }
   | { type: 'appointment/reported'; appointmentId: number; userId: number; result: AttendanceResult; date: string }
   | { type: 'appointment/remindersSent'; date: string }
+  | { type: 'review/added'; orderId: number; userId: number; rating: number; text: string; date: string }

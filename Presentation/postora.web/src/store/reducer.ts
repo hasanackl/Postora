@@ -11,6 +11,7 @@ import { canApproveOrder, canCancelOrder } from '../utils/orderRules'
 import { seedData } from '../data/seed'
 import { answerOffer, markConversationRead, sendMessage, sendOffer, getOrderPrice } from './conversations'
 import { bookAppointment, cancelAppointment, reportAttendance, sendReminders, setAvailability } from './appointments'
+import { addReview } from './reviews'
 
 function addNotification(
   notifications: AppNotification[],
@@ -364,6 +365,9 @@ export function appReducer(state: AppData, action: AppAction): AppData {
 
     case 'appointment/remindersSent':
       return sendReminders(state, action.date)
+
+    case 'review/added':
+      return addReview(state, action.orderId, action.userId, action.rating, action.text, action.date)
 
     default:
       return state

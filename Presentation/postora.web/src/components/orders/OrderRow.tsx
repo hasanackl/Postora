@@ -1,26 +1,30 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faLock } from '@fortawesome/free-solid-svg-icons'
+import { faLock, faStar } from '@fortawesome/free-solid-svg-icons'
 import type { OrderRole, OrderView } from '../../types/order'
 import { formatPrice } from '../../utils/formatPrice'
 import { formatDate } from '../../utils/date'
 import { canCancelOrder, canSeeDelivery } from '../../utils/orderRules'
+import { canReviewOrder } from '../../utils/reviewRules'
 import { CATEGORY_ICONS, DEFAULT_CATEGORY_ICON } from '../../constants/categoryIcons'
 import OrderStatusBadge from '../common/OrderStatusBadge'
 import Button from '../common/Button'
+import StarRating from '../common/StarRating'
 import DeliveryDetails from './DeliveryDetails'
 
 type OrderRowProps = {
   order: OrderView
   role: OrderRole
   onCancel: (order: OrderView) => void
+  onReview: (order: OrderView) => void
 }
 
-function OrderRow({ order, role, onCancel }: OrderRowProps) {
+function OrderRow({ order, role, onCancel, onReview }: OrderRowProps) {
   const { t, i18n } = useTranslation()
   const categoryIcon = CATEGORY_ICONS[order.categoryIcon] ?? DEFAULT_CATEGORY_ICON
   const canCancel = role === 'buyer' && canCancelOrder(order)
+  const canReview = role === 'buyer' && canReviewOrder(order, order.review)
   const showDelivery = canSeeDelivery(order, role)
 
   return (
@@ -60,6 +64,12 @@ function OrderRow({ order, role, onCancel }: OrderRowProps) {
               {t('orders.cancel')}
             </Button>
           )}
+          {canReview && (
+            <Button size="sm" onClick={() => onReview(order)}>
+              <FontAwesomeIcon icon={faStar} />
+              {t('reviews.action')}
+            </Button>
+          )}
         </div>
       </div>
 
@@ -72,6 +82,16 @@ function OrderRow({ order, role, onCancel }: OrderRowProps) {
             {t('orders.deliveryHidden')}
           </p>
         )
+      )}
+
+      {order.review && (
+        <div className="p-3 rounded-xl bg-page text-sm">
+          <p className="flex flex-wrap items-center gap-2 font-medium">
+            {t(role === 'buyer' ? 'reviews.yours' : 'reviews.buyers')}
+            <StarRating value={order.review.rating} />
+          </p>
+          {order.review.text && <p className="mt-1 text-muted wrap-anywhere">{order.review.text}</p>}
+        </div>
       )}
 
       {order.cancelReason && (

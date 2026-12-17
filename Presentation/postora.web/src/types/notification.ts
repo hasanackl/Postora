@@ -14,6 +14,7 @@ export type NotificationType =
   | 'appointmentReminder'
   | 'appointmentNoShow'
   | 'appointmentLate'
+  | 'reviewReceived'
 
 export type AppNotification = {
   id: number

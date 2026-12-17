@@ -7,6 +7,7 @@ import { useAuth } from '../../hooks/useAuth'
 import { selectSellerProfile } from '../../store/sellerSelectors'
 import { getButtonClass } from '../../constants/buttonStyles'
 import SellerHeader from '../../components/seller/SellerHeader'
+import ReviewsSection from '../../components/seller/ReviewsSection'
 import ListingCard from '../../components/listing/ListingCard'
 import EmptyState from '../../components/common/EmptyState'
 
@@ -92,6 +93,8 @@ function SellerPage() {
           </div>
         )}
       </section>
+
+      <ReviewsSection reviews={seller.reviews} summary={seller.reviewSummary} />
     </div>
   )
 }
